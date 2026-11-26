@@ -1,7 +1,7 @@
 # Public name LUTs
 
-These files map verified RPF9 name hashes to candidate filenames. They are
-Leonida Forge LUT v1 files.
+These files map verified RPF9 name hashes to candidate names. The published
+files are version 1; the reader and writer understand versions 1, 2 and 3.
 
 ## Format
 
@@ -23,8 +23,9 @@ Leonida Forge LUT v1 files.
 - Malformed records, control characters, bidi overrides and records outside
   the declared namespace are rejected.
 - A reader SHOULD enforce a file-size limit, a line-length limit and an entry
-  count limit. Leonida Forge uses 64 MiB, 4096 bytes, 2^20 named entries and
-  4 \* 2^20 unnamed keys. The size limit was 16 MiB before version 2.
+  count limit. Leonida Forge uses 64 MiB, 4096 bytes, 2^20 named entries,
+  4 \* 2^20 unnamed keys and 2^20 string records. The size limit was 16 MiB
+  before version 2.
 
 ### Version 2
 
@@ -33,14 +34,28 @@ that is only `HASH`, with no tab and no name. Such a record is a key that was
 discovered without a name; it is kept so that a later string can be matched
 against it. A reader that understands version 1 can read version 2 by ignoring
 the unnamed records; a reader that does not understand version 2 MUST refuse
-the file instead of treating an unnamed record as a malformed mapping. a file with no unnamed keys is always
-written as version 1, so an existing version 1 file is unchanged by a
-round-trip through the reader.
+the file instead of treating an unnamed record as a malformed mapping. A file
+with no unnamed keys is written as version 1, so an existing version 1 file is
+unchanged by a round trip through the reader.
+
+### Version 3
+
+A version 3 file declares `# leonida-forge-lut: 3` and may also hold a record
+with three fields, `HASH<TAB>TEXT<TAB>string`. The third field marks a text
+that reproduces the hash but is not a usable relative path. Without it, a key
+whose only matched text was such a string would be written as an unnamed key
+and the match lost.
+
+A text that already has a filename record is not repeated as a string record.
+A reader that only understands versions 1 and 2 MUST refuse a version 3 file
+rather than misread the third field. A writer emits version 3 only when at
+least one string record exists, version 2 when only unnamed keys exist, and
+version 1 otherwise.
 
 `hash64` is the engine's 64-bit name hash: MurmurHash3 x64-128 with seed 0,
 first word, over the normalized stem, with only the low byte of the length
 mixed in. `key32` is Jenkins one-at-a-time over the normalized string, with the
-engine's leading-quote rule. Normalization maps ASCII `A`–`Z` to lower case
+engine's leading-quote rule. Normalization maps ASCII `A`-`Z` to lower case
 and `\` to `/`; nothing else changes. See
 [formats/containers/rpf9/names.md](../formats/containers/rpf9/names.md).
 
@@ -63,9 +78,7 @@ matching hash proves only that the text is a mathematical preimage. It does not
 prove that the game developer chose that text as the original filename.
 
 An unnamed record is a key that some archive stored and no discovered string
-reproduced. It carries no claim beyond the key's width and namespace, which the
-declaring archive established: the 64-bit name-hash column or the 32-bit key
-column of an authenticated RPF9 row.
+reproduced. It carries no claim beyond the key's width and namespace.
 
 ## Provenance
 
