@@ -23,7 +23,19 @@ Leonida Forge LUT v1 files.
 - Malformed records, control characters, bidi overrides and records outside
   the declared namespace are rejected.
 - A reader SHOULD enforce a file-size limit, a line-length limit and an entry
-  count limit. Leonida Forge uses 16 MiB, 4096 bytes and 2^20 entries.
+  count limit. Leonida Forge uses 64 MiB, 4096 bytes, 2^20 named entries and
+  4 \* 2^20 unnamed keys. The size limit was 16 MiB before version 2.
+
+### Version 2
+
+A version 2 file declares `# leonida-forge-lut: 2` and may also hold a record
+that is only `HASH`, with no tab and no name. Such a record is a key that was
+discovered without a name; it is kept so that a later string can be matched
+against it. A reader that understands version 1 can read version 2 by ignoring
+the unnamed records; a reader that does not understand version 2 MUST refuse
+the file instead of treating an unnamed record as a malformed mapping. a file with no unnamed keys is always
+written as version 1, so an existing version 1 file is unchanged by a
+round-trip through the reader.
 
 `hash64` is the engine's 64-bit name hash: MurmurHash3 x64-128 with seed 0,
 first word, over the normalized stem, with only the low byte of the length
@@ -45,10 +57,15 @@ A 32-bit value is never reinterpreted as a 64-bit hash or the reverse.
 
 ## Validation
 
-Every record was checked by hashing the name, or the stem before its last `.`,
-with the declared algorithm and comparing it to the declared hash. A matching
-hash proves only that the text is a mathematical preimage. It does not prove
-that the game developer chose that text as the original filename.
+Every named record was checked by hashing the name, or the stem before its last
+`.`, with the declared algorithm and comparing it to the declared hash. A
+matching hash proves only that the text is a mathematical preimage. It does not
+prove that the game developer chose that text as the original filename.
+
+An unnamed record is a key that some archive stored and no discovered string
+reproduced. It carries no claim beyond the key's width and namespace, which the
+declaring archive established: the 64-bit name-hash column or the 32-bit key
+column of an authenticated RPF9 row.
 
 ## Provenance
 
