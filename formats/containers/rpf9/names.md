@@ -354,6 +354,21 @@ The sample run read 1125 readable payloads (534,402,445 bytes), skipped 261 payl
 
 These counts are observations from one build and one local sample, with explicit byte, string and match limits; the run was truncated by those limits. They are not resolution guarantees.
 
+## Archive-wide discovery
+
+A later pipeline walks every archive under the installation directory, enters an entry whose decoded payload is a valid archive of a supported format, parses each payload with the parser its bytes select, and joins the discovered strings and keys globally. It does not use the file name or extension to recognise an archive. Observations from the first partial run of that pipeline (2026-11-26):
+
+- Six root archives were named: `appdata0.rpf`, `common.rpf`, `data.rpf`, `script.rpf`, `shaders.rpf` and `textures.rpf`.
+- Sixteen nested archives were opened from decoded row payloads, all inside `data.rpf`, `script.rpf` and `textures.rpf`. Their row payload starts with a valid RPF9 header and structure, so the nesting is established from the bytes.
+- 17 archives finished, one finished with a failed entry, and four were interrupted when the run stopped. The run is incomplete and resumable.
+- 3291 entries were discovered; 3286 were scanned, one failed, and four were pending.
+- 6565 key occurrences were recorded. 6540 are stored row fields: every row contributes its 64-bit name hash and its 32-bit key when present. 25 are hexadecimal literals of a namespace's exact width found in structured payload text; they are candidates, not fields. The distinct values are 2749 `hash64` and 2738 `key32`.
+- 1,041,970 distinct strings were extracted, 154,088 of them path-like. 361 strings matched a key, over 595 keys and 616 match records; 13 keys have more than one matched text.
+- Merging the run into the published pair gives 4999 `hash64` keys (2387 named, 2613 unnamed) and 2865 `key32` keys (367 named, 2498 unnamed). A re-hash audit found no unverified record. One `hash64` key, `0x5E455850A8D7351F`, carries two verified names, `minimap.fx` and `minimap.sps`.
+- 106 of the 2483 published keys were encountered; 5381 keys in the run were not published before.
+
+One entry, row 0 of the nested archive `script.rpf!/row:0`, could not be read: the payload-transform verifier found no zlib chunk that matched a known table and range rule. It is reported as a failed entry with that reason and is not counted as scanned. Entries larger than the configured scan limit would be reported the same way; none were in this partial run.
+
 ## Synthetic example
 
 Mount prefix `dev:/synthetic/Packs/`, request `dev:/synthetic/Packs/Sub\Dir/Item.Name.rpf`:
