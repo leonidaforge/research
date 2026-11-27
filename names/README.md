@@ -52,6 +52,40 @@ rather than misread the third field. A writer emits version 3 only when at
 least one string record exists, version 2 when only unnamed keys exist, and
 version 1 otherwise.
 
+### Version 4
+
+A version 4 file declares `# leonida-forge-lut: 4`. Every record has four
+fields: the hash, a value, the record kind and the key's evidence.
+
+```text
+0x0123456789ABCDEF<TAB>relative/path/file.ext<TAB>name<TAB>literal,stored
+0x0123456789ABCDEF<TAB>weapon_pistol<TAB>string<TAB>candidate
+0x0123456789ABCDEF<TAB>*<TAB>unnamed<TAB>baseline
+```
+
+- The kind is `name`, `string` or `unnamed`. An `unnamed` record holds `*` as
+  its value.
+- The evidence is a comma-separated set drawn from `stored`, `literal`,
+  `candidate` and `baseline`, written in that reversed alphabetical order and
+  unioned when a key was found more than one way.
+- `stored` means the key was read from a field whose class the archive
+  establishes. `literal` means it was written as a hexadecimal literal in
+  payload text or as a number under a field name that says it is a hash.
+  `candidate` means the field's class is not established and the value is
+  matched by width only. `baseline` means the key came from a previous LUT.
+- Evidence describes the key's origin. It never changes a name: a name or
+  string record is still written only when hashing its text reproduces the
+  key, and an `unnamed` record carries no text at all.
+
+A file is written with the lowest version that can express it: version 1 when
+every record is a name, version 2 when there are unnamed keys, version 3 when
+there are string records, and version 4 only when some record states evidence
+other than `stored`. A version 1, 2 or 3 file therefore reads as if every key
+were `stored`, and a round trip through the reader leaves it byte-identical.
+
+A reader that understands versions 1 to 3 MUST refuse a version 4 file rather
+than read its four-field records as a name with a tab in it.
+
 `hash64` is the engine's 64-bit name hash: MurmurHash3 x64-128 with seed 0,
 first word, over the normalized stem, with only the low byte of the length
 mixed in. `key32` is Jenkins one-at-a-time over the normalized string, with the

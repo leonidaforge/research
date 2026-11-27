@@ -358,38 +358,47 @@ These counts are observations from one build and one local sample, with explicit
 
 A pipeline walks every archive under the installation directory, enters an entry whose decoded payload is a valid archive of a supported format, parses each payload with the parser its bytes select, and joins the discovered strings and keys globally. It does not use the file name or extension to recognise an archive.
 
-### Key columns and the candidate rule
+### Extraction policy
 
-A row of type 0 stores a 64-bit name hash; types 11, 14 and 255 store a 32-bit key (RPF9-F107). For those types the pipeline records the established column as a stored key. For every other type it records each nonzero column as a candidate key under the namespace its width selects, and marks the evidence `candidate`. A candidate key produces a name only when an extracted text reproduces the value, and the row type still does not establish that class. The distinction is kept in the state file and reported, so a later run can filter or reclassify the keys.
+Decoded payloads yield four to eight byte ASCII runs that no archive can have stored as a name: in the first run, 1,897,189 of 2,802,283 stored candidates were at most four bytes and the average length was 4.8 bytes. A scanned run is now kept only when it is shaped like a relative path, or like an engine identifier of at least six bytes built from letters, digits, `_`, `@` and `-` with either a separator or at least twelve bytes. Parsed documents keep their own field names at any length. Runs the policy refused are counted per entry and reported, so the exclusion is visible rather than silent. On a 200 MiB mixed corpus the policy refused 17,582,529 runs and kept 152,255.
 
-This rule matters for coverage. In the first partial run, 1647 of 6540 stored row fields belonged to type 111, which has no established class; recording only established columns would have dropped the largest group of rows. Keeping them as candidate keys never invents a name, because a name is written only after the hash reproduces.
+### Cost
 
-### State and resumption
+The first run wrote every string with two candidate statements and up to twelve key rows, committed per entry, and reached about 31 KiB/s of decoded payload: 521 MiB in 4.8 hours. Discoveries now buffer to a bounded batch that is written as one transaction of sorted inserts. Measured on the same 200 MiB corpus, with the extraction and persistence stages timed separately: 16.4 MiB/s on a fresh state and 17.0 MiB/s on a populated one; extraction 4.8 s, persistence 5.9 s, flush 0.05 s, reconcile 0.03 s. The full installation measured 10.4 MiB/s sustained while it was running (1.4 GiB in 134 s of archive time).
 
-The state file records one row per input path with its size and modification time, one row per archive, entry and key, and its own pipeline version. A run whose pipeline version differs is invalidated before it is extended, and an input whose size or modification time changed is read again. A run reports itself complete only when every input is complete, the directory walk was not truncated, and no archive is pending or failed. Counters separate keys discovered in the run from baseline keys loaded out of a previous LUT; the baseline keys are matching targets, not discoveries.
+### LUT evidence
 
-Structured payloads are parsed as XML, JSON, TOML, YAML, INI, CSV, TSV and RBF0. A document that fails its parser is scanned instead, and the entry records that fallback. Earlier builds split TOML and YAML into lines and claimed the document was parsed; the fallback was indistinguishable from a successful parse.
+The state separates a key read from a stored field whose class the archive establishes from a key read from a column whose class it does not. Version 4 of the LUT keeps that distinction: every record states the key's evidence, one or more of `stored`, `literal`, `candidate` and `baseline`. A file whose keys are all stored is still written with the older version, so no existing file changes. Evidence never changes a name: a name is written only when hashing the text reproduces the key, and the evidence says what the key's origin was.
 
-### First partial run (2026-11-26)
+### Hash-bearing structures
 
-- Six root archives were named: `appdata0.rpf`, `common.rpf`, `data.rpf`, `script.rpf`, `shaders.rpf` and `textures.rpf`.
-- Sixteen nested archives were opened from decoded row payloads, all inside `data.rpf`, `script.rpf` and `textures.rpf`. Their payload starts with a valid RPF9 header and structure, so the nesting is established from the bytes.
-- 17 archives finished, one finished with a failed entry, and four were interrupted when the run stopped.
-- 3291 entries were discovered; 3286 were scanned, one failed, and four were pending.
-- 1,041,970 distinct strings were extracted, 154,088 of them path-like. 361 strings matched a key, over 595 keys and 616 match records; 13 keys had more than one matched text.
-- Those results were produced with both row columns recorded as keys for every type. The matching counts are therefore not reproducible under the candidate rule and are superseded by the second run.
+| Structure | Field | Width | Namespace | Evidence | Extracted by the scan |
+| --------- | ----- | ----- | --------- | -------- | --------------------- |
+| RPF9 row, type 0 | name hash | 64 | `hash64` | RPF9-F107 | yes, `stored` |
+| RPF9 row, types 11, 14, 255 | key | 32 | `key32` | RPF9-F107 | yes, `stored` |
+| RPF9 row, any other type | both columns | 32 and 64 | by width | not established | yes, `candidate` |
+| Structured payload | hexadecimal literal | 32 or 64 | by width | explicit text | yes, `literal` |
+| Structured payload | number under a hash field name | 32 or 64 | by field hint | field name only | yes, `literal` |
+| Texture dictionary record | name hash at the name record | 32 | `key32` | verified on one sample | no; reachable through `archive resource --dictionary` |
+| Drawable texture parameter | `name_hash` | 32 | `key32` | verified on five rows | no |
+| Type 14 payload | string table and 40-byte records | unknown | unknown | one unrecorded sample | no |
+| RBF0, RDS5, PSIN | none established | - | - | - | no |
 
-One entry, row 0 of the nested archive `script.rpf!/row:0`, cannot be read: the payload-transform verifier finds no zlib chunk that matches a known table and range rule. The row declares one chunk, encoding 2, logical size 1,310,720 bytes and 331,728 stored bytes, and the recovery scanner also finds no zlib stream in that region. The cause is not established. Both remain open and are recorded as a failed entry, not as scanned.
+The two payload-level structures are established but not part of the archive-wide scan: it has no resource pass that reconstructs segments and runs the dictionary or drawable parser. Their keys are consequently absent from a run's discoveries even though the format is known. This is the largest known gap in coverage.
 
-### Second run
+### Type 111
 
-The pipeline was corrected after the first run: the candidate rule above, root inventory, pipeline invalidation, per-record export accounting, and real TOML and YAML parsing. A second run over the same installation is in progress and its counts are not in this note yet. No number above is a limit of the format.
+Run 1's sample held 1647 rows of type 111, more than any other type, with both name columns nonzero. No published source assigns the type a class, and the executable's per-type tables are not reproduced. The rows are therefore candidate keys, matched by width only, and a name is written only when a discovered text reproduces the value.
+
+### Type 14
+
+Run 1 walked every archive of the installation and saw the types 0, 5, 11, 66, 89, 96, 111 and 255. No row of type 14 appeared, so the claimed layout of a string table followed by 40-byte records cannot be tested on this data. It is not implemented and not published as a format.
+
+### The unreadable script resource
+
+One row is unreadable: row 0 of the nested archive `script.rpf!/row:0`, of type 89. It declares one chunk with encoding 2, logical size 1,310,720 bytes, 331,728 stored bytes, and payload cipher type 17 with key id `0x1000002D`. The transform verifier accepts no candidate keystream under either range rule, and the recovery scanner finds no zlib stream in that region. The stored bytes are not a plain zlib, raw deflate, LZMA or bzip2 stream, which is expected behind the transform and does not identify the blocker. The installation contains no other type 89 row, so there is no peer to compare against. The published reader will not weaken its verification to read it.
 
 ## Synthetic example
-
-Mount prefix `dev:/synthetic/Packs/`, request `dev:/synthetic/Packs/Sub\Dir/Item.Name.rpf`:
-
-| Step                         | Value                                                 |
 | ---------------------------- | ----------------------------------------------------- |
 | Rest                         | `Sub\Dir/Item.Name.rpf`                               |
 | Stem, extension              | `Sub\Dir/Item.Name`, `rpf`                            |
