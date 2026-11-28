@@ -167,6 +167,8 @@ The engine resolves such a reference with the [path-to-row](#path-to-row) rule a
 
 Neither form is part of the hashed text. `$(root)/include/a.meta` hashes as `include/a.meta`, and `platform:/levels/b.rpf` hashes as `levels/b.rpf`. Hashing the text as written produces a key that matches no row, and so does hashing it without the directory components (RPF9-F165).
 
+A reference identifies an entry by the path the resolver hashes. It does not identify the archive the game selects at runtime: that is mount state, and the [mount prefix](#mount-prefix) is not stored in the archive. A match therefore supports a name for an entry in a named archive, not the loader's choice of archive.
+
 **Probable (RPF9-F165).** The loader may expand a placeholder to an empty string, or to a prefix that the archive's [mount prefix](#mount-prefix) then removes. The two readings are indistinguishable from the stored keys, because both leave the same rest. The tokens `$(root)`, `$(target)` and `$(common)` are present in the executable's read-only data as NUL-terminated strings; the expansion each receives was not traced (RPF9-F167).
 
 ### Extension participation
@@ -177,6 +179,8 @@ Which text is hashed depends on whether the extension selects a type:
 | --------- | ---- | ----------- | ------------- | -------------- |
 | registered, for example `rpf` | its type | the stem | the type's class | the hash of the stem in the type's class column |
 | unregistered, or absent | `0xFF` | the whole rest, extension included | 32-bit key | both columns hold the two hashes of the same text |
+
+"Registered" here means the extension is present in the engine's fixed extension-to-type comparison. That comparison covers the path variant of the first table, ids 0 to 18, and answers `0xFF` when nothing matches (RPF9-F144). Ids 64 to 115 have no reverse mapping, so a spelling such as `ztyp` or `ityp` reaches no type through it. Whether a resource-format handler claims one of those spellings is not established (RPF9-F59). A resolver that maps every extension outside the fixed table to `0xFF` therefore reproduces the documented no-match answer, and a match found that way is an inference from that answer, not an observation of a handler.
 
 The two cases differ in more than the column. For type 0 the extension is not hashed: the hash covers the stem only, and the extension must be the registered `rpf` for the lookup to select type 0. For an unregistered extension the extension is part of the hashed text, so `a.meta`, `a.xml` and `a` give three different keys (RPF9-F164).
 
@@ -194,34 +198,52 @@ The pack `pack/core_bvh4/core_bvh4.rpf` holds the `setup2.xml` with device name 
 | `0x8007A12C` | `core_bvh4.rpf!1282` | `include/ps5_bvh8_rpfs.meta` | `0x2AC17F072845103D` | `platform="ps5" subplatform="trinity"` |
 | `0x930DA6A9` | `core_bvh4.rpf!1283` | `include/ps5_corebvh_rpfs.meta` | `0x231CEFBB8BB125F3` | `platform="ps5" subplatform="original"` |
 
-All three rows are type 255. Each key occurs in exactly one row of the 22 root archives, and each 64-bit value is the 64-bit hash of the same text (RPF9-F161).
+All three rows are type 255. Each key occurs in exactly one row of the 22 root archives, and each 64-bit value is the 64-bit hash of the same text (RPF9-F161). No per-extension declaration is needed to reach them: `meta` is outside the fixed extension table, so the resolver hashes the whole path with type `0xFF` ([extension participation](#extension-participation)).
+
+Two independent checks reproduce the mapping. The standalone hash tool in `tools/names/refhash.py` computes both columns, and the row inventory written by the archive reader on `main` holds the stored values; neither uses the reference-discovery code. The three paths, and only those paths, match: the placeholder-kept text, the file name alone, the stem alone and a different extension all match no row (RPF9-F163).
 
 The three payloads are byte-identical 157,888-byte UTF-8 XML `CDataFileMgr__ContentChangeSetDef` documents with id `corebvhpack_rpfs`, each listing 1,276 `$(target)/…/*_bvh.rpf` files. Because the payloads are identical, they do not show which row belongs to which platform. The platform column above comes from the `content.xml` attributes; the row identity rests on the two stored hashes (RPF9-F162).
 
 ### Validation
 
-Two runs scanned the XML payloads of the 22 root archives. Both parsed 350 documents and extracted 8,033 references, 5,444 of them distinct. They differ only in which extensions are declared to select the no-type fallback:
+One run scanned the XML payloads of the 22 root archives. It parsed 490 documents and extracted 8,216 references, 5,577 of them distinct (RPF9-F166):
 
-| Run | Declared no-type extensions | Matched references | Rows covered | New rows | Unmatched | Untested extension |
-| --- | --------------------------- | ------------------ | ------------ | -------- | --------- | ------------------- |
-| base | `meta`, `xml` | 6,865 | 4,305 | 1,958 | 65 | 1,103 |
-| extended | `meta`, `xml`, `XML`, `ityp`, `bk2`, `dat` | 7,690 | 5,130 | 2,755 | 343 | 0 |
+| Result | Count |
+| ------ | ----- |
+| Documents parsed | 490 |
+| References | 8,216 (5,577 distinct) |
+| Matched references | 7,812 |
+| Rows covered | 5,251 |
+| Rows resolved beyond the published LUT (2,392 rows) | 2,876 over 2,856 keys |
+| Unmatched | 404 |
+| Registered extension with no established class | 0 |
 
-Build `e95020b2` registers none of `meta`, `xml`, `bk2`, `dat` or `ityp` as a path extension, so the engine maps each to type `0xFF` (RPF9-F144, RPF9-F55). The extended run declares that mapping for the extensions its references use. A declaration is an inference from the registry, not a new observation, so its results are reported apart from the base run (RPF9-F169).
+Matches by extension: `rpf` 6,732, `bk2` 797, `meta` 187, `xml` 67, `XML` 27, `dat` 2. The 1,080 matches under an extension outside the fixed table used the no-type fallback; the `rpf` matches used type 0 and hashed the stem (RPF9-F169).
 
-In the base run, 6,865 references addressed a row: 6,620 type-0 `.rpf` references and 245 `.meta` and `.xml` references, covering 4,305 distinct rows. The extended run adds 797 `.bk2` and 27 `.XML` references. In both runs the same path text appears in more than one source document for 1,300 references, 76 (base) and 78 (extended) references name a path that more than one archive holds, and no archive contains two matched rows with the same key and type (RPF9-F166).
+An earlier run of the same archives parsed 350 documents and matched 6,865 references. The difference is payloads behind the payload transform, which that run refused and this one decodes: 453 of the 455 such rows were read, 140 of them held XML documents, and they added 183 references, 122 of which match (RPF9-F170).
 
-The 343 references that matched no row in the extended run are reported separately from the references whose extension was not declared:
+The 404 references that matched no row are reported apart from references whose target is unavailable:
 
 | Count | Extension | Reading |
 | ----- | --------- | ------- |
-| 248 | `ityp` | Not in the 22 root archives. `ityp` is the alternate spelling of the registered `ztyp`, so the game may address these files by a route this scan does not model |
-| 61 | `rpf` | Mostly `…_bvh.rpf` variants that only another platform's pack provides, plus one name with a `$(script_override)` placeholder |
+| 250 | `ityp` | No row in the 22 root archives. Both `ityp` and its path-variant spelling `ztyp` lie outside the fixed extension comparison, and the sample holds no type-74 row that could corroborate an alias (RPF9-F172) |
+| 64 | `rpf` | Mostly `…_bvh.rpf` variants that only another platform's pack provides, plus names with a `$(script_override)` placeholder |
+| 56 | `txt` | Read from payloads behind the transform; no such row in the indexed archives |
 | 29 | `bk2` | Not in the indexed archives |
 | 4 | `meta` | Not in the indexed archives, or addressed differently |
 | 1 | `dat` | Not in the indexed archives |
 
-The run covers the 22 root archives and their 6,534 entries. The installation holds 4,351 nested archives with about 1.25 million entries (RPF9-F145); a reference to a file inside a nested archive is outside this run, not a mismatch. Payloads behind the payload transform, payloads above 8 MiB and payloads in other formats are not read.
+Three outcomes are kept apart (RPF9-F171):
+
+| Outcome | Count | Meaning |
+| ------- | ----- | ------- |
+| Hash collision | 0 | No archive holds two matched rows with the same key and type |
+| Repeated archive occurrence / ambiguous target | 79 | The reference names a path that more than one archive holds; the reference does not select one |
+| Conflicting columns | 0 | Every matched dual-column row reproduces the hashed text in both columns |
+
+Of the 5,251 covered rows, 1,067 are corroborated by both stored columns and 4,184 store only the column that was matched (type-0 rows store only the 64-bit hash). Two runs over the same archives produced identical summaries.
+
+The run covers the 22 root archives and their 6,534 entries. The installation holds 4,351 nested archives with about 1.25 million entries (RPF9-F145); a reference to a file inside a nested archive is outside this run, not a mismatch. Payloads behind the payload transform are read through the shared decoder; payloads above 8 MiB and payloads in other formats are not read by this XML scan (RPF9-F170).
 
 ## Row lookup
 
@@ -310,7 +332,7 @@ A local candidate table MAY hold:
 
 A resolved name is display data. It MUST NOT replace the stored hash, change a row identity, select a payload offset or become an extraction path.
 
-Structured content references are a second external source. They resolve a further 1,958 rows of the same 22 archives in the base run and 2,755 in the extended run, beyond the 2,392 rows the published LUT tables resolve (RPF9-F168). Those associations are **supported**, not **verified** by the payload: a match proves the text hashes to the stored key, and the 64-bit column confirms the text for type-255 rows, but no payload names the file.
+Structured content references are a second external source. They resolve a further 2,876 rows of the same 22 archives beyond the 2,392 rows the published LUT tables resolve, for a union of 5,268 of 6,534 rows (RPF9-F168). Those associations are **supported**, not **verified** by the payload: a match proves the text hashes to the stored key, and the 64-bit column confirms the text for the 1,067 dual-column rows, but no payload names the file.
 
 ## Public name LUTs
 

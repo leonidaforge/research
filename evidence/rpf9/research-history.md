@@ -2,11 +2,23 @@
 
 Interpretations that were once used for RPF9 and later corrected. The current model is in the [specification](../../formats/containers/rpf9/README.md).
 
+## Payloads behind the payload transform were counted as unreadable
+
+**Old assumption.** The reference scan treated every row behind the payload transform as unreadable, so its document and reference counts left those rows out.
+
+**Correction.** The shared payload reader decodes the transform when the executable has a key state for the row's key identifier. All 455 transformed rows of the 22 root archives had one. 453 decode, and 2 are type-11 rows above the 8 MiB read limit. Of the decoded payloads, 140 are XML documents and add 183 references, 122 of which match a row. The earlier figures are corrected in RPF9-F166, RPF9-F168 and RPF9-F169, and the result is RPF9-F170.
+
+## Repeated names and hash collisions were counted together
+
+**Old assumption.** A reference that matched more than one row was reported as a collision, whether the rows lay in different archives or in one archive.
+
+**Correction.** The two cases are different. Two rows of one archive with the same key and type cannot both be reached, which is a collision. The same path in several archives is a repeated occurrence, and it does not invalidate the name; only the archive the game selects at runtime stays undetermined. No archive in the sample holds two matched rows with the same key and type, and 79 references name a path that more than one archive holds (RPF9-F171).
+
 ## The stored 32-bit key was untested against archive data
 
 **Old assumption.** The 32-bit key field was assumed to hold `joaat` of the stem because the resolver computes that value, but no archive row had been checked against a known name.
 
-**Correction.** Two row populations now confirm it. Type-255 rows store `joaat` of the whole path with its extension, because an unregistered extension is hashed as written, and the same rows' 64-bit column stores `hash64` of the same text. Type-11 rows with a published candidate name store `joaat` and `hash64` of the stem. Content references supply the paths, and 6,865 of 8,033 references match a row after a leading placeholder or device prefix is removed (RPF9-F161, RPF9-F163, RPF9-F164, RPF9-F166).
+**Correction.** Two row populations now confirm it. Type-255 rows store `joaat` of the whole path with its extension, because an unregistered extension is hashed as written, and the same rows' 64-bit column stores `hash64` of the same text. Type-11 rows with a published candidate name store `joaat` and `hash64` of the stem. Content references supply the paths, and 7,812 of 8,216 references match a row after a leading placeholder or device prefix is removed (RPF9-F161, RPF9-F163, RPF9-F164, RPF9-F166).
 
 ## Metadata thought to be opaque
 
