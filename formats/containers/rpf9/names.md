@@ -133,7 +133,7 @@ h += h << 3; h ^= h >> 11; h += h << 15
 
 If the string starts with `"`, the quote is skipped and hashing stops at the next `"` or at the end. `"a/b"x`, `"a/b` and `a/b` therefore have the same key. Hashing also stops at the first NUL byte (HSH-F04).
 
-That the archive stores `joaat(stem)` in key `0xB707…` follows from the lookup. It has not been checked against archive data. The implementation follows the published one-at-a-time definition and its reference vectors, but no verified GTA VI name/key pair is available to test the archive side (RPF9-F57, RPF9-F105).
+That the archive stores the 32-bit key in column `0xB7076B6245D35FB5` follows from the lookup. Content references confirm the archive side in both cases: a type-255 row stores `joaat` of the whole path with its extension, and a type-11 row stores `joaat` of the stem (RPF9-F161, RPF9-F164). The implementation follows the published one-at-a-time definition and its reference vectors (RPF9-F57, RPF9-F105).
 
 ## Type classes
 
@@ -155,6 +155,73 @@ sample they assign type 0 to the 64-bit class and types 11, 14 and 255 to the
 types 11, 14 and 255 store both columns, and the class decides which one the
 engine reads. Types 11 and 14 have no confirmed extension, so a candidate path
 for them is a stem without an invented extension.
+
+## Content references
+
+Structured content documents spell out archive paths. A pack's `setup2.xml` and `content.xml` and the change-set documents they include are examples: `loadPath` and `filename` elements hold paths such as `$(root)/include/ps5_corebvh_rpfs.meta` or `$(target)/levels/americas/props/batchslod/am_veh_batchlod.rpf`.
+
+The engine resolves such a reference with the [path-to-row](#path-to-row) rule above, applied to the text after two leading forms are removed:
+
+- a `$(name)` placeholder, such as `$(root)`, `$(target)` or `$(common)`;
+- a device or scheme prefix, such as `platform:` or `common:`, followed by a separator.
+
+Neither form is part of the hashed text. `$(root)/include/a.meta` hashes as `include/a.meta`, and `platform:/levels/b.rpf` hashes as `levels/b.rpf`. Hashing the text as written produces a key that matches no row, and so does hashing it without the directory components (RPF9-F165).
+
+**Probable (RPF9-F165).** The loader may expand a placeholder to an empty string, or to a prefix that the archive's [mount prefix](#mount-prefix) then removes. The two readings are indistinguishable from the stored keys, because both leave the same rest. The tokens `$(root)`, `$(target)` and `$(common)` are present in the executable's read-only data as NUL-terminated strings; the expansion each receives was not traced (RPF9-F167).
+
+### Extension participation
+
+Which text is hashed depends on whether the extension selects a type:
+
+| Extension | Type | Hashed text | Lookup column | Stored columns |
+| --------- | ---- | ----------- | ------------- | -------------- |
+| registered, for example `rpf` | its type | the stem | the type's class | the hash of the stem in the type's class column |
+| unregistered, or absent | `0xFF` | the whole rest, extension included | 32-bit key | both columns hold the two hashes of the same text |
+
+The two cases differ in more than the column. For type 0 the extension is not hashed: the hash covers the stem only, and the extension must be the registered `rpf` for the lookup to select type 0. For an unregistered extension the extension is part of the hashed text, so `a.meta`, `a.xml` and `a` give three different keys (RPF9-F164).
+
+Case and separator style change neither hash, because both hashes fold ASCII case and `\` to `/` ([normalization](#normalization)). The extension test that selects the type is a separate, case-sensitive comparison: `ITEM.ZDR` and `item.zdr` hash alike but only the lower-case spelling selects the registered type (RPF9-F56, RPF9-F59).
+
+In the 22 root archives, every matched type-255 row stores both columns, and both equal the two hashes of the same path text: `name_hash = hash64(rest)` and `name_key = joaat(rest)`. The 64-bit column therefore confirms the 32-bit match at 64-bit strength (RPF9-F163).
+
+### The three initial keys
+
+The pack `pack/core_bvh4/core_bvh4.rpf` holds the `setup2.xml` with device name `bvhpack` in row 1284 and its `content.xml` in row 1285. That document's three `loadPath` values, with `$(root)/` removed, hash to three stored keys:
+
+| Stored `name_key` | Row | Hashed text | Stored `name_hash` | `loadPath` element |
+| ----------------- | --- | ----------- | ------------------ | ------------------ |
+| `0x78D93A9A` | `core_bvh4.rpf!1281` | `include/xbsx_corebvh_rpfs.meta` | `0x9CB28E0CD2475E75` | `platform="xbsx"` |
+| `0x8007A12C` | `core_bvh4.rpf!1282` | `include/ps5_bvh8_rpfs.meta` | `0x2AC17F072845103D` | `platform="ps5" subplatform="trinity"` |
+| `0x930DA6A9` | `core_bvh4.rpf!1283` | `include/ps5_corebvh_rpfs.meta` | `0x231CEFBB8BB125F3` | `platform="ps5" subplatform="original"` |
+
+All three rows are type 255. Each key occurs in exactly one row of the 22 root archives, and each 64-bit value is the 64-bit hash of the same text (RPF9-F161).
+
+The three payloads are byte-identical 157,888-byte UTF-8 XML `CDataFileMgr__ContentChangeSetDef` documents with id `corebvhpack_rpfs`, each listing 1,276 `$(target)/…/*_bvh.rpf` files. Because the payloads are identical, they do not show which row belongs to which platform. The platform column above comes from the `content.xml` attributes; the row identity rests on the two stored hashes (RPF9-F162).
+
+### Validation
+
+Two runs scanned the XML payloads of the 22 root archives. Both parsed 350 documents and extracted 8,033 references, 5,444 of them distinct. They differ only in which extensions are declared to select the no-type fallback:
+
+| Run | Declared no-type extensions | Matched references | Rows covered | New rows | Unmatched | Untested extension |
+| --- | --------------------------- | ------------------ | ------------ | -------- | --------- | ------------------- |
+| base | `meta`, `xml` | 6,865 | 4,305 | 1,958 | 65 | 1,103 |
+| extended | `meta`, `xml`, `XML`, `ityp`, `bk2`, `dat` | 7,690 | 5,130 | 2,755 | 343 | 0 |
+
+Build `e95020b2` registers none of `meta`, `xml`, `bk2`, `dat` or `ityp` as a path extension, so the engine maps each to type `0xFF` (RPF9-F144, RPF9-F55). The extended run declares that mapping for the extensions its references use. A declaration is an inference from the registry, not a new observation, so its results are reported apart from the base run (RPF9-F169).
+
+In the base run, 6,865 references addressed a row: 6,620 type-0 `.rpf` references and 245 `.meta` and `.xml` references, covering 4,305 distinct rows. The extended run adds 797 `.bk2` and 27 `.XML` references. In both runs the same path text appears in more than one source document for 1,300 references, 76 (base) and 78 (extended) references name a path that more than one archive holds, and no archive contains two matched rows with the same key and type (RPF9-F166).
+
+The 343 references that matched no row in the extended run are reported separately from the references whose extension was not declared:
+
+| Count | Extension | Reading |
+| ----- | --------- | ------- |
+| 248 | `ityp` | Not in the 22 root archives. `ityp` is the alternate spelling of the registered `ztyp`, so the game may address these files by a route this scan does not model |
+| 61 | `rpf` | Mostly `…_bvh.rpf` variants that only another platform's pack provides, plus one name with a `$(script_override)` placeholder |
+| 29 | `bk2` | Not in the indexed archives |
+| 4 | `meta` | Not in the indexed archives, or addressed differently |
+| 1 | `dat` | Not in the indexed archives |
+
+The run covers the 22 root archives and their 6,534 entries. The installation holds 4,351 nested archives with about 1.25 million entries (RPF9-F145); a reference to a file inside a nested archive is outside this run, not a mismatch. Payloads behind the payload transform, payloads above 8 MiB and payloads in other formats are not read.
 
 ## Row lookup
 
@@ -243,6 +310,8 @@ A local candidate table MAY hold:
 
 A resolved name is display data. It MUST NOT replace the stored hash, change a row identity, select a payload offset or become an extraction path.
 
+Structured content references are a second external source. They resolve a further 1,958 rows of the same 22 archives in the base run and 2,755 in the extended run, beyond the 2,392 rows the published LUT tables resolve (RPF9-F168). Those associations are **supported**, not **verified** by the payload: a match proves the text hashes to the stored key, and the 64-bit column confirms the text for type-255 rows, but no payload names the file.
+
 ## Public name LUTs
 
 The [public LUT files](../../../names/README.md) use a versioned `HASH<TAB>NAME` format with separate `hash64` and `key32` files. Each record is validated by hashing the name or its stem. The current files hold 2250 `hash64` and 233 `key32` candidates (RPF9-F108): 106 of the `key32` keys address type 255 and 127 address type 11. A record is a hash-validated candidate, not proof that the game used the text as the original filename.
@@ -276,3 +345,21 @@ Mount prefix `dev:/synthetic/Packs/`, request `dev:/synthetic/Packs/Sub\Dir/Item
 | `hash64(stem)`               | `0x3FC602FCF22D7472`                                  |
 | `hash64("alpha/beta/gamma")` | `0x7489FBD94F2A4C86`, the same for `ALPHA\BETA\GAMMA` |
 | `joaat("alpha/beta")`        | `0x75438640`                                          |
+
+### Algorithm comparison on the three paths
+
+Each 32-bit algorithm below was computed over the normalized path text. Only `joaat` reproduces a stored column; `hash64` reproduces the stored 64-bit column of the same rows.
+
+| Algorithm | `include/ps5_corebvh_rpfs.meta` | `include/ps5_bvh8_rpfs.meta` | `include/xbsx_corebvh_rpfs.meta` |
+| --------- | ------------------------------- | ---------------------------- | -------------------------------- |
+| `joaat` | **`0x930DA6A9`** | **`0x8007A12C`** | **`0x78D93A9A`** |
+| `hash64`, low 32 bits | `0x8BB125F3` | `0x2845103D` | `0xD2475E75` |
+| `hash64`, high 32 bits | `0x231CEFBB` | `0x2AC17F07` | `0x9CB28E0C` |
+| CRC-32 (IEEE) | `0x50C3ACFF` | `0x9EFE2FE7` | `0x1139EFB3` |
+| CRC-32C | `0xDE0BBB7E` | `0xC666701F` | `0xBC5FED90` |
+| FNV-1, 32-bit | `0x2E61FF89` | `0x66336B98` | `0xBC7795FA` |
+| FNV-1a, 32-bit | `0x21FD33B9` | `0x7A4FF90E` | `0x10389EB4` |
+| MurmurHash3 x86-32, seed 0 | `0xC8189425` | `0x90997F4B` | `0xD5788328` |
+| xxHash32, seed 0 | `0xA3259D31` | `0x4D430AF2` | `0xD333DD1E` |
+
+The 64-bit column of the rows in [the three initial keys](#the-three-initial-keys) is `hash64` of the same text, not of the stem: `0x231CEFBB8BB125F3`, `0x2AC17F072845103D` and `0x9CB28E0CD2475E75`. A reader can therefore check a candidate mapping with either algorithm independently.

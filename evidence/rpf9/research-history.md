@@ -2,6 +2,12 @@
 
 Interpretations that were once used for RPF9 and later corrected. The current model is in the [specification](../../formats/containers/rpf9/README.md).
 
+## The stored 32-bit key was untested against archive data
+
+**Old assumption.** The 32-bit key field was assumed to hold `joaat` of the stem because the resolver computes that value, but no archive row had been checked against a known name.
+
+**Correction.** Two row populations now confirm it. Type-255 rows store `joaat` of the whole path with its extension, because an unregistered extension is hashed as written, and the same rows' 64-bit column stores `hash64` of the same text. Type-11 rows with a published candidate name store `joaat` and `hash64` of the stem. Content references supply the paths, and 6,865 of 8,033 references match a row after a leading placeholder or device prefix is removed (RPF9-F161, RPF9-F163, RPF9-F164, RPF9-F166).
+
 ## Metadata thought to be opaque
 
 **Old assumption.** Everything after the 16-byte header was encrypted. Tools could use only the magic and the metadata size, and had to recover payloads by scanning for zlib streams.

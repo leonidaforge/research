@@ -13,6 +13,7 @@
 - [kb2j](kb2j/README.md): bounded `KB2j`/`KB2n` header and frame-table
   inspector.
 - [resources](resources/README.md): resource page, pointer, raw-page reconstruction and 0DRP table tools, plus the texture dictionary parser and the dictionary census under `tools/resources/`.
+- [names](names/README.md): the two RPF9 name hashes and their normalization.
 - [rpf9](rpf9/README.md): bounded encoding-2 framing, trailer and secondary-area probes.
 - [drawables](drawables/README.md): bounded drawable, LOD, geometry and material inspector.
 - [adat](adat/README.md): ADAT header and chunk-table inspector.
