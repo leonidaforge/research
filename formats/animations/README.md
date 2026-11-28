@@ -89,9 +89,18 @@ Binding holder: `{u64 array, u16 count, u16 capacity, u32 zero}`. One binding is
 rate}` at `+0x00`, `+0x08`, `+0x28`, `+0x2C` and `+0x30`.
 
 `(end - start) / rate` equals the clip record's duration on every sampled clip
-and every one of its bindings (ANIM-F04). The same clip therefore plays the same
-span from 30, 15 and 10 Hz slices: the sampled clips bind three animations whose
-keys repeat across dictionaries (`0xDFC80BC1`, `0x0D936757`, `0x3848BCC5`).
+and every one of its bindings (ANIM-F04). The bindings of one clip select
+different intervals of their animations, not the whole of each: the three
+bindings of `pack:/walk_right_rf_90.clip` start at 2.866667 s, 2.933333 s and
+3.0 s of sources that last 4.7 s, 4.8 s and 4.9 s, at rates 1.0, 1.018182 and
+1.036364, and all three span the same 1.833333 s of clip time. Both interval ends
+sit on a stored sample index: 86..=141, 44..=72 and 30..=49 at 30, 15 and 10 Hz.
+`rate` is source seconds per clip second, so the mapping is
+`source_time = start + clip_time * rate` and a slice is replayed, never
+resampled (ANIM-F17). A source animation is therefore shared by many clips:
+`0xDFC80BC1` is 142 frames over 4.7 s in one dictionary and 1,023 frames over
+34.066666 s in another, under the same key and name, so an animation identity is
+the owning resource and record offset, not the key alone (ANIM-F18).
 
 `.zpm` clip record: the path sits at `+0x30` and the record has two binding
 holders of 16-byte key records at `+0x60` and `+0x70`; the word at `+0x28` is the
@@ -235,6 +244,41 @@ negative, non-finite or out-of-order sample was observed. A block sequence
 stitches by repeating the last frame of one block as the first of the next:
 `sum(block frames) - (blocks - 1)` equalled the record's count on every sampled
 single- and multi-block animation, including a 1,023-sample two-block animation.
+The repeated sample carries its own block's quantisation: on the 1,023-sample
+animation the first sample of block 1 matches the last of block 0 to 1.0e-3 in a
+quaternion component (up to sign, 0.12 degrees) and 4.1e-4 in a translation,
+where one real frame step is 8.6e-2 and 3.0e-3 (ANIM-F19). Several quaternion
+components repeat with the opposite sign across that boundary because the
+omitted component is stored as the non-negative root, so the two blocks chose
+opposite representatives of the same orientation.
+
+That same animation carries eleven segments of 93 frames and jumps on six
+rotation tracks at each of the ten internal boundaries, by 45 to 98 degrees. It
+is a bank of concatenated takes rather than a continuous performance, so a
+caller sampling across one of those indices sees a pose snap (ANIM-F20).
+
+## Verification against a second implementation
+
+The decode was re-derived by a second reader rather than checked only against
+the Rust decoder. `probe_anim.py` reads the block header, the descriptor region,
+the eleven class target tables, the per-frame bit stream and every class
+including the class-10 superblock curves, and it stitches blocks itself. The
+Rust side wrote every stored sample of a source timeline to CSV with the
+clip-local time it maps to, and the two were compared component by component:
+
+| Animation | Samples | Tracks | Components | Worst deviation |
+| --------- | ------- | ------ | ---------- | --------------- |
+| 142-frame, 1 block | 142 | 143 | 74,692 | 2.230e-05 |
+| 1,023-frame, 2 blocks | 1,023 | 147 | 552,420 | 2.302e-05 |
+
+The largest disagreements are fourth quaternion components near zero, where the
+reconstructed `sqrt(1 - x^2 - y^2 - z^2)` is ill-conditioned: the worst one moves
+the orientation by 0.0026 degrees. Every class-10 channel in both animations (43
+and 270 channels) also passed its own checks, its superblock bit offsets matching
+the run sums and its integrated values landing on the next anchor, and its values
+at the first, the sixty-fourth, the last partial group and the final sample were
+compared against the Rust dump. The block-boundary and continuity findings above
+were measured on the same two animations.
 
 ## Unknowns
 
