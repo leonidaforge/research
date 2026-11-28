@@ -4,6 +4,7 @@ On-disk structures and parsing rules, grouped by category. [STRUCTURE.md](../STR
 
 | Category                           | Formats                                                  |
 | ---------------------------------- | -------------------------------------------------------- |
+| [animations](animations/README.md) | Clip dictionary and animation blocks                     |
 | [containers](containers/README.md) | RDS5, RPF9                                               |
 | [metadata](metadata/README.md)     | 0DRP, RBF0, PSIN `LSCH`                                  |
 | [resources](resources/README.md)   | RAGE resource serialization                              |
