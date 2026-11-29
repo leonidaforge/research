@@ -19,6 +19,7 @@
 - [adat](adat/README.md): ADAT header and chunk-table inspector.
 - [GFx container inspector](gfx/README.md): identifies the `GFX` container, checks the internal length and walks the tag stream with a depth bound.
 - [RDS5 structural parser](rds5/README.md): bounds-checked RDS5/ETPF reader for storage classes, descriptor fields and capped block reconstruction.
+- [animations](animations/README.md): independent clip dictionary and animation block reader, and the checker the application animation decoder is compared against.
 
 A tool added here MUST:
 

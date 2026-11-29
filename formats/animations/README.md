@@ -252,10 +252,33 @@ components repeat with the opposite sign across that boundary because the
 omitted component is stored as the non-negative root, so the two blocks chose
 opposite representatives of the same orientation.
 
-That same animation carries eleven segments of 93 frames and jumps on six
-rotation tracks at each of the ten internal boundaries, by 45 to 98 degrees. It
-is a bank of concatenated takes rather than a continuous performance, so a
-caller sampling across one of those indices sees a pose snap (ANIM-F20).
+That same animation jumps on six rotation tracks at ten indices, all multiples of
+93 of its 1,023 samples, by 45 to 98 degrees. Eleven equal segments is one
+reading of that pattern and the cheapest one that fits: concatenated takes would
+produce it. Nothing in the record names a segment, holds a segment table or
+marks a boundary, so the take-bank reading is supported by the jump structure
+and not established by it. What holds either way is that a caller sampling
+across one of those indices sees a pose snap, so the source timeline is kept
+whole and no segment metadata is invented (ANIM-F20).
+
+## Verified animation records
+
+A key does not identify an animation (ANIM-F18), so the records used as
+references are named by their owning resource and offset. The offsets are
+system-relative and the frame counts, block counts and track counts are read
+from the records.
+
+| Key | Name | Owning resource | Selector | Offset | Frames | Blocks | Tracks |
+| --- | ---- | --------------- | -------- | -----: | -----: | ------ | -----: |
+| `0xDFC80BC1` | `pack:/biped_q5@biped@0@30_0.anim` | `0x559D556C608E3C24.zcd` | `anim.rpf!159!100` | `+0xA0C0` | 142 | `[142]` | 143 |
+| `0xDFC80BC1` | `pack:/biped_q5@biped@0@30_0.anim` | `0xBC48F896691FA193.zcd` | `anim.rpf!159!180` | `+0x6BBB0` | 1,023 | `[512, 512]` | 147 |
+| `0x0D936757` | `pack:/biped_q5@biped@0@30_1.anim` | `0x199559D08BBFEF52.zcd` | `anim.rpf!159!140` | `+0xA6F80` | 522 | `[272, 251]` | 6 |
+| `0x71512ED9` | `pack:/biped_q5@biped@0@30_4.anim` | `0xBC48F896691FA193.zcd` | `anim.rpf!159!180` | `+0x6B9F0` | 469 | `[469]` | 146 |
+
+The first row is the source of `pack:/walk_right_rf_90.clip`, whose three
+bindings select samples 86..=141, 44..=72 and 30..=49 (ANIM-F17). The second
+row is the two-block case, and the third is the only multi-block animation with
+few tracks. The fourth drives 65 bones of the 596-bone ambient body skeleton.
 
 ## Verification against a second implementation
 
