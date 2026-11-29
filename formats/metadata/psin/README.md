@@ -19,8 +19,10 @@ Numbers as of 2026-11-28. Confidence is **confirmed**, **inferred** or **unknown
 | Arrays and maps | Confirmed (PSIN-D09, PSIN-D10) |
 | Field and structure name hashing | Confirmed (PSIN-D12) |
 | Type codes and their widths | Inferred from an external specification, corroborated by decoding (PSIN-D11) |
+| Pool element widths | Confirmed per block type against every stored block (PSIN-D14) |
+| Array-header pools (`0x5c`) | Confirmed on both stored blocks (PSIN-D14) |
 | Field semantics | Unknown |
-| Every structure block decodable | **No**: 116 blocks in 89 containers hold no structure the schema defines |
+| Every structure block decodable | **No**: one `0x17` and one `0x30` block remain |
 | `PMAP` family decoded | **No**: 62 containers stop at the framing |
 | The 8,500 rows inside nested archives | **No**: reachable, not decoded |
 
@@ -251,29 +253,80 @@ The map entry check is independent: the five entry records of `data/effects/focu
 
 No other structure or field hash in the studied population was resolved by the built-in name tables. The names of most structures and fields are therefore still unknown, and the field semantics that would follow from them are unknown too.
 
-## The blocks no structure defines
+## Blocks no structure defines: pool element types
 
-89 of the 775 decoded containers hold a block whose type names neither a structure nor one of the six pool types above: 116 blocks in all. Their type words are not arbitrary. Every one of them is a code the schema also uses as a field type:
+A block whose type names no structure is a **pool of elements of that type**. The block type is not a field's type code, although the two vocabularies share values and the shared values do not always mean the same width:
 
-| Block type word | Field meaning elsewhere in the schema | Blocks |
-| --------------- | ------------------------------------- | -----: |
-| `0x4f` | identifier, 8 bytes | 23 |
-| `0x08` | `u64`, 8 bytes | 21 |
-| `0x4d` | 64-bit hash, 8 bytes | 18 |
-| `0x21` | `f32`, 4 bytes | 12 |
-| `0x34` | four `f32`, 16 bytes | 12 |
-| `0x15` | `u32`, 4 bytes | 8 |
-| `0x31` | three `f32`, 12 bytes | 7 |
-| `0x44` | text slot, 16 bytes | 3 |
-| `0x11` | `u8`, 1 byte | 3 |
-| `0x42` | not in the type table | 2 |
-| `0x13` | `u16`, 2 bytes | 1 |
-| `0x5c` | array, 16 bytes | 1 |
-| `0x01`, `0x17`, `0x30`, `0x32`, `0x52` | various | 1 each |
+| Block type | Element width | Field code of the same value |
+| ---------- | ------------- | --------------------------- |
+| `0x10` | variable, NUL-terminated text | `i8`, 1 byte |
+| `0x16` | 8 | `i32`, 4 bytes |
+| `0x4d` | **4** | 64-bit hash, 8 bytes |
+| `0x4f` | **8** | identifier, 8 bytes when the qualifier is `5` |
+| `0x31` | **16** | not in the type table |
 
-That a pool is typed by a schema field code is a **candidate** reading, not a confirmed rule: the block length is a whole multiple of that code's field width for ten of the thirteen codes, but not for every one. `0x4d` blocks are 500, 36, 132 and 472 bytes long, none divisible by the 8-byte field width, and every one of them is divisible by 4; `0x31` blocks are 112 and 448 bytes, divisible by 4 but not by the 12-byte field width. A block type therefore does not always carry the field width of the same-numbered field type.
+So a block's element width is established from the blocks themselves, not carried over from the field type table (PSIN-D14).
 
-The check that would settle it has not been run: an array field whose element descriptor is one of these codes names the block and carries the element count in its own header, so a block of length `L` reached by an array of `n` elements implies a width of `L / n`. If two independent arrays agree on one width for one code, the rule is established for that code. Until then the 116 blocks keep their bytes and stay reported as unsupported.
+### How the width is established
+
+A width is accepted only when it divides **every** stored block length of that type, and it is recorded with the evidence:
+
+| Block type | Blocks observed | Lengths (bytes) | Greatest common divisor | Width used |
+| ---------- | --------------: | --------------- | ----------------------: | ---------: |
+| `0x01` | 2 | 18, 3,860 | 2 | 1 (the field code's Boolean width; the bytes are all `0` or `1`) |
+| `0x08` | 18 | 16 … 23,240 | 8 | 8 |
+| `0x11` | 2 | 2,895, 28,418 | 1 | 1 |
+| `0x15` | 6 | 4 … 40,680 | 4 | 4 |
+| `0x21` | 11 | 12 … 40,680 | 4 | 4 |
+| `0x31` | 5 | 112, 448, 768, 1,104, 34,096 | 16 | 16 |
+| `0x32` | 1 | 393,216 | — | 12 (three floats) |
+| `0x34` | 11 | 1,408 … 1,037,232 | 16 | 16 |
+| `0x42` | 2 | 200, 400 | — | 8 (the reference width the resource form states) |
+| `0x44` | 3 | 16, 2,800, 5,168 | 16 | 16 |
+| `0x4d` | 12 | 8, 36, 64, 88, 132, 248, 472, 500, 5,000, 6,548, 49,248, 824 | 4 | 4 |
+| `0x4f` | 21 | 8 … 23,896 | 8 | 8 |
+| `0x52` | 1 | 192 | — | 16 |
+| `0x5c` | 2 | 8,272, 46,320 | 16 | 16 |
+
+Two facts come from this table. Where the field type fixes a width, the pool keeps it (`0x01`, `0x08`, `0x11`, `0x15`, `0x21`, `0x32`, `0x34`, `0x44`). Where it does not — or where it would contradict the data — the divisor of every observed length is the only width that can be right: `0x4d` blocks are 36, 132, 500 and 6,548 bytes, so no 8-byte reading exists, and `0x4d` pools hold 4-byte elements.
+
+What a `0x4d` or `0x4f` element *means* is not established. Its width is, and the values are preserved at that width.
+
+### Array-header pools (`0x5c`)
+
+A `0x5c` pool is a block of 16-byte **array headers**, each of which describes a run of elements in another block:
+
+| Offset | Type | Contents |
+| ------ | ---- | -------- |
+| `+0x00` | `u32` | element count |
+| `+0x04` | `u32` | capacity, equal to the count |
+| `+0x08` | `u64` | reference: block number in the low 20 bits, byte offset above them |
+
+The reading is confirmed on both stored blocks, and two independent facts hold for every header:
+
+| Resource | Block | Headers | Count == capacity | References |
+| -------- | ----: | ------: | ----------------: | ---------- |
+| `data.rpf!0xAFD1D892.zmt` | 94 | 517 | 517 / 517 | 498 non-null, all into block 75 (a `0x4a` hash pool); the 19 null references all state a zero count |
+| `data.rpf!0x98531060A2A91C59.rpf!0x803E392C.zmt` | 2 | 2,895 | 2,895 / 2,895 | 2,895, all into block 1 (a `0x01` byte pool) |
+
+In the second resource the spans tile block 1 exactly: the offsets rise 0, 1, 3, 4, 5 … and the implied stride is 1.0 byte over 2,894 consecutive steps, which fixes both the header layout and the 1-byte width of a `0x01` pool.
+
+The layout is the header the resource form stores in a `0x5C` field — `u32` length, `u32` capacity, `u64` reference — and not the header this container stores in one, which states its length words as `u16` and ends with a `u32` tail word. A pool element width is therefore not the field width of the same code, and here the two forms agree with each other rather than with their own field layout.
+
+A `0x5c` block is only read as headers when every header validates — counts equal, count within `0x100000`, a null reference only with a zero count, and every non-null reference inside the block it names. A block that fails any of those is kept as stored and its bytes reported.
+
+### What this closes and what remains
+
+Measured over `data.rpf` entered recursively, every row (23,075 rows, 2,573 `PSIN` payloads):
+
+| | Blocks no structure defines | Documents reported partial |
+| - | --------------------------: | ------------------------: |
+| before | 97 | 72 |
+| after | 2 | 2 |
+
+The two that remain are `0x17` (one 256-byte block) and `0x30` (one 64-byte block). Neither appears in the field type table, each is stored once, and a single block's length admits every divisor it has — 256 could be sixteen 16-byte elements or thirty-two 8-byte ones. What would settle them is a second block of the same type whose length shares only one plausible divisor, or a referencing array whose element count divides the length exactly. Until then they keep their bytes, their type word, their offset, their length and their reason.
+
+The earlier measurement in this file — 116 blocks in 89 containers, taken from 775 containers selected by declared row type — is **superseded**. It undercounted the population and is not comparable with the table above.
 
 ## What counts as a decoded container
 
@@ -284,7 +337,7 @@ A container is decoded only when all of the following hold. A container whose ou
 3. The `CHKS` checksum verifies.
 4. The structure and field tables cover the `LSCH` body exactly.
 5. The copied resource header's three counts equal the tables that were read.
-6. Every block is either a whole number of records of one structure the schema defines, or a recognised value pool.
+6. Every block is either a whole number of records of one structure the schema defines, or a pool whose element width is established, or an array-header pool whose every header validates.
 
 Partial means 1 to 5 hold but some block is neither. Unsupported means the container belongs to a family this document does not describe.
 
@@ -307,6 +360,7 @@ archive search <GAME_ROOT> --extension zmt --limit 100000 --json
 archive search <ARCHIVE> --recursive --extension zmt --limit 100000 --json
 archive inspect <ARCHIVE> --row <ROW> --json --sample 1
 archive inspect <ARCHIVE> --row <ROW> --blocks --metadata-output <FILE> --json
+archive inspect <ARCHIVE> --row <ROW> --block-table --metadata-output <FILE> --json
 archive inspect <ARCHIVE> --row <ROW> --metadata-output <FILE> --metadata-xml --json
 ```
 

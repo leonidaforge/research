@@ -19,6 +19,8 @@ The tag is a signature. Nothing here claims the bytes spell a format name, and n
 | Text references into a text block | Confirmed (ODRP-F09) |
 | Root block | Confirmed (ODRP-F13) |
 | Block type words | Confirmed for structure-typed record blocks and pools (ODRP-F14) |
+| Pool element widths | Confirmed per block type against every stored block (ODRP-F22) |
+| Block of array headers (`0x5C`) | Confirmed on the one stored block (ODRP-F22) |
 | 16-byte text slot | Unknown (ODRP-F16) |
 | Population | Confirmed, exhaustive for one archive (ODRP-F11) |
 | Document family | Partial: label and dialogue tables, and one large object graph (ODRP-F19) |
@@ -34,8 +36,8 @@ A recursive walk of `<GAME_ROOT>/data.rpf` found every row whose resource head c
 | Nested archives entered | 41 |
 | Entries walked | 23,075 |
 | Resources carrying the tag | 15,768 |
-| Decoded to full extent | 15,767 |
-| Partial | 1, for four blocks no structure, pool element or established width describes (ODRP-F17) |
+| Decoded to full extent | 15,768 |
+| Partial | 0 |
 | Distinct payloads by SHA-256 | 15,672 |
 | Row types | 1,286 type 11, 14,482 type 111 (ODRP-F18) |
 | Sizes | 848 to 14,876,672 bytes |
@@ -107,11 +109,13 @@ The type word says what the block holds (ODRP-F14):
 | `0x10` | NUL-terminated text pool | 14,520 |
 | `0x101` | One-byte boolean elements | 14,482 |
 | `0x4A`, `0x14`, `0x16`, `0x33`, `7` | Hash, word and reference pools | 5 blocks in the largest resource |
-| A field code with an established width | Elements of that type | 3 blocks in the largest resource |
+| A field code with an established width | Elements of that type | 7 blocks in the largest resource |
 
 A reference64 pool (`7`) is a list of references that no record field names; its entries still count as inbound when roots are derived.
 
-Four blocks in the whole population are none of these (ODRP-F17). Their type words are `0x31` (768 bytes), `0x4D` (68 bytes), `0x4F` (248 bytes) and `0x5C` (8,272 bytes). Each has a reason: `0x31` has no established width, `0x4D`'s length is not a whole number of its 8-byte elements, `0x4F`'s qualifier is not one the width table establishes, and a `0x5C` element is a header with a reference rather than a scalar, so a block of them cannot be read as bare elements. The bytes are kept; nothing is guessed.
+The element width of a pool is the pool's own, not the field width of the same code (ODRP-F22): `0x31` holds 16-byte elements, `0x4D` holds 4-byte elements although a `0x4D` field is 8 bytes, `0x4F` holds 8-byte elements, and `0x5C` holds the 16-byte array header this form also stores in a `0x5C` field. The container form uses the same widths, which is why one reader serves both.
+
+The four blocks of the largest resource that used to be unsupported are now read: `0x31` as 48 elements of 16 bytes, `0x4D` as 17 elements of 4 bytes, `0x4F` as 31 elements of 8 bytes, and `0x5C` as 517 array headers (ODRP-F22). Every one of the 517 states the same count and capacity, and all 498 non-null references bind to the resource's `0x4A` hash pool; the 19 null references all state a zero count. The resource therefore decodes whole: 186 blocks, no unsupported block, status `decoded`.
 
 ## Values
 
@@ -149,7 +153,8 @@ So the observed population is display text and the tables that organise it, not 
 
 - The object type byte `0x7A`, the `u16` at `+0x4E` and the pointer at `+0x40`.
 - The layout of a `0x44` 16-byte slot.
-- The four blocks of ODRP-F17. The 8,272-byte `0x5C` block divides by 16 into 517 records of the same header shape a `0x5C` field stores, which would make it a block of array headers; no field was observed naming such a block, so the reading stays a candidate.
+- The four blocks of ODRP-F17 are read (ODRP-F22): three are element pools of an established width and one is a block of 517 array headers. Their element *meanings* remain unknown, as every field's do.
+- Whether the 4-byte `0x4D` elements are hashes, indices or something else: the width is established, the value is not.
 - Every field's meaning. The decoder reports storage, not semantics.
 - Whether a resource may carry a graphics-segment block: none was observed, because no resource had a graphics page.
 
