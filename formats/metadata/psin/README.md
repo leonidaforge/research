@@ -273,8 +273,8 @@ A width is accepted only when it divides **every** stored block length of that t
 
 | Block type | Blocks observed | Lengths (bytes) | Width | Grade | Evidence |
 | ---------- | --------------: | --------------- | ----: | ----- | -------- |
-| `0x01` | 2 | 18, 3,860 | 1 | **verified** | array headers tile the pool at a one-byte stride; every byte is `0` or `1` |
-| `0x5c` | 2 | 8,272, 46,320 | 16 | **verified** | the header layout every one of the 3,412 stored elements states consistently |
+| `0x5c` | 2 | 8,272, 46,320 | 16 | **verified** | the header layout every one of the 3,412 stored elements states consistently, and every reference they carry binds a span inside the block it names |
+| `0x01` | 2 | 18, 3,860 | 1 | `fieldWidth` | the field table assigns `0x01` one byte; 2,895 headers of one container form resource tile such a pool at a stride of one byte, which corroborates the width but is not a check the decoder repeats |
 | `0x08` | 18 | 16 … 23,240 | 8 | `fieldWidth` | the field table assigns `0x08` eight bytes; every length divides |
 | `0x11` | 2 | 2,895, 28,418 | 1 | `fieldWidth` | the field table assigns one byte |
 | `0x15` | 6 | 4 … 40,680 | 4 | `fieldWidth` | the field table assigns four bytes |
@@ -291,7 +291,7 @@ A width is accepted only when it divides **every** stored block length of that t
 
 Three grades, and what each one means:
 
-- **verified** — two independent facts agree. `0x01` has both the byte values and the headers that tile it at a one-byte stride; `0x5c` has the header fields agreeing with each other in all 3,412 elements.
+- **verified** — the decoder re-checks the layout on every element of every block of that type. Only `0x5c` meets that bar: every stored element is a header whose fields agree with each other and whose reference binds a span inside the block it names. `0x01` was graded verified in an earlier version of this file on the strength of one resource's tiling; at width 1 the alignment test cannot fail and no length can contradict the width, so the grade is the field table's and the tiling is population corroboration, not evidence the decoder produces.
 - **`fieldWidth`** — the field type table assigns the same code this width, and no stored length contradicts it. The pool reading is not independently verified; the width is not in doubt for a record's storage, and no counterexample exists for the pool.
 - **`divisor`** — the width is whatever divides every stored length, and nothing else supports it. A wrong width cannot misread a block it does not divide, but it can read one it does divide with the wrong element count. The values are preserved at the stated width and no meaning is assigned to them.
 
@@ -333,9 +333,9 @@ Measured over `data.rpf` entered recursively, every row (23,075 rows, 2,573 `PSI
 | | Blocks no structure defines | Documents reported partial |
 | - | --------------------------: | ------------------------: |
 | before | 97 | 72 |
-| after | 1 | 1 |
+| after | 31 | 31 |
 
-The one that remains in `data.rpf` is a `0x30` block of 64 bytes, stored once. It is not in the field type table, and a single length admits every divisor it has — 64 could be four 16-byte elements or eight 8-byte ones. What would settle it is a second block of the same type whose length shares only one plausible divisor, or a referencing array whose element count divides the length exactly.
+The 30 blocks besides that one are `0x10` text pools whose bytes are not NUL-terminated printable ASCII. They used to be handed back as empty pools with no reason and no counter, so the container still read as decoded; they are now reported as blocks that were not read, which is why 30 documents sit in the partial column. The other one is a `0x30` block of 64 bytes, stored once. It is not in the field type table, and a single length admits every divisor it has — 64 could be four 16-byte elements or eight 8-byte ones. What would settle it is a second block of the same type whose length shares only one plausible divisor, or a referencing array whose element count divides the length exactly.
 
 A bounded scan of `packs.rpf` (30,000 rows, 40 nested archives, truncated by the row budget) holds two further types:
 
@@ -360,6 +360,8 @@ A container is decoded only when all of the following hold. A container whose ou
 6. Every block is either a whole number of records of one structure the schema defines, or a pool whose element width is established at any grade, or an array-header pool whose every header validates — where validating a header means the target block exists, the target’s element width is established, and `offset + count × stride` fits inside the target’s length, checked in 64 bits.
 
 Partial means 1 to 5 hold but some block is neither. Unsupported means the container belongs to a family this document does not describe.
+
+A note recorded against a container — alignment padding that is not zero, a header pool kept as stored, a decoded prefix cut by a limit — does not by itself make it partial: the note describes a block that was read whole, and what it says is counted separately. A block that was not read, a decoded pool shorter than its element count, or a header that disagrees with the tables does make it partial.
 
 The status is **structural**: it says what happened to the blocks, not how much of the field schema is established. A container can be `decoded` and still hold values that were reached and not read, so the document counts them beside the status:
 
