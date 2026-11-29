@@ -284,7 +284,7 @@ A width is accepted only when it divides **every** stored block length of that t
 | `0x44` | 3 | 16, 2,800, 5,168 | 16 | `fieldWidth` | the field table assigns sixteen bytes |
 | `0x52` | 1 | 192 | 16 | `fieldWidth` | the field table assigns sixteen bytes |
 | `0x4d` | 12 | 8, 36, 64, 88, 132, 248, 472, 500, 5,000, 6,548, 49,248, 824 | 4 | `divisor` | the field table assigns eight bytes, and four of these blocks are not divisible by eight |
-| `0x4f` | 21 | 8 … 23,896 | 8 | `divisor` | the field table states eight bytes only for qualifier `5`, and every stored pool was observed with qualifier `0` |
+| `0x4f` | 21 | 8 … 23,896 | 8 | `divisor` | the field table states eight bytes for qualifier `5` and sixteen for `0f`; every stored pool was observed with qualifier `0`, which neither entry covers, so the length decides |
 | `0x31` | 5 | 112, 448, 768, 1,104, 34,096 | 16 | `divisor` | every block divides by sixteen; each element is two floats followed by eight bytes that are zero in every observed element |
 | `0x17` | 326 | 1,600 … 28,800 | 8 | `divisor` | not in the field table; every block divides by eight and not by sixteen (15,960 is not), and the block examined holds 2,000 identical 8-byte values |
 | `0x42` | 2 | 200, 400 | 8 | `divisor` | the reference width the resource form states, taken as the pool's |
@@ -324,6 +324,8 @@ The layout is the header the resource form stores in a `0x5C` field — `u32` le
 
 A `0x5c` block is only read as headers when every header validates — counts equal, count within `0x100000`, a null reference only with a zero count, and every non-null reference inside the block it names. A block that fails any of those is kept as stored and its bytes reported.
 
+**Open finding, outside the pool reading.** The *field* layout is not established, and in the population it does not decode at all. In `data.rpf!0x98531060A2A91C59.rpf!0x803E392C.zmt` all 3,861 array fields are type `0x5C` and every one of them holds an error: 2,917 state a length whose capacity word is zero under the container's field layout, and 943 name an element descriptor type (`0x54f`) the schema does not decode. The document still reads as `decoded`, because every block was read to its full extent, and it states `undecodedContainers: 3884` and `unresolvedReferences: 2921` beside that verdict. Whether the field layout's capacity word means what the reader assumes, or the array elements are simply not read yet, is not settled here. Reading array and map elements is a separate piece of work.
+
 ### What this closes and what remains
 
 Measured over `data.rpf` entered recursively, every row (23,075 rows, 2,573 `PSIN` payloads):
@@ -359,6 +361,17 @@ A container is decoded only when all of the following hold. A container whose ou
 
 Partial means 1 to 5 hold but some block is neither. Unsupported means the container belongs to a family this document does not describe.
 
+The status is **structural**: it says what happened to the blocks, not how much of the field schema is established. A container can be `decoded` and still hold values that were reached and not read, so the document counts them beside the status:
+
+| Count | What it says | `data.rpf`, whole population |
+| ----- | ------------ | ---------------------------: |
+| `opaquePools` | pools whose element values are kept as bytes | 44 |
+| `truncatedPools` | pools whose decoded prefix is shorter than their element count | 0 |
+| `undecodedContainers` | arrays and maps whose span resolved and whose elements or entries were not read | 169,313 |
+| `unresolvedReferences` | references, text values and container spans that bind nowhere | 71,030 |
+
+Folding those into the status would make a structural verdict depend on how much of the field schema is decoded, and would hide the pools behind it. The rule is one function per form, and the CLI, JSON, XML and the desktop viewer all read it rather than derive their own.
+
 ## Unsupported containers
 
 | Variant | Rows | Evidence |
@@ -393,7 +406,7 @@ No game bytes, table dumps or extracted payloads are stored in this repository.
 - The search enters a nested archive only when the row's type declares the archive type. A row whose type is undeclared but whose payload is an archive is not entered, so the 9,365 figure is a floor for a second reason.
 - The block-table, schema and header findings are confirmed on the containers that decoded. The 62 `PMAP` containers are outside everything here except their section tags.
 - The type codes are adopted from a community specification and corroborated only in the weak sense that the values they produce are coherent (floats that look like positions and colours, references that bind to whole records, arrays whose lengths match their blocks). They are not derived from game code.
-- 116 blocks in 89 containers hold a type the schema does not define. Their bytes are kept but not interpreted. Their type words are codes the schema uses for fields, and the candidate reading that such a block is a pool of that scalar type is recorded above.
+- The exhaustive measurement stands in `### What this closes and what remains`: one `0x30` block in `data.rpf`, and the `0x13` and `0x30` representations the wider scan found. The earlier figure of 116 blocks in 89 containers, taken from a partial selection, is superseded.
 - No field meaning is established, so no structure is assigned a purpose.
 - The `.zmt` rows in this installation hold gameplay, effect, AI, container, UI and level metadata. Nothing in the population was established to be a vehicle, ped or weapon definition; see the note on vehicle names below.
 

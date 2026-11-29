@@ -51,6 +51,15 @@ A recursive walk of `<GAME_ROOT>/data.rpf` found every row whose resource head c
 
 The 15,768 rows come from 16 distinct nested archives: `data.rpf` itself and 15 rows inside it. One nested archive holds 1,247 of them and the rest are spread over the others, up to 1,114 each.
 
+The status is **structural**: `decoded` means every block was read to its full extent, not that every field's meaning is established. What was reached and not read is counted beside it, over the same population:
+
+| Count | Value |
+| ----- | ----: |
+| `opaquePools` | 3 |
+| `truncatedPools` | 0 |
+| `undecodedContainers` | 4,745 |
+| `unresolvedReferences` | 0 |
+
 ## Stored layout
 
 All words are little-endian. Offsets are in the reconstructed system segment.
@@ -118,6 +127,8 @@ The element width of a pool is the pool's own, not the field width of the same c
 Each width carries the grade of its evidence, because dividing every stored length is necessary and not sufficient: a wrong width divides too, and then counts the wrong number of elements. `0x5C` is **verified** — the header's four fields agree with each other across all 517 elements, and the references they carry tile the target block. `0x31`, `0x4D` and `0x4F` carry the `divisor` grade: their widths are their own because no other divisor exists, and nothing independent confirms them. A `0x31` element is 16 bytes — two `f32` and then eight bytes that are zero in every observed element; what those eight bytes are is not established.
 
 The four blocks of the largest resource that used to be unsupported are now read: `0x31` as 48 elements of 16 bytes, `0x4D` as 17 elements of 4 bytes, `0x4F` as 31 elements of 8 bytes, and `0x5C` as 517 array headers (ODRP-F22). Every one of the 517 states the same count and capacity — a property of every observed header, not a proven invariant — and all 498 non-null references bind to the resource's `0x4A` hash pool; the 19 null references all state a zero count. Each binding is checked against the whole span rather than the offset alone: `offset + count × stride` has to fit inside the target block's length, and all 498 do. The resource therefore decodes whole: 186 blocks, no unsupported block, status `decoded`.
+
+A pool's element layout is not the container's field layout for the same type word. A `0x5C` pool element is `{u32 count, u32 capacity, u64 reference}`; a `0x5C` field states its length words as `u16` and ends with a `u32` tail. The verified grade covers the pool element only. Array element decoding is a separate piece of work, and this document states none of it.
 
 ## Values
 
