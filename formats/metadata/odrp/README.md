@@ -19,8 +19,8 @@ The tag is a signature. Nothing here claims the bytes spell a format name, and n
 | Text references into a text block | Confirmed (ODRP-F09) |
 | Root block | Confirmed (ODRP-F13) |
 | Block type words | Confirmed for structure-typed record blocks and pools (ODRP-F14) |
-| Pool element widths | Confirmed per block type against every stored block (ODRP-F22) |
-| Block of array headers (`0x5C`) | Confirmed on the one stored block (ODRP-F22) |
+| Pool element widths | Graded per block type; `0x5C` verified, `0x31`/`0x4D`/`0x4F` from the divisor (ODRP-F22) |
+| Block of array headers (`0x5C`) | Verified on the one stored block: 517 headers, every span inside its target (ODRP-F22) |
 | 16-byte text slot | Unknown (ODRP-F16) |
 | Population | Confirmed, exhaustive for one archive (ODRP-F11) |
 | Document family | Partial: label and dialogue tables, and one large object graph (ODRP-F19) |
@@ -115,7 +115,9 @@ A reference64 pool (`7`) is a list of references that no record field names; its
 
 The element width of a pool is the pool's own, not the field width of the same code (ODRP-F22): `0x31` holds 16-byte elements, `0x4D` holds 4-byte elements although a `0x4D` field is 8 bytes, `0x4F` holds 8-byte elements, and `0x5C` holds the 16-byte array header this form also stores in a `0x5C` field. The container form uses the same widths, which is why one reader serves both.
 
-The four blocks of the largest resource that used to be unsupported are now read: `0x31` as 48 elements of 16 bytes, `0x4D` as 17 elements of 4 bytes, `0x4F` as 31 elements of 8 bytes, and `0x5C` as 517 array headers (ODRP-F22). Every one of the 517 states the same count and capacity, and all 498 non-null references bind to the resource's `0x4A` hash pool; the 19 null references all state a zero count. The resource therefore decodes whole: 186 blocks, no unsupported block, status `decoded`.
+Each width carries the grade of its evidence, because dividing every stored length is necessary and not sufficient: a wrong width divides too, and then counts the wrong number of elements. `0x5C` is **verified** — the header's four fields agree with each other across all 517 elements, and the references they carry tile the target block. `0x31`, `0x4D` and `0x4F` carry the `divisor` grade: their widths are their own because no other divisor exists, and nothing independent confirms them. A `0x31` element is 16 bytes — two `f32` and then eight bytes that are zero in every observed element; what those eight bytes are is not established.
+
+The four blocks of the largest resource that used to be unsupported are now read: `0x31` as 48 elements of 16 bytes, `0x4D` as 17 elements of 4 bytes, `0x4F` as 31 elements of 8 bytes, and `0x5C` as 517 array headers (ODRP-F22). Every one of the 517 states the same count and capacity — a property of every observed header, not a proven invariant — and all 498 non-null references bind to the resource's `0x4A` hash pool; the 19 null references all state a zero count. Each binding is checked against the whole span rather than the offset alone: `offset + count × stride` has to fit inside the target block's length, and all 498 do. The resource therefore decodes whole: 186 blocks, no unsupported block, status `decoded`.
 
 ## Values
 

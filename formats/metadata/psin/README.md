@@ -19,8 +19,8 @@ Numbers as of 2026-11-28. Confidence is **confirmed**, **inferred** or **unknown
 | Arrays and maps | Confirmed (PSIN-D09, PSIN-D10) |
 | Field and structure name hashing | Confirmed (PSIN-D12) |
 | Type codes and their widths | Inferred from an external specification, corroborated by decoding (PSIN-D11) |
-| Pool element widths | Confirmed per block type against every stored block (PSIN-D14) |
-| Array-header pools (`0x5c`) | Confirmed on both stored blocks (PSIN-D14) |
+| Pool element widths | Graded per block type: `0x01`/`0x5c` verified, six types from the field table, five from the divisor alone (PSIN-D14) |
+| Array-header pools (`0x5c`) | Confirmed on both stored blocks: 3,412 headers, every span inside its target (PSIN-D14) |
 | Field semantics | Unknown |
 | Every structure block decodable | **No**: one `0x30` block in `data.rpf`, and the `0x13` pools of `packs.rpf` |
 | `PMAP` family decoded | **No**: 62 containers stop at the framing |
@@ -269,29 +269,35 @@ So a block's element width is established from the blocks themselves, not carrie
 
 ### How the width is established
 
-A width is accepted only when it divides **every** stored block length of that type, and it is recorded with the evidence:
+A width is accepted only when it divides **every** stored block length of that type. Divisibility is necessary, not sufficient: a wrong width can divide every length and then give the wrong element count. Each width therefore carries the grade of its evidence.
 
-| Block type | Blocks observed | Lengths (bytes) | Greatest common divisor | Width used |
-| ---------- | --------------: | --------------- | ----------------------: | ---------: |
-| `0x01` | 2 | 18, 3,860 | 2 | 1 (the field code's Boolean width; the bytes are all `0` or `1`) |
-| `0x08` | 18 | 16 … 23,240 | 8 | 8 |
-| `0x11` | 2 | 2,895, 28,418 | 1 | 1 |
-| `0x15` | 6 | 4 … 40,680 | 4 | 4 |
-| `0x17` | 326 | 1,600 … 28,800 | 8 | 8 |
-| `0x21` | 11 | 12 … 40,680 | 4 | 4 |
-| `0x31` | 5 | 112, 448, 768, 1,104, 34,096 | 16 | 16 |
-| `0x32` | 1 | 393,216 | — | 12 (three floats) |
-| `0x34` | 11 | 1,408 … 1,037,232 | 16 | 16 |
-| `0x42` | 2 | 200, 400 | — | 8 (the reference width the resource form states) |
-| `0x44` | 3 | 16, 2,800, 5,168 | 16 | 16 |
-| `0x4d` | 12 | 8, 36, 64, 88, 132, 248, 472, 500, 5,000, 6,548, 49,248, 824 | 4 | 4 |
-| `0x4f` | 21 | 8 … 23,896 | 8 | 8 |
-| `0x52` | 1 | 192 | — | 16 |
-| `0x5c` | 2 | 8,272, 46,320 | 16 | 16 |
+| Block type | Blocks observed | Lengths (bytes) | Width | Grade | Evidence |
+| ---------- | --------------: | --------------- | ----: | ----- | -------- |
+| `0x01` | 2 | 18, 3,860 | 1 | **verified** | array headers tile the pool at a one-byte stride; every byte is `0` or `1` |
+| `0x5c` | 2 | 8,272, 46,320 | 16 | **verified** | the header layout every one of the 3,412 stored elements states consistently |
+| `0x08` | 18 | 16 … 23,240 | 8 | `fieldWidth` | the field table assigns `0x08` eight bytes; every length divides |
+| `0x11` | 2 | 2,895, 28,418 | 1 | `fieldWidth` | the field table assigns one byte |
+| `0x15` | 6 | 4 … 40,680 | 4 | `fieldWidth` | the field table assigns four bytes |
+| `0x21` | 11 | 12 … 40,680 | 4 | `fieldWidth` | the field table assigns four bytes |
+| `0x32` | 1 | 393,216 | 12 | `fieldWidth` | the field table assigns twelve bytes |
+| `0x34` | 11 | 1,408 … 1,037,232 | 16 | `fieldWidth` | the field table assigns sixteen bytes |
+| `0x44` | 3 | 16, 2,800, 5,168 | 16 | `fieldWidth` | the field table assigns sixteen bytes |
+| `0x52` | 1 | 192 | 16 | `fieldWidth` | the field table assigns sixteen bytes |
+| `0x4d` | 12 | 8, 36, 64, 88, 132, 248, 472, 500, 5,000, 6,548, 49,248, 824 | 4 | `divisor` | the field table assigns eight bytes, and four of these blocks are not divisible by eight |
+| `0x4f` | 21 | 8 … 23,896 | 8 | `divisor` | the field table states eight bytes only for qualifier `5`, and every stored pool was observed with qualifier `0` |
+| `0x31` | 5 | 112, 448, 768, 1,104, 34,096 | 16 | `divisor` | every block divides by sixteen; each element is two floats followed by eight bytes that are zero in every observed element |
+| `0x17` | 326 | 1,600 … 28,800 | 8 | `divisor` | not in the field table; every block divides by eight and not by sixteen (15,960 is not), and the block examined holds 2,000 identical 8-byte values |
+| `0x42` | 2 | 200, 400 | 8 | `divisor` | the reference width the resource form states, taken as the pool's |
 
-Two facts come from this table. Where the field type fixes a width, the pool keeps it (`0x01`, `0x08`, `0x11`, `0x15`, `0x21`, `0x32`, `0x34`, `0x44`). Where it does not — or where it would contradict the data — the divisor of every observed length is the only width that can be right: `0x4d` blocks are 36, 132, 500 and 6,548 bytes, so no 8-byte reading exists, and `0x4d` pools hold 4-byte elements. `0x17` is not in the field table at all; its 327 blocks divide by 8 and not by 16 (15,960 bytes is not a multiple of 16), and the block examined holds 2,000 identical 8-byte values, so 8 is the width.
+Three grades, and what each one means:
 
-What a `0x4d` or `0x4f` element *means* is not established. Its width is, and the values are preserved at that width.
+- **verified** — two independent facts agree. `0x01` has both the byte values and the headers that tile it at a one-byte stride; `0x5c` has the header fields agreeing with each other in all 3,412 elements.
+- **`fieldWidth`** — the field type table assigns the same code this width, and no stored length contradicts it. The pool reading is not independently verified; the width is not in doubt for a record's storage, and no counterexample exists for the pool.
+- **`divisor`** — the width is whatever divides every stored length, and nothing else supports it. A wrong width cannot misread a block it does not divide, but it can read one it does divide with the wrong element count. The values are preserved at the stated width and no meaning is assigned to them.
+
+What a `0x4d`, `0x4f`, `0x31` or `0x17` element *means* is not established. Its boundaries are, and the bytes are preserved at that width.
+
+**The `0x31` element is 16 bytes**: two `f32` and then eight bytes that are zero in every observed element. An earlier note in this file called the element "three `f32` and a zero word", which accounts for 12 bytes; that wording is superseded. Whether the trailing eight bytes are unused padding, a reserved pair of words or something else is not established.
 
 ### Array-header pools (`0x5c`)
 
@@ -300,7 +306,7 @@ A `0x5c` pool is a block of 16-byte **array headers**, each of which describes a
 | Offset | Type | Contents |
 | ------ | ---- | -------- |
 | `+0x00` | `u32` | element count |
-| `+0x04` | `u32` | capacity, equal to the count |
+| `+0x04` | `u32` | capacity, equal to the count in every observed header |
 | `+0x08` | `u64` | reference: block number in the low 20 bits, byte offset above them |
 
 The reading is confirmed on both stored blocks, and two independent facts hold for every header:
@@ -310,7 +316,9 @@ The reading is confirmed on both stored blocks, and two independent facts hold f
 | `data.rpf!0xAFD1D892.zmt` | 94 | 517 | 517 / 517 | 498 non-null, all into block 75 (a `0x4a` hash pool); the 19 null references all state a zero count |
 | `data.rpf!0x98531060A2A91C59.rpf!0x803E392C.zmt` | 2 | 2,895 | 2,895 / 2,895 | 2,895, all into block 1 (a `0x01` byte pool) |
 
-In the second resource the spans tile block 1 exactly: the offsets rise 0, 1, 3, 4, 5 … and the implied stride is 1.0 byte over 2,894 consecutive steps, which fixes both the header layout and the 1-byte width of a `0x01` pool.
+Equality of the two length words is a property of every observed header, not a proven format invariant: no header with a count below its capacity was observed, and nothing establishes that such a header is malformed. A reader that meets one has no basis for calling it an error, so it should keep the bytes and report what it saw.
+
+A header's reference has to state a span the target block can hold: the offset alone is not sufficient evidence, because `count` elements of the target's element stride can run past the end of the block the offset names. In the second resource every span fits: the 2,895 headers tile block 1 exactly, with offsets rising 0, 1, 3, 4, 5 … and an implied stride of 1.0 byte over 2,894 steps, which fixes both the header layout and the 1-byte width of a `0x01` pool.
 
 The layout is the header the resource form stores in a `0x5C` field — `u32` length, `u32` capacity, `u64` reference — and not the header this container stores in one, which states its length words as `u16` and ends with a `u32` tail word. A pool element width is therefore not the field width of the same code, and here the two forms agree with each other rather than with their own field layout.
 
@@ -347,7 +355,7 @@ A container is decoded only when all of the following hold. A container whose ou
 3. The `CHKS` checksum verifies.
 4. The structure and field tables cover the `LSCH` body exactly.
 5. The copied resource header's three counts equal the tables that were read.
-6. Every block is either a whole number of records of one structure the schema defines, or a pool whose element width is established, or an array-header pool whose every header validates.
+6. Every block is either a whole number of records of one structure the schema defines, or a pool whose element width is established at any grade, or an array-header pool whose every header validates — where validating a header means the target block exists, the target’s element width is established, and `offset + count × stride` fits inside the target’s length, checked in 64 bits.
 
 Partial means 1 to 5 hold but some block is neither. Unsupported means the container belongs to a family this document does not describe.
 
