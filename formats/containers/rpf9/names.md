@@ -399,6 +399,8 @@ Run 1 walked every archive of the installation and saw the types 0, 5, 11, 66, 8
 One row is unreadable: row 0 of the nested archive `script.rpf!/row:0`, of type 89. It declares one chunk with encoding 2, logical size 1,310,720 bytes, 331,728 stored bytes, and payload cipher type 17 with key id `0x1000002D`. The transform verifier accepts no candidate keystream under either range rule, and the recovery scanner finds no zlib stream in that region. The stored bytes are not a plain zlib, raw deflate, LZMA or bzip2 stream, which is expected behind the transform and does not identify the blocker. The installation contains no other type 89 row, so there is no peer to compare against. The published reader will not weaken its verification to read it.
 
 ## Synthetic example
+
+| Field                        | Value                                                 |
 | ---------------------------- | ----------------------------------------------------- |
 | Rest                         | `Sub\Dir/Item.Name.rpf`                               |
 | Stem, extension              | `Sub\Dir/Item.Name`, `rpf`                            |
