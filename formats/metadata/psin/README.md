@@ -4,7 +4,7 @@ A GTA VI `.zmt` row holds a `PSIN` container whose first section is `LSCH`. Insi
 
 The framing — the section walk, the `LSCH` descriptor table, the `PMAP` family and the `CHKS` checksum — is documented separately in [unknown/psin](../../unknown/psin/README.md). Findings there keep their `PSIN-F` numbers; the findings here use `PSIN-D` numbers.
 
-Numbers as of 2026-11-28. Confidence is **confirmed**, **inferred** or **unknown**, in the sense the rest of this repository uses.
+Numbers as of 2026-11-29. Confidence is **confirmed**, **inferred** or **unknown**, in the sense the rest of this repository uses.
 
 ## Status
 
@@ -19,7 +19,10 @@ Numbers as of 2026-11-28. Confidence is **confirmed**, **inferred** or **unknown
 | Arrays and maps | Confirmed (PSIN-D09, PSIN-D10) |
 | Field and structure name hashing | Confirmed (PSIN-D12) |
 | Type codes and their widths | Inferred from an external specification, corroborated by decoding (PSIN-D11) |
-| Pool element widths | Graded per block type: `0x01`/`0x5c` verified, six types from the field table, five from the divisor alone (PSIN-D14) |
+| Pool element widths | Graded per block type: `0x5c` verified, six types from the field table, five from the divisor alone (PSIN-D14) |
+| Array and map headers | Confirmed: `0x52`/`0x71` keep their own layouts, `0x5c`/`0x75` store `u32` length, `u32` capacity, `u64` reference (PSIN-D15) |
+| Array elements | Confirmed for structure, reference, hash, enumeration and scalar elements; element bytes kept where the element value is not established (PSIN-D16) |
+| Map entries | Confirmed: entries are whole records of the target block's structure, in stored order (PSIN-D16) |
 | Array-header pools (`0x5c`) | Confirmed on both stored blocks: 3,412 headers, every span inside its target (PSIN-D14) |
 | Field semantics | Unknown |
 | Every structure block decodable | **No**: one `0x30` block in `data.rpf`, and the `0x13` pools of `packs.rpf` |
@@ -147,7 +150,7 @@ The low 16 bits are the type code; the high 16 bits qualify it and, for arrays, 
 | `0x50` | inline array: `auxiliary` elements of the descriptor | count × element | Inferred |
 | `0x52` / `0x5c` | array | 16 | Confirmed |
 | `0x60` / `0x62` | enumeration value | 1 / 4 | Inferred |
-| `0x65` | bit set | 16 | Inferred |
+| `0x65` | bit set | 4 per 32 declared bits in the qualifier | Inferred |
 | `0x71` / `0x75` | map | 24 / 16 | Confirmed |
 
 The width of a field is also available from the schema itself: the next named field's offset, or the structure's size for the last field. That extent is reported for every field, so a field whose type is not in the table still has a known byte range.
@@ -193,23 +196,51 @@ No pointer above `0x5FF…` occurs: `0x5xxxxxxx` and `0x6xxxxxxx` values are not
 
 ## Arrays and maps
 
-| Form | Header |
-| ---- | ------ |
-| array `0x52` | `u64` reference, `u16` length, `u16` capacity, `u32` zero |
-| array `0x5c` | `u16` length, `u16` capacity, `u64` reference, `u32` zero |
-| map `0x71` | `u64` one, `u64` reference, `u16` length, `u16` capacity, `u32` zero |
-| map `0x75` | `u16` length, `u16` capacity, `u64` reference, `u32` zero |
+Two header layouts exist, and which one a type uses is not a matter of taste: the bytes decide it.
 
-In every observed header the length and capacity words are equal and the trailing word is zero. The reference names the block that holds the elements, and the element descriptor's index in the owning structure's field list is the type word's qualifier for an array and the low and high halves of the auxiliary word for a map.
+| Form | Header | Confidence |
+| ---- | ------ | ---------- |
+| array `0x52` | `u64` reference, `u16` length, `u16` capacity, `u32` zero | Confirmed |
+| array `0x5c` | `u32` length, `u32` capacity, `u64` reference | Confirmed (PSIN-D15) |
+| map `0x71` | `u64` one, `u64` reference, `u16` length, `u16` capacity, `u32` zero | Confirmed |
+| map `0x75` | `u32` length, `u32` capacity, `u64` reference | Confirmed (PSIN-D15) |
 
-An array's element descriptor may name:
+**Superseded.** An earlier version of this file stated `0x5c` and `0x75` as `u16` length, `u16` capacity, `u64` reference, `u32` zero. That reading is refuted by the bytes: in a `0x5c` field whose header is `CD 01 00 00 CD 01 00 00 02 00 C0 05 …` the length and capacity are both 461 and the reference begins at byte 8, and the `u16` reading takes the capacity from the length's high half (always zero below 65,536) and the reference four bytes early. Every non-empty container that failed under the old reading fails exactly this way: 106,192 arrays and 8,122 maps reported a length that disagreed with a zero capacity, and the reference they read named no block. The corrected layout is the one a `0x5c` pool element holds and the one the resource form reads, so the two forms agree.
 
-- a structure: the block holds that structure's records, and each element is a whole record;
-- a reference: the block is a reference pool and the array selects 8-byte words;
-- a 32-bit hash: the block is a hash pool and the array selects 4-byte words;
-- an enumeration: the block is a 32-bit value pool.
+The length word is how many elements the array holds; the capacity word is how many its buffer has room for. A length within the capacity is read as that many elements. A length **beyond** the capacity contradicts the buffer and is reported, not guessed at. For a `0x71` map the two words are equal in every observed map and a length beyond the capacity is a contradiction; for a `0x75` map they are *different quantities* — the entry count and the hash-bucket count — and are never compared. A `0x71` map that holds nothing is an all-zero header, so its count is read before its leading `one` word is checked.
 
-A map's reference names a block of entry structures; each entry is a record of that structure, and its fields are the stored key and value.
+An array's element descriptor is the field whose name hash is `0x100` and whose index is the type word's qualifier; a map's key and value descriptors are the low and high halves of its auxiliary word. The descriptor's type word is the element type.
+
+## Compound values (2026-11-29)
+
+The element or entry representation is chosen by what the bytes establish, in this order. Nothing is inferred from a block's length divided by a count.
+
+| Element type | Reading | Confidence |
+| ------------ | ------- | ---------- |
+| a structure (`0x05`) | the target block must be that structure's block, the offset a whole record, and `count` whole records are linked in place | Confirmed |
+| a reference (`0x07`) | 8-byte words, each bound on its own | Confirmed |
+| a 32-bit hash (`0x4a`) | 4-byte words, with name candidates beside them | Confirmed |
+| an enumeration (`0x60`, `0x62`) | 1- or 4-byte values matched against the table | Confirmed |
+| any other code | the descriptor's own width where `count × width` fits the span, else the target block's width, else the block's pool type; the elements are read as values when a reader consumes exactly that stride, and kept as bytes when none does | Confirmed for the width, candidate for the value |
+| a code with no width anywhere | not read; the descriptor and the bytes are kept | — |
+
+The stride rule has three candidates and each is a statement the bytes can contradict: the descriptor's field-table width, the target block's own pool width, and the target block's typed-pool stride. The first candidate that the header's own count fits wins. When none fits, the span is shorter than the header states: the descriptor's width still stands and the elements are read until the block ends, which is reported as a truncation.
+
+Three outcomes are kept apart in the value model, and the counts state them apart:
+
+| Outcome | Meaning |
+| ------- | ------- |
+| elements read | the element values are established (`scalars`, `hash32`, `enum32`, `reference`, `structure`, `records`) |
+| elements kept | the stride is established and the value is not: the bytes are kept at that stride |
+| empty | the count is zero, so no element value exists; the element type word is kept even when this decoder does not interpret it |
+
+An empty array is not a decoding failure: there is no value to miss. An array of an uninterpreted element type that **holds** elements is one, and it is counted as such.
+
+A container failure carries a stable category beside its text, so a population can be aggregated without parsing messages: `null_reference`, `block_outside_table`, `offset_past_block`, `descriptor_missing`, `element_type_undecoded`, `element_structure_unknown`, `span_past_block`, `offset_misaligned`, `target_type_mismatch`, `length_capacity_differ`, `trailing_word_non_zero`, `budget_refused`.
+
+A map's entries are whole records of the structure the target block's type names, in stored order. Duplicate keys are therefore preserved as separate entries, and the key and value are read from each record's fields by the descriptors the map names - a map is never folded into an object.
+
+Every element read spends the document's value budget. An array is cut by the budget that is left and says how many of its elements were read; a block whose records do not fit is cut the same way. A truncated array is never reported as complete.
 
 ## Value pools
 
@@ -324,7 +355,7 @@ The layout is the header the resource form stores in a `0x5C` field — `u32` le
 
 A `0x5c` block is only read as headers when every header validates — counts equal, count within `0x100000`, a null reference only with a zero count, and every non-null reference inside the block it names. A block that fails any of those is kept as stored and its bytes reported.
 
-**Open finding, outside the pool reading.** The *field* layout is not established, and in the population it does not decode at all. In `data.rpf!0x98531060A2A91C59.rpf!0x803E392C.zmt` all 3,861 array fields are type `0x5C` and every one of them holds an error: 2,917 state a length whose capacity word is zero under the container's field layout, and 943 name an element descriptor type (`0x54f`) the schema does not decode. The document still reads as `decoded`, because every block was read to its full extent, and it states `undecodedContainers: 3884` and `unresolvedReferences: 2921` beside that verdict. Whether the field layout's capacity word means what the reader assumes, or the array elements are simply not read yet, is not settled here. Reading array and map elements is a separate piece of work.
+**Settled (2026-11-29).** The *field* layout of `0x5c` is the same `u32` length, `u32` capacity, `u64` reference the pool element holds. The open finding recorded here earlier - 2,917 array fields of one resource stating a length whose capacity read as zero, 943 naming an element type (`0x54f`) that was not decoded - had two causes. The capacity read as zero because it was taken from the length's high half; the element types were not decoded because no array element type other than structure, reference, hash and enumeration was read. Both are corrected: that resource's arrays now read their elements, and its references bind. The `0x54f` element type is still not interpreted, so its bytes are kept at the stride the target block establishes, and the element values are reported as not established rather than as absent.
 
 ### What this closes and what remains
 
@@ -333,7 +364,9 @@ Measured over `data.rpf` entered recursively, every row (23,075 rows, 2,573 `PSI
 | | Blocks no structure defines | Documents reported partial |
 | - | --------------------------: | ------------------------: |
 | before | 97 | 72 |
-| after | 31 | 31 |
+| after | 31 | 34 |
+
+The partial count rose by three in the compound-value pass, and the reason is stated rather than hidden: reading array and map elements spends the document's value budget, so a document whose values exceed it now reports the blocks that were cut. Four documents report a truncated pool; before, their elements were not read at all, so nothing was cut and nothing was said. The container that holds more than a million values is `data.rpf` row 143.
 
 The 30 blocks besides that one are `0x10` text pools whose bytes are not NUL-terminated printable ASCII. They used to be handed back as empty pools with no reason and no counter, so the container still read as decoded; they are now reported as blocks that were not read, which is why 30 documents sit in the partial column. The other one is a `0x30` block of 64 bytes, stored once. It is not in the field type table, and a single length admits every divisor it has — 64 could be four 16-byte elements or eight 8-byte ones. What would settle it is a second block of the same type whose length shares only one plausible divisor, or a referencing array whose element count divides the length exactly.
 
@@ -369,8 +402,13 @@ The status is **structural**: it says what happened to the blocks, not how much 
 | ----- | ------------ | ---------------------------: |
 | `opaquePools` | pools whose element values are kept as bytes | 44 |
 | `truncatedPools` | pools whose decoded prefix is shorter than their element count | 0 |
-| `undecodedContainers` | arrays and maps whose span resolved and whose elements or entries were not read | 169,313 |
-| `unresolvedReferences` | references, text values and container spans that bind nowhere | 71,030 |
+| `undecodedContainers` | arrays and maps whose span resolved and whose elements or entries were not read | 30 |
+| `unresolvedReferences` | references, text values and container spans that bind nowhere | 0 |
+| `containerFaults` | the same containers by stable failure category | 28 `element_type_undecoded`, 2 `budget_refused` |
+| `arraysEmptyUnknownType` | empty arrays whose element type no width is established for | 32,383 |
+| `arrayElementsKept` | array elements whose stride is established and whose value is not | 35,413 |
+
+Those four figures are measured over `data.rpf` entered recursively on 2026-11-29, after the `0x5c`/`0x75` layout correction and the compound-value reading. The earlier figures - 169,313 undecoded containers and 71,030 unresolved references - are **superseded**; they are the counts of the same population under the reading that took the `0x5c` capacity from the length's high half and could not read a scalar or kept element.
 
 Folding those into the status would make a structural verdict depend on how much of the field schema is decoded, and would hide the pools behind it. The rule is one function per form, and the CLI, JSON, XML and the desktop viewer all read it rather than derive their own.
 
@@ -409,12 +447,16 @@ No game bytes, table dumps or extracted payloads are stored in this repository.
 - The block-table, schema and header findings are confirmed on the containers that decoded. The 62 `PMAP` containers are outside everything here except their section tags.
 - The type codes are adopted from a community specification and corroborated only in the weak sense that the values they produce are coherent (floats that look like positions and colours, references that bind to whole records, arrays whose lengths match their blocks). They are not derived from game code.
 - The exhaustive measurement stands in `### What this closes and what remains`: one `0x30` block in `data.rpf`, and the `0x13` and `0x30` representations the wider scan found. The earlier figure of 116 blocks in 89 containers, taken from a partial selection, is superseded.
+- The element types `0x14`, `0x17`, `0x30`, `0x31`, `0x35`, `0x36`, `0x42`, `0x4b`, `0x53`, `0x5a`, `0x61`, `0x73`, `0x76`, `0x77` and the `0x4d`/`0x4f` family with a non-zero second byte (`0x0e4d`, `0x054f`, `0x124d`, …) are not interpreted. Their bytes are kept where a stride and an extent are established, and 1,850,868 values in `data.rpf` are reported unresolved for that reason. The second byte of a `0x4d`/`0x4f` code is **not** the field-table width: a `0x0e4d` field occupies four bytes in every occurrence, while `type_width` states eight for `0x4d`. What the second byte selects is not established.
+- The `0x65` bit set is read at four bytes per 32 declared bits. Every observed bit set declares 1 to 32 bits and occupies four bytes (358,775 values over 24 distinct counts, all with a four-byte field extent); a larger count is sized by the same rule, which no observed value exercises.
 - No field meaning is established, so no structure is assigned a purpose.
 - The `.zmt` rows in this installation hold gameplay, effect, AI, container, UI and level metadata. Nothing in the population was established to be a vehicle, ped or weapon definition; see the note on vehicle names below.
 
 ## Open questions
 
-- What do the 116 blocks whose type no structure defines hold? Their type words are field type codes, but the element width does not follow the field width for every code; an array's element count against the block length would decide it.
+- What do the blocks whose type no structure defines hold? Their type words are field type codes, but the element width does not follow the field width for every code; an array's element count against the block length would decide it.
+- What does the second byte of a `0x4d`/`0x4f` type code select? A `0x0e4d` field is four bytes and a `0x054f` field is eight in every occurrence, so the base code's width does not apply to the composite; the selector itself is not identified.
+- What are the 28 arrays whose element type establishes no width, and the 2 containers the value budget refused? The first is the `0x30` block above; the second is one document that holds more than a million values.
 - What is the `PMAP` family's instance layout?
 - What does the structure signature word protect or identify?
 - What do the `0x14`, `0x16` and `0x33` pools hold?
@@ -423,4 +465,35 @@ No game bytes, table dumps or extracted payloads are stored in this repository.
 
 ## Note: vehicle names in `data/ai/vehiclelayoutsets`
 
-`data/ai/vehiclelayoutsets` (1,497,144 bytes, 14 structures, 10 blocks) holds a 3,431-element `0x4a` hash pool. Nine distinct values in the decoded document equal the case-sensitive hash of a curated GTA VI vehicle model name, including `manana` (36 occurrences) and `caddy` (8). The values sit in 32-bit hash arrays whose owning field and element descriptor are not named, and the structures' names do not resolve, so **no vehicle-to-record mapping is established**. It is recorded as a lead, not a finding.
+`data/ai/vehiclelayoutsets` is `data.rpf` row 420 (1,497,144 bytes, 14 structures, 10 blocks). It holds a 3,431-element `0x4a` hash pool in block 9. Nine distinct values in that pool equal the case-sensitive hash of a curated GTA VI vehicle model name, including `manana` (36 occurrences) and `caddy` (8). Whether any field *names* the pool is not established, so **no vehicle-to-record mapping is established**. It is recorded as a lead, not a finding.
+
+The compound-value pass changed what this document gives up, and the change is large enough to record (PSIN-D16):
+
+| | Before 2026-11-29 | After |
+| - | ----------------- | ----- |
+| Containers read | 474 | 179,722 |
+| Containers not read | 178,674 | 0 |
+| Array elements read | 0 | 173,398 |
+| References binding nowhere | thousands, from misread headers | 0 |
+| Status | `decoded` | `decoded` |
+
+The document is built almost entirely out of `0x5c` arrays, which is the type whose field header was read four bytes early: 473 empty arrays were read and every non-empty one failed. What the schema says now, field by field:
+
+| Structure | Field | Type | Descriptor | Reading now |
+| --------- | ----- | ---- | ---------- | ----------- |
+| `0xE5FB6F57` (56 B) | `0x5EED6F20` | array `0x5c` | structure `0x082D946D` | `count` records linked in the target block |
+| `0xE5FB6F57` | `0xEE2CF3AE` | array `0x5c` | structure `0x1C8A2D29` | `count` records linked |
+| `0xE5FB6F57` | `0xAB572430` | map `0x75` | key 4, value 5 | entry records, in stored order |
+| `0x1C8A2D29` (32 B) | `0x98874C72`, `0x4D48411D` | array `0x5c` | hash `0x4a` | 32-bit hash elements |
+| `0x082D946D` (40 B) | `0xB1850017` | structure | `0x1C8A2D29` | an embedded record |
+| `0x082D946D` | `0xF869A112` | `u32` | — | a 32-bit value |
+| `0xBC203584` (24 B) | `0x4D48411D` | array `0x5c` | hash `0x4a` | 32-bit hash elements |
+| `0xBC203584` | `0x4C3A1FBE` | `enum32` | `0x2421ADED` | a value matched against the table |
+| `0x00000100` (64 B) | `0x6098A50E`, `0x063FA3F2` | hash, structure | — | the map entry: `Key` and `Item` |
+| `0x00000101`, `0x00000103`, `0x00000105` | `0xB8794C89`, `0x93C495AF` | inline array `0x50` | 16 × `u8`, 16 × `0x00000100` | sixteen 16-byte values, each beside sixteen `Key`/`Item` pairs |
+
+Three facts follow, and no more:
+
+1. The document is a set of maps whose entries are `{Key: hash32, Item: structure}`. `Key` and `Item` are established by hash reproduction, and the map-entry check in `## Names` corroborates the entry layout independently.
+2. An `Item` holds two arrays of 32-bit hashes and a map from a 32-bit hash to a structure. Which hashes are models, which are colours or layouts, and what the maps associate is **not** established: the field names do not resolve, and a hash equal to a model name is a candidate, never an identity.
+3. The generated helper structures `0x101`, `0x103` and `0x105` pair a 16-byte value (an inline array of sixteen `u8`) with sixteen `Key`/`Item` entries. That shape is established; what the 16-byte value is, is not. It is the same pair the `B8794C89`/`93C495AF` investigation named, and it decodes without any new interpretation.

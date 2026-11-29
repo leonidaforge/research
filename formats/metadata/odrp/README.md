@@ -16,6 +16,7 @@ The tag is a signature. Nothing here claims the bytes spell a format name, and n
 | Block table and segment pointers | Confirmed (ODRP-F06) |
 | Reference encoding | Confirmed (ODRP-F07) |
 | Array, map and inline-array layouts | Confirmed (ODRP-F08) |
+| Array elements and map entries | Confirmed: every array and map of `data.rpf` is read (ODRP-F23) |
 | Text references into a text block | Confirmed (ODRP-F09) |
 | Root block | Confirmed (ODRP-F13) |
 | Block type words | Confirmed for structure-typed record blocks and pools (ODRP-F14) |
@@ -57,8 +58,15 @@ The status is **structural**: `decoded` means every block was read to its full e
 | ----- | ----: |
 | `opaquePools` | 3 |
 | `truncatedPools` | 0 |
-| `undecodedContainers` | 4,745 |
+| `undecodedContainers` | 0 |
 | `unresolvedReferences` | 0 |
+| `arrays` / `arraysDecoded` | 1,975,579 / 1,975,579 |
+| `maps` / `mapsDecoded` | 14,508 / 14,508 |
+| `arrayElements` | 29,530,049 |
+| `arrayElementsKept` | 725 |
+| `arraysEmptyUnknownType` | 4,199 |
+
+The `undecodedContainers` figure of 4,745 is **superseded**: it counted arrays whose element type this form did not read and empty arrays of an element type no width is established for. The first kind is read now, and the second is reported apart, because an array that states no elements holds no value to miss.
 
 ## Stored layout
 
@@ -84,6 +92,8 @@ All words are little-endian. Offsets are in the reconstructed system segment.
 A page map at `+0x08` follows the resource conventions: the resource states how many system pages and how many graphics pages it has, and the map stores each page's stream bytes. Every observed resource has one or two system pages and no graphics page (ODRP-F12).
 
 ## Schema tables
+
+A `0x65` bit set is sized by its declared bit count in the field's qualifier: four bytes per 32 declared bits in both forms, not the eight bytes an earlier version of this file stated. Every observed bit set declares 1 to 32 bits and occupies four bytes.
 
 A structure record is 32 bytes:
 
@@ -128,7 +138,7 @@ Each width carries the grade of its evidence, because dividing every stored leng
 
 The four blocks of the largest resource that used to be unsupported are now read: `0x31` as 48 elements of 16 bytes, `0x4D` as 17 elements of 4 bytes, `0x4F` as 31 elements of 8 bytes, and `0x5C` as 517 array headers (ODRP-F22). Every one of the 517 states the same count and capacity — a property of every observed header, not a proven invariant — and all 498 non-null references bind to the resource's `0x4A` hash pool; the 19 null references all state a zero count. Each binding is checked against the whole span rather than the offset alone: `offset + count × stride` has to fit inside the target block's length, and all 498 do. The resource therefore decodes whole: 186 blocks, no unsupported block, status `decoded`.
 
-A pool's element layout is not the container's field layout for the same type word. A `0x5C` pool element is `{u32 count, u32 capacity, u64 reference}`; a `0x5C` field states its length words as `u16` and ends with a `u32` tail. The verified grade covers the pool element only. Array element decoding is a separate piece of work, and this document states none of it.
+A pool's element layout is not the container's field layout for the same type word. A `0x5C` pool element is `{u32 count, u32 capacity, u64 reference}`; this form reads the same three words in a `0x5C` field, and the container form does too - the two earlier statements that the container's `0x5C` field used `u16` length words and ended with a `u32` tail are **superseded** (see the `PSIN` note, PSIN-D15). The verified grade covers the pool element; the field reading is corroborated by the same bytes and by the container form agreeing with it.
 
 ## Values
 
@@ -137,9 +147,11 @@ Container layouts are the ones `PSIN` stores, with one divergent pair (ODRP-F08)
 | Code | Form | Layout |
 | ---- | ---- | ------ |
 | `0x52` | Array | `{u64 reference, u16 length, u16 capacity, u32 zero}` |
-| `0x5C` | Array | `{u32 length, u32 capacity, u64 reference}` |
-| `0x75` | Map | `{u32 length, u32 capacity, u64 reference}`; the two words are the number of bucket records and the number of entries they hold |
+| `0x5C` | Array | `{u32 length, u32 capacity, u64 reference}`; a length within the capacity is read, a length beyond it is reported |
+| `0x75` | Map | `{u32 length, u32 capacity, u64 reference}`; the two words are the entry count and the hash-bucket count, which are different quantities and are never compared |
 | `0x50` | Inline array | The elements themselves, inside the record |
+
+The element representation is the container form's rule (PSIN-D16): the descriptor's field-table width where the stated count fits the span, else the target block's pool width, else the block's typed-pool stride; the elements are read as values when a reader consumes exactly that stride and kept as bytes when none does. Every array and map in `data.rpf` is read: 1,975,579 arrays and 14,508 maps, holding 29,530,049 elements, of which 725 are kept at an established stride with no established value. 4,199 empty arrays name an element type no width is established for and are counted apart.
 
 A map's buckets and entries are records of a structure the schema defines: the bucket records carry the key hash and a reference to the entry records. Both are read as records of their structures, not as raw words.
 
@@ -167,6 +179,8 @@ So the observed population is display text and the tables that organise it, not 
 - The object type byte `0x7A`, the `u16` at `+0x4E` and the pointer at `+0x40`.
 - The layout of a `0x44` 16-byte slot.
 - The four blocks of ODRP-F17 are read (ODRP-F22): three are element pools of an established width and one is a block of 517 array headers. Their element *meanings* remain unknown, as every field's do.
+- The 725 array elements kept as bytes: their stride is established and their value is not.
+- The element types of the 4,199 empty arrays. The count is zero, so no value is missing; the type is simply not interpreted.
 - Whether the 4-byte `0x4D` elements are hashes, indices or something else: the width is established, the value is not.
 - Every field's meaning. The decoder reports storage, not semantics.
 - Whether a resource may carry a graphics-segment block: none was observed, because no resource had a graphics page.
