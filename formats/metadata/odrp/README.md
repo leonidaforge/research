@@ -148,16 +148,22 @@ Container layouts are the ones `PSIN` stores, with one divergent pair (ODRP-F08)
 | ---- | ---- | ------ |
 | `0x52` | Array | `{u64 reference, u16 length, u16 capacity, u32 zero}` |
 | `0x5C` | Array | `{u32 length, u32 capacity, u64 reference}`; a length within the capacity is read, a length beyond it is reported |
-| `0x75` | Map | `{u32 length, u32 capacity, u64 reference}`; the two words are the entry count and the hash-bucket count, which are different quantities and are never compared |
+| `0x75` | Map | `{u32 length, u32 second count, u64 reference}`; the second word is larger than the length in every observed map, its meaning is not established, and the two are never compared |
 | `0x50` | Inline array | The elements themselves, inside the record |
 
-The element representation is the container form's rule (PSIN-D16): the descriptor's field-table width where the stated count fits the span, else the target block's pool width, else the block's typed-pool stride; the elements are read as values when a reader consumes exactly that stride and kept as bytes when none does. Every array and map in `data.rpf` is read: 1,975,579 arrays and 14,508 maps, holding 29,530,049 elements, of which 725 are kept at an established stride with no established value. 4,199 empty arrays name an element type no width is established for and are counted apart.
+The element representation is the container form's rule (PSIN-D16): the target block's own element width decides, because the block is the storage; the element descriptor's field-table width applies only where the block establishes none, and the block's typed-pool stride only where neither does. A value is read when a reader consumes exactly that stride and the bytes are kept otherwise. Every array and map in `data.rpf` is read: 1,072,599 arrays and 14,508 maps, holding 15,082,369 elements, of which 725 are kept at an established stride with no established value. 4,199 empty arrays name an element type no width is established for and are counted apart.
 
-A map's buckets and entries are records of a structure the schema defines: the bucket records carry the key hash and a reference to the entry records. Both are read as records of their structures, not as raw words.
+The earlier figure of 1,975,579 arrays and 29,530,049 elements counted a map's entries a second time: an entry block is also a block of records, so every container inside it was counted once as block content and once per map that reaches it. The entries of a map are those block records, not copies, and they are now links. No value was lost by the change: every non-empty map in the sample examined points at a block this form decodes as whole records, which is why no 0DRP block is unsupported.
+
+A map's buckets and entries are records of a structure the schema defines: the bucket records carry the key hash and a reference to the entry records. Both are read as records of their structures, not as raw words. The entries a map names are the records of the block its reference points at, read in stored order, so a duplicate key survives as a separate entry.
 
 A `0x42` field is an 8-byte reference into a `0x10` text block. The referenced string runs to the next NUL; the block as a whole is a run of NUL-terminated UTF-8 strings (ODRP-F09). 4,215,226 text values resolve across the population, every one of them valid UTF-8 (ODRP-F21). A block whose last string carries no terminator holds bytes the format does not divide; the population has none.
 
 A `0x44` field is a 16-byte slot in the record itself. The observed bytes hold a length, a capacity and a reference-shaped word, but no string can be read from them at the offsets the container form uses, so the layout stays **Unknown** (ODRP-F16). The bytes are kept.
+
+### Review corrections (2026-11-29)
+
+A second pass changed three things here. The element stride is the target block's own width first, not the element descriptor's, because the block is the storage (the same correction the `PSIN` note records). A map's entries are the block's records rather than copies read per map, which removes the duplication that made the counters report 1,975,579 arrays and 29,530,049 elements where the resources hold 1,072,599 and 15,082,369. And a field whose storage is narrower than its type, or which lies past its record, now reports that reason instead of the general one: this form used to have only the one category, so its counter of values whose storage is narrower than their type read zero while the container form's read the same population apart.
 
 ## Roots
 

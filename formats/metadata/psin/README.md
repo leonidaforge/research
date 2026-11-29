@@ -22,7 +22,7 @@ Numbers as of 2026-11-29. Confidence is **confirmed**, **inferred** or **unknown
 | Pool element widths | Graded per block type: `0x5c` verified, six types from the field table, five from the divisor alone (PSIN-D14) |
 | Array and map headers | Confirmed: `0x52`/`0x71` keep their own layouts, `0x5c`/`0x75` store `u32` length, `u32` capacity, `u64` reference (PSIN-D15) |
 | Array elements | Confirmed for structure, reference, hash, enumeration and scalar elements; element bytes kept where the element value is not established (PSIN-D16) |
-| Map entries | Confirmed: entries are whole records of the target block's structure, in stored order (PSIN-D16) |
+| Map entries | Confirmed: entries are the records of the target block, in stored order, not copies (PSIN-D16) |
 | Array-header pools (`0x5c`) | Confirmed on both stored blocks: 3,412 headers, every span inside its target (PSIN-D14) |
 | Field semantics | Unknown |
 | Every structure block decodable | **No**: one `0x30` block in `data.rpf`, and the `0x13` pools of `packs.rpf` |
@@ -203,11 +203,15 @@ Two header layouts exist, and which one a type uses is not a matter of taste: th
 | array `0x52` | `u64` reference, `u16` length, `u16` capacity, `u32` zero | Confirmed |
 | array `0x5c` | `u32` length, `u32` capacity, `u64` reference | Confirmed (PSIN-D15) |
 | map `0x71` | `u64` one, `u64` reference, `u16` length, `u16` capacity, `u32` zero | Confirmed |
-| map `0x75` | `u32` length, `u32` capacity, `u64` reference | Confirmed (PSIN-D15) |
+| map `0x75` | `u32` length, `u32` second count, `u64` reference | Confirmed (PSIN-D15) |
 
 **Superseded.** An earlier version of this file stated `0x5c` and `0x75` as `u16` length, `u16` capacity, `u64` reference, `u32` zero. That reading is refuted by the bytes: in a `0x5c` field whose header is `CD 01 00 00 CD 01 00 00 02 00 C0 05 …` the length and capacity are both 461 and the reference begins at byte 8, and the `u16` reading takes the capacity from the length's high half (always zero below 65,536) and the reference four bytes early. Every non-empty container that failed under the old reading fails exactly this way: 106,192 arrays and 8,122 maps reported a length that disagreed with a zero capacity, and the reference they read named no block. The corrected layout is the one a `0x5c` pool element holds and the one the resource form reads, so the two forms agree.
 
-The length word is how many elements the array holds; the capacity word is how many its buffer has room for. A length within the capacity is read as that many elements. A length **beyond** the capacity contradicts the buffer and is reported, not guessed at. For a `0x71` map the two words are equal in every observed map and a length beyond the capacity is a contradiction; for a `0x75` map they are *different quantities* — the entry count and the hash-bucket count — and are never compared. A `0x71` map that holds nothing is an all-zero header, so its count is read before its leading `one` word is checked.
+The length word is how many elements the array or the map holds. For an array the second word is the capacity, and a length within it is read as that many elements; a length **beyond** it contradicts the buffer and is reported, not guessed at. For a `0x71` map the second word equals the length in all 1,877 observed maps, and a length beyond it is a contradiction.
+
+A `0x75` map's second word is **larger** than the entry count in all four maps of that layout that were examined: 16 entries against 114, 2 against 24, 64 against 509, 4 against 43. What it counts is not established. A hash-table bucket count would explain a ratio of 7 to 12, and so would an allocated capacity, and no observed map separates the two. Two things are established: it is never smaller than the entry count, and it is not a capacity in the sense the array form uses, because the entries are not stored in that many slots. It is never compared to the entry count.
+
+A `0x71` map that holds nothing is an all-zero header, so its count is read before its leading `one` word is checked. An empty `0x75` map stores no block either, so its reference is zero.
 
 An array's element descriptor is the field whose name hash is `0x100` and whose index is the type word's qualifier; a map's key and value descriptors are the low and high halves of its auxiliary word. The descriptor's type word is the element type.
 
@@ -221,10 +225,14 @@ The element or entry representation is chosen by what the bytes establish, in th
 | a reference (`0x07`) | 8-byte words, each bound on its own | Confirmed |
 | a 32-bit hash (`0x4a`) | 4-byte words, with name candidates beside them | Confirmed |
 | an enumeration (`0x60`, `0x62`) | 1- or 4-byte values matched against the table | Confirmed |
-| any other code | the descriptor's own width where `count × width` fits the span, else the target block's width, else the block's pool type; the elements are read as values when a reader consumes exactly that stride, and kept as bytes when none does | Confirmed for the width, candidate for the value |
+| any other code | the target block's own element width, because the block is where the bytes are; the descriptor's field-table width only where the block establishes none; the block's pool type where neither does. A value is read only when a reader consumes exactly the stride; otherwise the bytes are kept | Confirmed for the width, candidate for the value |
 | a code with no width anywhere | not read; the descriptor and the bytes are kept | — |
 
-The stride rule has three candidates and each is a statement the bytes can contradict: the descriptor's field-table width, the target block's own pool width, and the target block's typed-pool stride. The first candidate that the header's own count fits wins. When none fits, the span is shorter than the header states: the descriptor's width still stands and the elements are read until the block ends, which is reported as a truncation.
+The stride rule has three sources and they are not equal. The target block holds the bytes, so its own element width governs; the descriptor's field-table width applies only where the block establishes none, which is the case of a block whose type this decoder does not interpret; the block's typed-pool stride applies where neither does. The order matters and the earlier version of this file had it wrong: it preferred the descriptor's width whenever the count fitted the span, which for a `0x4d` element means eight bytes even though a `0x4d` pool stores four, pairing two pool elements into one value. Nothing is ever inferred from a block's length divided by a count.
+
+Two cases where the sources disagree were examined. A `0x4d` field is eight bytes in a record and four in a pool, so the pool's four bytes is the stride of an array of them. A composite element code such as `0x0e4d` or `0x054f` states no width of its own and is stored in a pool whose type is the low byte, `0x4d` or `0x4f`; the pool's width is the stride there too. No array in the scanned population stores elements at a width its block contradicts, so the two never compete in the data seen; the rule exists so that the case is decided by the storage, not by which candidate is tried first.
+
+When the span is shorter than the count states, the elements are read until the block ends and the read is reported as a truncation. A document with a truncated read is not reported as wholly decoded.
 
 Three outcomes are kept apart in the value model, and the counts state them apart:
 
@@ -238,9 +246,40 @@ An empty array is not a decoding failure: there is no value to miss. An array of
 
 A container failure carries a stable category beside its text, so a population can be aggregated without parsing messages: `null_reference`, `block_outside_table`, `offset_past_block`, `descriptor_missing`, `element_type_undecoded`, `element_structure_unknown`, `span_past_block`, `offset_misaligned`, `target_type_mismatch`, `length_capacity_differ`, `trailing_word_non_zero`, `budget_refused`.
 
-A map's entries are whole records of the structure the target block's type names, in stored order. Duplicate keys are therefore preserved as separate entries, and the key and value are read from each record's fields by the descriptors the map names - a map is never folded into an object.
+A map's entries are the records of the block its reference names: the offset is a whole multiple of the entry structure's size, and `count` records from there are the entries. They are the block's own records, not copies of them. That distinction is measurable. Reading them again per map decodes every value inside them a second time, and a map stored in an entry record expands again each time it is reached: one `data.rpf` document reaches 64 maps through 64-entry records and repeats the same blocks until the value budget stops it, and the first version of this implementation counted that document's 63,170 containers as 179,722. Duplicate keys survive because the records are read in stored order and a map is never folded into an object.
 
 Every element read spends the document's value budget. An array is cut by the budget that is left and says how many of its elements were read; a block whose records do not fit is cut the same way. A truncated array is never reported as complete.
+
+### Review corrections (2026-11-29)
+
+A second pass over the population changed four things, three of them in the decoder and one in the reporting.
+
+**The block decides the element stride.** The first version preferred the element descriptor's field-table width whenever the header's count fitted the span. That is an ordering argument, not evidence, and it is wrong for the one type where the record form and the pool form disagree: `0x4d` occupies eight bytes in a record and four in a pool. The target block's width now decides, the descriptor's width applies only where the block establishes none, and a value is claimed only when a reader consumes exactly the stride.
+
+**A map's entries are the block's records.** The first version re-read them for every map. That duplicated every container inside them in the counts, and a map inside an entry record expanded again on every reach: 1,024 maps sampled from `data/ai/vehiclelayoutsets` produced 115,528 array values between them. The entries are now links to the block's records, so the block holds each value once and the counters count each container once.
+
+**A truncated read is not a complete one.** One document (`data.rpf` row 312, `0x6A2E2D37.zmt`) reported status `decoded` while its own counters said the read was truncated. The status now includes the truncation.
+
+**The second word of a `0x75` map is not established as a bucket count.** It is larger than the entry count in all four observed maps and no observed property separates a bucket count from an allocated capacity. It is not compared to the entry count either way.
+
+| Counter | Before the review | After |
+| ------- | ----------------: | ----: |
+| PSIN arrays | 2,731,805 | 1,730,468 |
+| PSIN maps | 244,801 | 117,881 |
+| PSIN array elements | 9,886,594 | 7,104,459 |
+| PSIN elements kept as bytes | 35,413 | 26,622 |
+| PSIN undecoded containers | 30 | 14 |
+| PSIN unresolved references | 0 | 0 |
+| 0DRP arrays | 1,975,579 | 1,072,599 |
+| 0DRP maps | 14,508 | 14,508 |
+| 0DRP array elements | 29,530,049 | 15,082,369 |
+| 0DRP undecoded containers | 0 | 0 |
+| Documents decoded / partial / failed | 19,713 / 34 / 0 | 19,713 / 34 / 0 |
+| Truncated documents (PSIN) | 4 | 3 |
+
+The array, map and element counts fell because the duplicates are gone; nothing that was read before is unread now, and the two `budget_refused` containers that the duplication caused no longer occur. The still-unread values are 1,571,720 PSIN field values with no established width and 21,146 inline arrays, across 133 and 11 distinct type words; the fourteen undecoded containers are arrays whose element type is `0x30` and whose element width nothing establishes.
+
+**The vehicle layout document reconciles as follows.** Before the fix, a walk that does not enter array element records saw 2,718 containers in `data/ai/vehiclelayoutsets` and read 474 of them (473 hash32 arrays and one structure array); every array that named elements failed its capacity check, so the 173,000 containers inside element records were unreachable and uncountable. After the fix the same document reports 62,144 arrays, 1,026 maps and 62,570 array elements, and every one of them is read. The figures 179,722 and 180,196 that an earlier handoff gave for this document are withdrawn: they counted the same records once per map that reaches them, and 180,196 cannot be reproduced from any stored measurement. The document holds 63,170 containers, counted once each.
 
 ## Value pools
 
