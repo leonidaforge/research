@@ -22,7 +22,7 @@ Numbers as of 2026-11-28. Confidence is **confirmed**, **inferred** or **unknown
 | Pool element widths | Confirmed per block type against every stored block (PSIN-D14) |
 | Array-header pools (`0x5c`) | Confirmed on both stored blocks (PSIN-D14) |
 | Field semantics | Unknown |
-| Every structure block decodable | **No**: one `0x17` and one `0x30` block remain |
+| Every structure block decodable | **No**: one `0x30` block in `data.rpf`, and the `0x13` pools of `packs.rpf` |
 | `PMAP` family decoded | **No**: 62 containers stop at the framing |
 | The 8,500 rows inside nested archives | **No**: reachable, not decoded |
 
@@ -277,6 +277,7 @@ A width is accepted only when it divides **every** stored block length of that t
 | `0x08` | 18 | 16 … 23,240 | 8 | 8 |
 | `0x11` | 2 | 2,895, 28,418 | 1 | 1 |
 | `0x15` | 6 | 4 … 40,680 | 4 | 4 |
+| `0x17` | 326 | 1,600 … 28,800 | 8 | 8 |
 | `0x21` | 11 | 12 … 40,680 | 4 | 4 |
 | `0x31` | 5 | 112, 448, 768, 1,104, 34,096 | 16 | 16 |
 | `0x32` | 1 | 393,216 | — | 12 (three floats) |
@@ -288,7 +289,7 @@ A width is accepted only when it divides **every** stored block length of that t
 | `0x52` | 1 | 192 | — | 16 |
 | `0x5c` | 2 | 8,272, 46,320 | 16 | 16 |
 
-Two facts come from this table. Where the field type fixes a width, the pool keeps it (`0x01`, `0x08`, `0x11`, `0x15`, `0x21`, `0x32`, `0x34`, `0x44`). Where it does not — or where it would contradict the data — the divisor of every observed length is the only width that can be right: `0x4d` blocks are 36, 132, 500 and 6,548 bytes, so no 8-byte reading exists, and `0x4d` pools hold 4-byte elements.
+Two facts come from this table. Where the field type fixes a width, the pool keeps it (`0x01`, `0x08`, `0x11`, `0x15`, `0x21`, `0x32`, `0x34`, `0x44`). Where it does not — or where it would contradict the data — the divisor of every observed length is the only width that can be right: `0x4d` blocks are 36, 132, 500 and 6,548 bytes, so no 8-byte reading exists, and `0x4d` pools hold 4-byte elements. `0x17` is not in the field table at all; its 327 blocks divide by 8 and not by 16 (15,960 bytes is not a multiple of 16), and the block examined holds 2,000 identical 8-byte values, so 8 is the width.
 
 What a `0x4d` or `0x4f` element *means* is not established. Its width is, and the values are preserved at that width.
 
@@ -322,9 +323,18 @@ Measured over `data.rpf` entered recursively, every row (23,075 rows, 2,573 `PSI
 | | Blocks no structure defines | Documents reported partial |
 | - | --------------------------: | ------------------------: |
 | before | 97 | 72 |
-| after | 2 | 2 |
+| after | 1 | 1 |
 
-The two that remain are `0x17` (one 256-byte block) and `0x30` (one 64-byte block). Neither appears in the field type table, each is stored once, and a single block's length admits every divisor it has — 256 could be sixteen 16-byte elements or thirty-two 8-byte ones. What would settle them is a second block of the same type whose length shares only one plausible divisor, or a referencing array whose element count divides the length exactly. Until then they keep their bytes, their type word, their offset, their length and their reason.
+The one that remains in `data.rpf` is a `0x30` block of 64 bytes, stored once. It is not in the field type table, and a single length admits every divisor it has — 64 could be four 16-byte elements or eight 8-byte ones. What would settle it is a second block of the same type whose length shares only one plausible divisor, or a referencing array whose element count divides the length exactly.
+
+A bounded scan of `packs.rpf` (30,000 rows, 40 nested archives, truncated by the row budget) holds two further types:
+
+| Type | Blocks in the scanned rows | Lengths | Outcome |
+| ---- | -------------------------: | ------- | ------- |
+| `0x17` | 326 | 1,600 … 28,800 | read at 8 bytes |
+| `0x13` | 254 | 1,536 … 23,552 | **not read** |
+
+`0x13` is the one representation whose bytes do not choose a width. Every length is divisible by 4, and the values repeat in runs: one 14,336-byte block divides into 3,584 four-byte elements whose two `u16` halves are equal in 86.7% of cases, or into 7,168 two-byte elements whose neighbours are equal in 86.0% of cases. The field code of the same value is a `u16` (2 bytes), which agrees with neither reading in particular. Until an array with a `0x13` element descriptor states a count that divides a block's length exactly, these 254 blocks keep their bytes.
 
 The earlier measurement in this file — 116 blocks in 89 containers, taken from 775 containers selected by declared row type — is **superseded**. It undercounted the population and is not comparable with the table above.
 
