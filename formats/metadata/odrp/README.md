@@ -20,8 +20,11 @@ The tag is a signature. Nothing here claims the bytes spell a format name, and n
 | Text references into a text block | Confirmed (ODRP-F09) |
 | Root block | Confirmed (ODRP-F13) |
 | Block type words | Confirmed for structure-typed record blocks and pools (ODRP-F14) |
-| Pool element widths | Graded per block type; `0x5C` verified, `0x31`/`0x4D`/`0x4F` from the divisor (ODRP-F22) |
+| Pool element widths | Graded per block type; `0x5C` verified, `0x31`/`0x4D`/`0x4F` from the population (ODRP-F22, ODRP-D17) |
 | Block of array headers (`0x5C`) | Verified on the one stored block: 517 headers, every span inside its target (ODRP-F22) |
+| Bit sets | Confirmed: `0x63`, `0x64`, `0x65`, `0x68` are 1, 2, 4 and 8-byte lanes, every byte kept (ODRP-D17) |
+| Inline arrays | Confirmed: `0x50`, `0x53`, `0x54` share one encoding (ODRP-D17) |
+| Opaque widths | Established by the population for 8 type words; no value claimed (ODRP-D17) |
 | 16-byte text slot | Unknown (ODRP-F16) |
 | Population | Confirmed, exhaustive for one archive (ODRP-F11) |
 | Document family | Partial: label and dialogue tables, and one large object graph (ODRP-F19) |
@@ -60,9 +63,12 @@ The status is **structural**: `decoded` means every block was read to its full e
 | `truncatedPools` | 0 |
 | `undecodedContainers` | 0 |
 | `unresolvedReferences` | 0 |
-| `arrays` / `arraysDecoded` | 1,975,579 / 1,975,579 |
+| `opaqueFields` | 264,051 |
+| `bitsetsWide` | 0 |
+| `mapEntriesUnavailable` | 0 |
+| `arrays` / `arraysDecoded` | 1,072,613 / 1,072,613 |
 | `maps` / `mapsDecoded` | 14,508 / 14,508 |
-| `arrayElements` | 29,530,049 |
+| `arrayElements` | 15,082,453 |
 | `arrayElementsKept` | 725 |
 | `arraysEmptyUnknownType` | 4,199 |
 
@@ -93,7 +99,7 @@ A page map at `+0x08` follows the resource conventions: the resource states how 
 
 ## Schema tables
 
-A `0x65` bit set is sized by its declared bit count in the field's qualifier: four bytes per 32 declared bits in both forms, not the eight bytes an earlier version of this file stated. Every observed bit set declares 1 to 32 bits and occupies four bytes.
+A bit set keeps every stored byte and is sized by its declared bit count and its lane: `0x63` one byte, `0x64` two, `0x65` four, `0x68` eight. **An earlier version of this file stated that a bit set is eight bytes here and that every observed set declares 1 to 32 bits in four bytes; both are superseded.** The population has no bit set wider than one 64-bit word in this form, but the rule is the same rule the container form uses, and it keeps what it reads.
 
 A structure record is 32 bytes:
 
@@ -110,7 +116,7 @@ A structure record is 32 bytes:
 
 Where a `PSIN` container stores eight `0xAA` bytes in that record, the resource stores a pointer to the structure's fields (ODRP-F03). That one substitution is what separates the two forms: the schema record is otherwise the same 32 bytes.
 
-A field record is the same 16 bytes `PSIN` stores (ODRP-F04): `{u32 name, u32 offset, u32 type word, u32 auxiliary}`. The type word is a low-16 type code and a high-16 qualifier, the same split `PSIN` uses, and the observed codes are the `PSIN` vocabulary. Two widths differ, because a resource stores a pointer where a container stores a marker (ODRP-F10): a `0x42` text reference is 8 bytes and a `0x65` bit set is 8 bytes here.
+A field record is the same 16 bytes `PSIN` stores (ODRP-F04): `{u32 name, u32 offset, u32 type word, u32 auxiliary}`. The type word is a low-16 type code and a high-16 qualifier, the same split `PSIN` uses, and the observed codes are the `PSIN` vocabulary. One width differs, because a resource stores a pointer where a container stores a marker (ODRP-F10): a `0x42` text reference is 8 bytes. A `0x65` bit set is not one of the differing widths; it is sized by its declared bit count, as in the container form.
 
 An enumeration record is 24 bytes: `{u32 name, u32 signature, u64 system pointer to values, u32 count, u32 zero}`, followed by `count` records of `{u64 value, u32 name, u32 zero}` (ODRP-F05).
 
@@ -134,7 +140,7 @@ A reference64 pool (`7`) is a list of references that no record field names; its
 
 The element width of a pool is the pool's own, not the field width of the same code (ODRP-F22): `0x31` holds 16-byte elements, `0x4D` holds 4-byte elements although a `0x4D` field is 8 bytes, `0x4F` holds 8-byte elements, and `0x5C` holds the 16-byte array header this form also stores in a `0x5C` field. The container form uses the same widths, which is why one reader serves both.
 
-Each width carries the grade of its evidence, because dividing every stored length is necessary and not sufficient: a wrong width divides too, and then counts the wrong number of elements. `0x5C` is **verified** — the header's four fields agree with each other across all 517 elements, and the references they carry tile the target block. `0x31`, `0x4D` and `0x4F` carry the `divisor` grade: their widths are their own because no other divisor exists, and nothing independent confirms them. A `0x31` element is 16 bytes — two `f32` and then eight bytes that are zero in every observed element; what those eight bytes are is not established.
+Each width carries the grade of its evidence, because dividing every stored length is necessary and not sufficient: a wrong width divides too, and then counts the wrong number of elements. `0x5C` is **verified**: the header's four fields agree with each other across all 517 elements, and the references they carry tile the target block. `0x31`, `0x4D` and `0x4F` now carry the **population** grade: each width is the extent the fields of that type occupy across every metadata document in `data.rpf`, and where a field's extent is wider the bytes past the width are zero, so the wider slot is the value plus padding. A `0x31` element is 16 bytes, and the upper eight bytes are nonzero in most of the 38,892 `0x31` fields of the population, so the second half holds stored data rather than padding.
 
 The four blocks of the largest resource that used to be unsupported are now read: `0x31` as 48 elements of 16 bytes, `0x4D` as 17 elements of 4 bytes, `0x4F` as 31 elements of 8 bytes, and `0x5C` as 517 array headers (ODRP-F22). Every one of the 517 states the same count and capacity — a property of every observed header, not a proven invariant — and all 498 non-null references bind to the resource's `0x4A` hash pool; the 19 null references all state a zero count. Each binding is checked against the whole span rather than the offset alone: `offset + count × stride` has to fit inside the target block's length, and all 498 do. The resource therefore decodes whole: 186 blocks, no unsupported block, status `decoded`.
 
@@ -149,9 +155,11 @@ Container layouts are the ones `PSIN` stores, with one divergent pair (ODRP-F08)
 | `0x52` | Array | `{u64 reference, u16 length, u16 capacity, u32 zero}` |
 | `0x5C` | Array | `{u32 length, u32 capacity, u64 reference}`; a length within the capacity is read, a length beyond it is reported |
 | `0x75` | Map | `{u32 length, u32 second count, u64 reference}`; the second word is larger than the length in every observed map, its meaning is not established, and the two are never compared |
-| `0x50` | Inline array | The elements themselves, inside the record |
+| `0x50` / `0x53` / `0x54` | Inline array | The elements themselves, inside the record; the qualifier is the element descriptor's index and the auxiliary word the count (ODRP-D17) |
 
-The element representation is the container form's rule (PSIN-D16): the target block's own element width decides, because the block is the storage; the element descriptor's field-table width applies only where the block establishes none, and the block's typed-pool stride only where neither does. A value is read when a reader consumes exactly that stride and the bytes are kept otherwise. Every array and map in `data.rpf` is read: 1,072,599 arrays and 14,508 maps, holding 15,082,369 elements, of which 725 are kept at an established stride with no established value. 4,199 empty arrays name an element type no width is established for and are counted apart.
+The element representation is the container form's rule (PSIN-D16): the target block's own element width decides, because the block is the storage; the element descriptor's field-table width applies only where the block establishes none, and the block's typed-pool stride only where neither does. A value is read when a reader consumes exactly that stride and the bytes are kept otherwise. Every array and map in `data.rpf` is read: 1,072,613 arrays and 14,508 maps, holding 15,082,453 elements, of which 725 are kept at an established stride with no established value. 4,199 empty arrays name an element type no width is established for and are counted apart.
+
+A field whose stored width the population establishes and whose meaning it does not is `opaque`, with the width recorded and every byte kept. This form has 264,051 opaque field values over 8 type words: `0x14` (218,297), `0x30` (26), `0x31` (2), `0x36` (2,763), `0x014f` (4), `0x024f` (23,422), `0x0e4d` (6,341) and `0x0f4d` (13,196). The bytes were kept before this pass too, but nothing said which width they occupied, so a reader could not tell a value it had not read from one it had. None of them is claimed as a value.
 
 The earlier figure of 1,975,579 arrays and 29,530,049 elements counted a map's entries a second time: an entry block is also a block of records, so every container inside it was counted once as block content and once per map that reaches it. The entries of a map are those block records, not copies, and they are now links. No value was lost by the change: every non-empty map in the sample examined points at a block this form decodes as whole records, which is why no 0DRP block is unsupported.
 

@@ -18,14 +18,17 @@ Numbers as of 2026-11-29. Confidence is **confirmed**, **inferred** or **unknown
 | References | Confirmed (PSIN-D08) |
 | Arrays and maps | Confirmed (PSIN-D09, PSIN-D10) |
 | Field and structure name hashing | Confirmed (PSIN-D12) |
-| Type codes and their widths | Inferred from an external specification, corroborated by decoding (PSIN-D11) |
-| Pool element widths | Graded per block type: `0x5c` verified, six types from the field table, five from the divisor alone (PSIN-D14) |
-| Array and map headers | Confirmed: `0x52`/`0x71` keep their own layouts, `0x5c`/`0x75` store `u32` length, `u32` capacity, `u64` reference (PSIN-D15) |
+| Type codes and their widths | Inferred from an external specification, corroborated by decoding (PSIN-D11); the composite and opaque widths below are measured (PSIN-D17) |
+| Pool element widths | Graded per block type: `0x5c` verified, six types from the field table, four from the divisor alone (PSIN-D14) |
+| Array and map headers | Confirmed: `0x52`/`0x71` keep their own layouts, `0x5c`/`0x75` store `u32` length, `u32` capacity, `u64` reference (PSIN-D15); `0x73` stores `u32` capacity, `u32` length, `u64` reference (PSIN-D18) |
 | Array elements | Confirmed for structure, reference, hash, enumeration and scalar elements; element bytes kept where the element value is not established (PSIN-D16) |
-| Map entries | Confirmed: entries are the records of the target block, in stored order, not copies (PSIN-D16) |
+| Map entries | Confirmed: entries are the records of the target block, in stored order, not copies (PSIN-D16); a link states whether its target record was decoded (PSIN-D19) |
+| Bit sets | Confirmed: `0x63`, `0x64`, `0x65`, `0x68` are 1, 2, 4 and 8-byte lanes, qualifier is the bit count (PSIN-D17) |
+| Inline arrays | Confirmed: `0x50`, `0x53`, `0x54` share one encoding, qualifier is the descriptor index, auxiliary the count (PSIN-D17) |
+| Opaque widths | Established by the population for 65 type words; the value's meaning is not claimed (PSIN-D17) |
 | Array-header pools (`0x5c`) | Confirmed on both stored blocks: 3,412 headers, every span inside its target (PSIN-D14) |
 | Field semantics | Unknown |
-| Every structure block decodable | **No**: one `0x30` block in `data.rpf`, and the `0x13` pools of `packs.rpf` |
+| Every structure block decodable | **No**: one 55-byte `0x10` text pool in `data.rpf` does not end with a NUL, and the `0x13` pools of `packs.rpf` are undecided |
 | `PMAP` family decoded | **No**: 62 containers stop at the framing |
 | The 8,500 rows inside nested archives | **No**: reachable, not decoded |
 
@@ -145,17 +148,95 @@ The low 16 bits are the type code; the high 16 bits qualify it and, for arrays, 
 | `0x32` / `0x33` / `0x34` | 3 or 4 `f32` components | 12 / 16 / 16 | Inferred |
 | `0x44` | text slot | 16 | Unknown layout |
 | `0x4a` | 32-bit hash | 4 | Confirmed |
-| `0x4d` | 64-bit hash | 8 | Inferred |
+| `0x4d` | 64-bit hash | 8 in a record, 4 in a pool | Inferred |
 | `0x4f` | identifier, qualifier 5 | 8 | Inferred |
-| `0x50` | inline array: `auxiliary` elements of the descriptor | count × element | Inferred |
+| `0x50` / `0x53` / `0x54` | inline array: `auxiliary` elements of the descriptor | count x element | Confirmed layout (PSIN-D17) |
 | `0x52` / `0x5c` | array | 16 | Confirmed |
-| `0x60` / `0x62` | enumeration value | 1 / 4 | Inferred |
-| `0x65` | bit set | 4 per 32 declared bits in the qualifier | Inferred |
-| `0x71` / `0x75` | map | 24 / 16 | Confirmed |
+| `0x60` / `0x61` / `0x62` | enumeration value | 1 / 2 / 4 | Inferred |
+| `0x63` / `0x64` / `0x65` / `0x68` | bit set, lane 1 / 2 / 4 / 8 bytes | qualifier bits rounded to the lane | Confirmed (PSIN-D17) |
+| `0x71` / `0x73` / `0x75` | map | 24 / 16 / 16 | Confirmed (PSIN-D18) |
 
 The width of a field is also available from the schema itself: the next named field's offset, or the structure's size for the last field. That extent is reported for every field, so a field whose type is not in the table still has a known byte range.
 
-Type codes not in this table are not read. Their bytes are kept and the field is reported as unresolved.
+The codes this table does not give meaning to, and the widths measured for them, are in [Field representations](#field-representations-2026-11-29). A code outside both tables is not read: its bytes are kept and the field is reported as unresolved, with the complete type word.
+
+## Field representations (2026-11-29)
+
+Every metadata document in `data.rpf` was decoded and the fields grouped by their complete type word. Two things came out of it that the field table alone does not give: the widths of the words the table leaves open, and the qualifier rules for bit sets and inline arrays.
+
+### Widths measured over the population
+
+A width is stated only where every field of that type occupies the same extent, or where the fields that occupy less have zero bytes past the width, so the wider slot is the value plus padding. The width is a fact about the storage; the meaning of the bytes is not claimed.
+
+| Type word | Width | Field values | Basis |
+| --------- | ----: | -----------: | ----- |
+| `0x0c` | 4 | 23,076 | every wider slot is zero past four bytes |
+| `0x0d` | 16 | 33 | the fields agree |
+| `0x14` | 4 | 277,373 | every wider slot is zero past four |
+| `0x17` | 8 | 14,797 | the fields agree |
+| `0x30` | 8 | 38,869 | the fields agree; wider slots are zero past eight |
+| `0x31` | 16 | 38,892 | the fields agree |
+| `0x35` | 48 | 21,814 | the fields agree |
+| `0x36` | 64 | 1,971 | the fields agree |
+| `0x40` | 16 | 6 | the fields agree |
+| `0x4b` | 4 | 2,015 | every wider slot is zero past four |
+| `0x5a`, any qualifier | 8 | 301,498 over 41 distinct qualifiers | the fields agree; the qualifier does not change the width |
+| `0x76` | 16 | 241 | the fields agree |
+| `0x4d` composite (`0x044d`, `0x084d`, `0x0e4d`, `0x124d`, `0x1d4d`, `0x1e4d`, `0x0f4d`) | 4 | 249,466 | every occurrence occupies four bytes, contrary to the eight `type_width` states for `0x4d` |
+| `0x4f` composite (`0x014f`, `0x024f`, `0x034f`, `0x054f`, `0x064f`, `0x074f`, `0x0f4f`) | 8 | 235,734 | every occurrence occupies eight bytes |
+
+The composite rule is a rule about the observed pairs, not an established encoding. What the high byte selects is unknown, and no observed occurrence contradicts the rule. The second byte is **not** the field-table width: a `0x0e4d` field occupies four bytes in every occurrence while `type_width` states eight for `0x4d`.
+
+Two candidates are stated and not claimed: `0x30` is eight bytes and `0x31` sixteen, which is what two and four single-precision floats occupy. Nothing in the data separates a float pair from any other eight bytes, so no value is read from either.
+
+### Bit sets
+
+The qualifier is the declared bit count and the code is the lane: `0x63` one byte, `0x64` two, `0x65` four, `0x68` eight. The stored width is the bit count rounded up to whole lanes, and the auxiliary word names the enumeration the bits belong to. A qualifier of zero declares no count.
+
+**Superseded.** This file stated that every observed bit set declares 1 to 32 bits and occupies four bytes, and that a larger count was sized by a rule no value exercised. The population contradicts it: bit sets of 205 bits in 28 bytes exist, and 79,291 PSIN bit sets are wider than one 64-bit word. A reader that keeps eight bytes per set loses data on every one of them. All stored bytes are kept.
+
+### The `0x73` map
+
+`0x73` is the one map whose capacity comes before its entry count: `{u32 capacity, u32 length, u64 reference}`. All 1,026 maps of this code in the vehicle layout document store 32 slots and 1 to 6 used entries, and the entry block advances by the capacity times the entry stride. The key and value descriptors are the low and high halves of the auxiliary word, as for `0x71`.
+
+### Inline arrays
+
+`0x50`, `0x53` and `0x54` share one encoding: the qualifier is the index of the element descriptor in the owning structure, the auxiliary word is the element count, and the elements are stored in the record at the field's offset. The array fits when `count x stride` is no larger than the field's extent; the rest of the extent is padding, not more elements. An element descriptor whose width is established as opaque is read at that width, so an inline array of `0x14` elements is read rather than refused.
+
+### Map entries that were not decoded
+
+An entry is a link into the block its reference names, so a structurally valid link does not imply a decoded record. A link states whether its target record was decoded; the population has 1,040 entries whose target record was not, all in documents whose entry blocks were cut by the value budget or left unsupported. A reader that treats a link as a decoded entry reports values it never read.
+
+### Text pools
+
+A `0x10` pool is NUL-terminated UTF-8. A pool that does not end with a NUL is reported unsupported rather than split on a guess. This replaces the printable-ASCII rule, which refused 30 pools; 29 of them are valid UTF-8 with `\r\n` line endings and now read, and one 55-byte pool in `data.rpf` still does not end with a NUL. It is the only unsupported block of the population.
+
+### Counts after the change
+
+`data.rpf`, recursive, 23,075 rows, 19,744 documents decoded, 3 partial, 0 failed.
+
+| Outcome | PSIN | 0DRP |
+| ------- | ---: | ---: |
+| Field values unresolved | 5,057 | 0 |
+| Distinct type words unresolved | 2 | 0 |
+| Field values opaque, width established | 1,205,785 | 264,051 |
+| Distinct type words opaque | 65 | 8 |
+| Bit sets wider than one 64-bit word | 79,291 | |
+| Map entries whose record was not decoded | 1,040 | |
+| Containers whose element type establishes no width | 23 | |
+| Unsupported blocks | 1 | |
+| Arrays whose element bytes were kept | 141,507 | 725 |
+| Containers that failed | 26 | 0 |
+| Unresolved references | 6 | 0 |
+| Truncated pools | 4 | |
+| Truncated documents | 2 | |
+
+**Superseded.** The earlier figure of 1,571,720 unresolved PSIN field values counted values whose width is now established as opaque. Opaque is not interpreted: none of those values is claimed as a value, only kept at a known width. The earlier figure of 21,146 inline arrays is superseded too, because `0x53` and `0x54` are read now.
+
+The two unresolved words are `0x42` (4,337 fields) and `0x77` (720). `0x42` is a reference into a `0x10` pool in the resource form; the PSIN occurrences name no block this decoder can follow, and the reason is recorded per field. `0x77` has 715 of its 720 fields zero past eight bytes: an eight-byte value in a sixteen-byte slot and a sixteen-byte value are both consistent with that, and nothing else in the data separates them.
+
+The 26 containers that failed split by category: 23 `element_type_undecoded` in two documents (`data.rpf` rows 312 and 667), and three in row 167 inside records of inline arrays, two reporting a length beyond their capacity and one an offset past its block. They are kept as failures with their categories, not smoothed over. Six references bind nowhere and are reported with their reason.
+
 
 ## Enumerations
 
@@ -285,14 +366,15 @@ The array, map and element counts fell because the duplicates are gone; nothing 
 
 | Type word | Contents | Width |
 | --------- | -------- | ----- |
-| `0x10` | NUL-terminated printable ASCII | variable |
+| `0x10` | NUL-terminated UTF-8 | variable |
 | `0x4a` | 32-bit hashes | 4 |
 | `0x07` | 64-bit reference words, not followed | 8 |
 | `0x14` | 32-bit words of no established meaning | 4 |
 | `0x16` | 64-bit words of no established meaning | 8 |
+| `0x30` | eight-byte words of no established meaning | 8 |
 | `0x33` | 16-byte words of no established meaning | 16 |
 
-A text pool's bytes must be printable ASCII with NUL separators and a final NUL; otherwise the block is reported as unsupported rather than split on a guess.
+A text pool is NUL-separated parts. Each part is decoded as UTF-8 when it is valid and kept as bytes when it is not. A block that does not end with a NUL is reported as unsupported rather than split on a guess.
 
 ## Names
 
@@ -409,6 +491,8 @@ The partial count rose by three in the compound-value pass, and the reason is st
 
 The 30 blocks besides that one are `0x10` text pools whose bytes are not NUL-terminated printable ASCII. They used to be handed back as empty pools with no reason and no counter, so the container still read as decoded; they are now reported as blocks that were not read, which is why 30 documents sit in the partial column. The other one is a `0x30` block of 64 bytes, stored once. It is not in the field type table, and a single length admits every divisor it has — 64 could be four 16-byte elements or eight 8-byte ones. What would settle it is a second block of the same type whose length shares only one plausible divisor, or a referencing array whose element count divides the length exactly.
 
+**Superseded by `## Field representations (2026-11-29)`.** Twenty-nine of those thirty pools were valid UTF-8 with `\r\n` line endings, so the rule was refusing text, not non-text: the rule now needs a final NUL and keeps a non-UTF-8 part as bytes, and all twenty-nine read. The `0x30` block reads at eight bytes, because 38,291 fields of that type occupy eight bytes and the 578 wider slots are zero past eight. One 55-byte `0x10` pool remains the only unsupported block in `data.rpf`, and the population stands at 19,744 documents decoded, 3 partial, 0 failed.
+
 A bounded scan of `packs.rpf` (30,000 rows, 40 nested archives, truncated by the row budget) holds two further types:
 
 | Type | Blocks in the scanned rows | Lengths | Outcome |
@@ -449,6 +533,8 @@ The status is **structural**: it says what happened to the blocks, not how much 
 
 Those four figures are measured over `data.rpf` entered recursively on 2026-11-29, after the `0x5c`/`0x75` layout correction and the compound-value reading. The earlier figures - 169,313 undecoded containers and 71,030 unresolved references - are **superseded**; they are the counts of the same population under the reading that took the `0x5c` capacity from the length's high half and could not read a scalar or kept element.
 
+The same run after the field-representation pass on 2026-11-29: 19,744 documents decoded, 3 partial, 0 failed. `undecodedContainers` is 26 (23 arrays whose element type states no width, 2 containers that report a length beyond their capacity and 1 whose offset lies past its block), `arrayElementsKept` is 141,507, `arraysEmptyUnknownType` is 29,134, `opaquePools` is 45, `unsupportedBlocks` is 1, `unresolvedReferences` is 6, `truncatedPools` is 4 and `truncatedDocuments` is 2. The figures in the table are kept as the record of the earlier pass.
+
 Folding those into the status would make a structural verdict depend on how much of the field schema is decoded, and would hide the pools behind it. The rule is one function per form, and the CLI, JSON, XML and the desktop viewer all read it rather than derive their own.
 
 ## Unsupported containers
@@ -485,9 +571,9 @@ No game bytes, table dumps or extracted payloads are stored in this repository.
 - The search enters a nested archive only when the row's type declares the archive type. A row whose type is undeclared but whose payload is an archive is not entered, so the 9,365 figure is a floor for a second reason.
 - The block-table, schema and header findings are confirmed on the containers that decoded. The 62 `PMAP` containers are outside everything here except their section tags.
 - The type codes are adopted from a community specification and corroborated only in the weak sense that the values they produce are coherent (floats that look like positions and colours, references that bind to whole records, arrays whose lengths match their blocks). They are not derived from game code.
-- The exhaustive measurement stands in `### What this closes and what remains`: one `0x30` block in `data.rpf`, and the `0x13` and `0x30` representations the wider scan found. The earlier figure of 116 blocks in 89 containers, taken from a partial selection, is superseded.
-- The element types `0x14`, `0x17`, `0x30`, `0x31`, `0x35`, `0x36`, `0x42`, `0x4b`, `0x53`, `0x5a`, `0x61`, `0x73`, `0x76`, `0x77` and the `0x4d`/`0x4f` family with a non-zero second byte (`0x0e4d`, `0x054f`, `0x124d`, …) are not interpreted. Their bytes are kept where a stride and an extent are established, and 1,850,868 values in `data.rpf` are reported unresolved for that reason. The second byte of a `0x4d`/`0x4f` code is **not** the field-table width: a `0x0e4d` field occupies four bytes in every occurrence, while `type_width` states eight for `0x4d`. What the second byte selects is not established.
-- The `0x65` bit set is read at four bytes per 32 declared bits. Every observed bit set declares 1 to 32 bits and occupies four bytes (358,775 values over 24 distinct counts, all with a four-byte field extent); a larger count is sized by the same rule, which no observed value exercises.
+- The exhaustive measurement stands in `## Field representations (2026-11-29)`: one 55-byte `0x10` pool in `data.rpf` does not end with a NUL, and the `0x13` representations of the wider scan are undecided. The earlier figure of 116 blocks in 89 containers, taken from a partial selection, is superseded.
+- The element types `0x14`, `0x17`, `0x30`, `0x31`, `0x35`, `0x36`, `0x4b`, `0x5a`, `0x61`, `0x73`, `0x76` and the `0x4d`/`0x4f` family with a non-zero second byte (`0x0e4d`, `0x054f`, `0x124d`, …) have widths established by the population and no established meaning. Their bytes are kept whole and they are counted as opaque: 1,205,785 values over 65 type words. **The earlier figures of 1,850,868 and 1,571,720 unresolved values are superseded.** Unresolved now means the width itself is not established, and that is 5,057 values over two type words. The second byte of a `0x4d`/`0x4f` code is **not** the field-table width: a `0x0e4d` field occupies four bytes in every occurrence, while `type_width` states eight for `0x4d`. What the second byte selects is not established.
+- A bit set keeps every stored byte. **The earlier statement that every observed bit set declares 1 to 32 bits and occupies four bytes is superseded**: bit sets of 205 bits in 28 bytes exist and 79,291 PSIN sets are wider than one 64-bit word. The qualifier is the bit count and the code is the lane.
 - No field meaning is established, so no structure is assigned a purpose.
 - The `.zmt` rows in this installation hold gameplay, effect, AI, container, UI and level metadata. Nothing in the population was established to be a vehicle, ped or weapon definition; see the note on vehicle names below.
 
@@ -495,7 +581,9 @@ No game bytes, table dumps or extracted payloads are stored in this repository.
 
 - What do the blocks whose type no structure defines hold? Their type words are field type codes, but the element width does not follow the field width for every code; an array's element count against the block length would decide it.
 - What does the second byte of a `0x4d`/`0x4f` type code select? A `0x0e4d` field is four bytes and a `0x054f` field is eight in every occurrence, so the base code's width does not apply to the composite; the selector itself is not identified.
-- What are the 28 arrays whose element type establishes no width, and the 2 containers the value budget refused? The first is the `0x30` block above; the second is one document that holds more than a million values.
+- What does `0x77` hold? 715 of its 720 fields are zero past eight bytes, which an eight-byte value in a sixteen-byte slot and a sixteen-byte value both explain.
+- Why does `0x42` name no block in the PSIN occurrences while its `0DRP` counterpart is an eight-byte reference into a `0x10` pool?
+- What are the 23 arrays whose element type establishes no width?
 - What is the `PMAP` family's instance layout?
 - What does the structure signature word protect or identify?
 - What do the `0x14`, `0x16` and `0x33` pools hold?

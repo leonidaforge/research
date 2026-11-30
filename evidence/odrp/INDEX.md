@@ -53,6 +53,14 @@ The walk is the whole population of one archive, not a selection. A resource is 
 | ODRP-F20 | Enumerations are rare beside structures: 1,310 of 15,768 resources declare any, with 2,780 values in total, and the largest single resource declares 38 | `BINARY`, `CROSS_SAMPLE` | Confirmed | One build |
 | ODRP-F21 | Every one of the 4,215,226 resolved text values of the population is valid UTF-8, and no text block ends with an unterminated string: a text block is a run of NUL-terminated UTF-8 strings. No resolved value carries a character XML 1.0 cannot represent | `BINARY`, `CROSS_SAMPLE` | Confirmed (sample) | One archive, one build; a string that is not UTF-8 would be reported as a fault with its reference rather than as text |
 
+## Decode findings (D series)
+
+The F series covers the stored layout. The D series covers the decoded document and is the series the format document cites.
+
+| ID | Claim | Evidence | Confidence | Limits |
+| -- | ----- | -------- | ---------- | ------ |
+| ODRP-D17 | The complete type word decides the width in this form too. Bit sets use the container lanes: `0x63` one byte, `0x64` two, `0x65` four, `0x68` eight, sized by the declared bit count, and every stored byte is kept. `0x53` and `0x54` are inline arrays with the same encoding as `0x50`. Eight type words have a width the population establishes and no established meaning, covering 264,051 field values: `0x14` (218,297), `0x30` (26), `0x31` (2), `0x36` (2,763), `0x014f` (4), `0x024f` (23,422), `0x0e4d` (6,341) and `0x0f4d` (13,196) | `BINARY`, `CROSS_SAMPLE` | Confirmed (widths); Unknown (meanings) | The same width rule serves both forms; the form stores the bytes, the rule states their extent |
+
 ## Reproduction
 
 The walk ran through the implementation's decoder, which splits each payload from the row's page table and page map and then reads the tables. `<GAME_ROOT>` is a local installation and `<EXECUTABLE>` the game executable that matches the archive.

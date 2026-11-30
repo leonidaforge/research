@@ -29,3 +29,33 @@ The `u32` at `+0x20` was recorded as a count of roots, and later as a word of un
 ## The census count of 1,286
 
 The earlier census reported 1,286 resources of this form and a later recursive walk reported 15,768. Neither is wrong. The census classified rows from their head in the archives on disk and counted type 11 rows only; the walk enters nested archives and counts every row that carries the tag, which adds 14,482 type 111 rows. The number to quote depends on the population being described, and the difference is document type, not a decoding success.
+
+## Bit sets were described as 1 to 32 bits in four bytes
+
+**Old reading.** The `0x65` bit set was recorded as four bytes per 32 declared bits, with the note that every observed set declares 1 to 32 bits and occupies four bytes, and that a larger count was sized by a rule no observed value exercises.
+
+**Correction.** The population contains bit sets of 205 bits in 28 bytes, and 79,291 PSIN sets are wider than one 64-bit word. The qualifier is the bit count and the code is the lane (`0x63` one byte, `0x64` two, `0x65` four, `0x68` eight); the stored width is the count rounded up to whole lanes. Every stored byte is kept. A reader that kept eight bytes per set lost data on every wide set (PSIN-D17).
+
+## Unresolved field values were counted as one number
+
+**Old reading.** 1,850,868, then 1,571,720 PSIN field values were reported unresolved, and 264,051 0DRP field values were reported with no width at all.
+
+**Correction.** A value whose stored width the population establishes and whose meaning it does not is now reported as `opaque`, with that width and with every byte kept; unresolved is reserved for a value whose width itself is not established, or whose storage is narrower than its type. The PSIN counts are 1,205,785 opaque values over 65 type words and 5,057 unresolved values over 2 (`0x42`, 4,337 and `0x77`, 720); `0DRP` has 264,051 opaque values over 8 type words and 0 unresolved. Opaque is not interpreted: no meaning is claimed and none is counted as read (PSIN-D17).
+
+## Text pools were printable ASCII only
+
+**Old reading.** A `0x10` pool had to be printable ASCII with NUL separators and a final NUL, and 30 pools in `data.rpf` were reported unsupported for failing that.
+
+**Correction.** 29 of those 30 are valid UTF-8 with `\r\n` line endings, so the rule refused text rather than non-text. The rule now requires a final NUL and decodes each part as UTF-8 where it is UTF-8, keeping a non-UTF-8 part as bytes. One 55-byte pool does not end with a NUL and remains the only unsupported block of the population (PSIN-D20).
+
+## The `0x4d` field width was read from the type table
+
+**Old reading.** A `0x4d` field is eight bytes, so an array of `0x4d` elements was read at eight bytes.
+
+**Correction.** A `0x4d` field occupies eight bytes in a record and four in a pool, and composite codes whose low byte is `0x4d` occupy four bytes in every occurrence. The block decides the element stride; the field-table width applies only where the block establishes none (PSIN-D14, PSIN-D17).
+
+## A `0x30` block was the last unsupported structure
+
+**Old reading.** One 64-byte `0x30` block in `data.rpf` had no established element width, and 23 arrays of that element type were not read.
+
+**Correction.** 38,291 `0x30` fields occupy eight bytes and the 578 wider slots are zero past eight, so the width is eight. The block reads; the 23 arrays that remain unread name an element type with no established width of any kind (PSIN-D17).
