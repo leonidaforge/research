@@ -29,7 +29,7 @@ Numbers as of 2026-11-29. Confidence is **confirmed**, **inferred** or **unknown
 | Array-header pools (`0x5c`) | Confirmed on both stored blocks: 3,412 headers, every span inside its target (PSIN-D14) |
 | Field semantics | Unknown |
 | Every structure block decodable | **No**: one 55-byte `0x10` text pool in `data.rpf` does not end with a NUL, and the `0x13` pools of `packs.rpf` are undecided |
-| `PMAP` family decoded | **No**: 62 containers stop at the framing |
+| `PMAP` family decoded | Yes for the grammar, on the 56 payloads of `data.rpf`; the family has its own document ([metadata/pmap](../pmap/README.md), PSIN-M01 to M08) |
 | The 8,500 rows inside nested archives | **No**: reachable, not decoded |
 
 ## Population
@@ -61,7 +61,7 @@ Sizes of the 865 rows decoded here range from 215 to 17,406,784 bytes.
 | ------- | ---: |
 | Decoded completely | 686 |
 | Decoded partially: at least one block is not a structure the schema defines | 89 |
-| Not decoded: the `PMAP` family | 62 |
+| `PMAP` family (counted before that family's decoder; see [metadata/pmap](../pmap/README.md)) | 62 |
 | Not a `PSIN` container: `RBF0` payload | 27 |
 | Not a `PSIN` container: the metadata resource form (`0DRP`) | 1 |
 
@@ -219,7 +219,7 @@ A `0x10` pool is NUL-terminated UTF-8. A pool that does not end with a NUL is re
 
 ### Counts after the change
 
-`data.rpf`, recursive, 23,075 rows. The walk reads 2,573 `PSIN` signatures — 2,517 documents this decoder supports and 56 `PMAP` it does not — 15,768 `0DRP` and 1,462 `RBF0`: 19,803 recognised metadata resources, of which 19,747 are supported. The structural status over the supported forms is 19,744 decoded, 3 partial and 0 failed; the three partial are one `PSIN` document whose text pool has no terminator (row 338) and two a value budget cut (rows 143 and 611).
+`data.rpf`, recursive, 23,075 rows. The walk reads 2,573 `PSIN` signatures — 2,517 `LSCH` documents and 56 `PMAP`, which the PMAP decoder reads — 15,768 `0DRP` and 1,462 `RBF0`: 19,803 recognised metadata resources, all of supported forms. The structural status over them is 19,800 decoded, 3 partial and 0 failed; the three partial are one `LSCH` document whose text pool has no terminator (row 338) and two a value budget cut (rows 143 and 611).
 
 | Outcome | PSIN | 0DRP |
 | ------- | ---: | ---: |
@@ -549,11 +549,10 @@ Folding those into the status would make a structural verdict depend on how much
 
 | Variant | Rows | Evidence |
 | ------- | ---: | -------- |
-| `PMAP` family | 62 | the first section tag is `PMAP`; the pre-section area is a block directory, not a descriptor table |
 | `RBF0` payload | 27 | the payload starts with `RBF0`, not `PSIN` |
 | metadata resource form | 1 | `0DRP` and object type `0x7A` at `+0x10`, no `PSIN` magic |
 
-The `PMAP` family is the older GTA V layout: sections `PMAP`, `PSCH`, `PSIG`, optionally `STDN` or `STFN`, then `STNS` and `CHKS`, with the block directory inside `PMAP`. Its instance data is not decoded here.
+The `PMAP` family is no longer unsupported: it is the second grammar of `PSIN`, and its type table, instance records, value forms and identifier sections are specified in [metadata/pmap](../pmap/README.md).
 
 The metadata resource form carries the same self-describing tables in a resource rather than a `PSIN` container. Its own layout is not decoded here.
 
@@ -577,7 +576,7 @@ No game bytes, table dumps or extracted payloads are stored in this repository.
 - One build (`scarlett-e95020b2`) and one local installation were examined.
 - The findings are confirmed on the 865 rows that were decoded. The other 4,664 rows reachable inside `data.rpf` are the same RPF9 type and one of the same three recognised forms, but they were classified from a head and not decoded: no count below covers them, and only the `LSCH` share of them is likely to have a schema at all.
 - The search enters a nested archive only when the row's type declares the archive type. A row whose type is undeclared but whose payload is an archive is not entered, so the 9,365 figure is a floor for a second reason.
-- The block-table, schema and header findings are confirmed on the containers that decoded. The 62 `PMAP` containers are outside everything here except their section tags.
+- The block-table, schema and header findings are confirmed on the containers that decoded. The `PMAP` family has its own document; the 62 containers of this sample were not re-checked for the value grammar there, which rests on the 56 payloads of `data.rpf`.
 - The type codes are adopted from a community specification and corroborated only in the weak sense that the values they produce are coherent (floats that look like positions and colours, references that bind to whole records, arrays whose lengths match their blocks). They are not derived from game code.
 - The exhaustive measurement stands in `## Field representations (2026-11-29)`: one 55-byte `0x10` pool in `data.rpf` does not end with a NUL, and the `0x13` representations of the wider scan are undecided. The earlier figure of 116 blocks in 89 containers, taken from a partial selection, is superseded.
 - The element types `0x14`, `0x17`, `0x30`, `0x31`, `0x35`, `0x36`, `0x4b`, `0x5a`, `0x61`, `0x73`, `0x76` and the `0x4d`/`0x4f` family with a non-zero second byte (`0x0e4d`, `0x054f`, `0x124d`, …) have widths established by the population and no established meaning. Their bytes are kept whole and they are counted as opaque: 1,205,785 values over 65 type words. **The earlier figures of 1,850,868 and 1,571,720 unresolved values are superseded.** Unresolved now means the width itself is not established, and that is 6,023 values: `0x54` (966, whose element storage is not placed), `0x42` and `0x77`. The second byte of a `0x4d`/`0x4f` code is **not** the field-table width: a `0x0e4d` field occupies four bytes in every occurrence, while `type_width` states eight for `0x4d`. What the second byte selects is not established, and a combination never observed is not assumed to share the family's width.
@@ -593,7 +592,7 @@ No game bytes, table dumps or extracted payloads are stored in this repository.
 - Where do the elements of a `0x53` or `0x54` field start? In the one document whose elements hold containers they read coherently eight bytes into the field, which would put an 8-byte header before them; no observed field of either code fills its extent with a count times a stride, so no header size is established.
 - Why does `0x42` name no block in the PSIN occurrences while its `0DRP` counterpart is an eight-byte reference into a `0x10` pool?
 - What are the 23 containers whose element descriptor establishes no width? Eleven name a bit set with a qualifier of zero and twelve name `0x53`.
-- What is the `PMAP` family's instance layout?
+- What do the `PMAP` field kinds that the population does not establish encode?
 - What does the structure signature word protect or identify?
 - What do the `0x14`, `0x16` and `0x33` pools hold?
 - Which fields are pointers into other resources, and how are those resources named?

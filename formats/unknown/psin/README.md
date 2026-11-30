@@ -2,7 +2,7 @@
 
 PSIN is a container identified by the four bytes `50 53 49 4E`, ASCII `PSIN`, at offset 0. It has one outer framing and two pre-section grammars, keyed by the first section tag: `LSCH` and `PMAP`. They are not separate file formats.
 
-The `LSCH` family carries a self-describing document — a schema, instance blocks, references, arrays, maps and enumerations — which is documented in [metadata/psin](../../metadata/psin/README.md). This document covers the framing, the `PMAP` family and the parts of `LSCH` that the decoded form does not explain.
+The `LSCH` family carries a self-describing document (a schema, instance blocks, references, arrays, maps and enumerations), which is documented in [metadata/psin](../../metadata/psin/README.md). The `PMAP` family carries its own self-describing document, which is documented in [metadata/pmap](../../metadata/pmap/README.md). This document covers the framing they share and the parts of either family that the decoded forms do not explain.
 
 PSIN payloads occur in RPF9 type 11, 93 and 94 rows. The type ID does not identify PSIN: type 11 also carries `RBF0`. The name expands to nothing known.
 
@@ -20,7 +20,7 @@ PSIN payloads occur in RPF9 type 11, 93 and 94 rows. The type ID does not identi
 | `PMAP` pre-section block table | Confirmed (62/62, PSIN-F15) |
 | `PMAP` block padding and offset formula | Confirmed (62/62, PSIN-F16) |
 | `PSCH` ID/offset table | Confirmed (62/62, PSIN-F17) |
-| `PSCH` value internals | Unknown (bounded by offsets) |
+| `PSCH` value internals | Confirmed for the type table and instance records (56/56, PSIN-M01 to M05); see [metadata/pmap](../../metadata/pmap/README.md) |
 | `LSCH` body marker run and tail | Confirmed (483/483, PSIN-F18) |
 | `LENM` body framing | Confirmed (229/229 nonempty, PSIN-F19) |
 | `LENM` chain and extra data | Unknown |
@@ -171,7 +171,9 @@ Block ids are not uniform.
 | Small (below `0x100`) | 1, 2, 6, 7, 8, 12 | 62 | Do not occur in the `PSCH` id table |
 | Other | all other observed ids | 459 | Every other id occurs in the `PSCH` id table (62 of 62 payloads) |
 
-Id 1 marks a name block in 41 payloads. The block body ends with a NUL in 41 of 41 and splits into NUL-separated parts; 8,342 of those parts are entirely printable ASCII, 1,385 distinct, with repeats across payloads. The probe drops empty and non-printable parts, so the count covers printable parts and does not establish that every part of every block is printable. `tools/psin/body-record.json` records these counts. The names are data, not format semantics. The other block bodies are opaque.
+Id 1 marks a name block in 41 payloads. The block body ends with a NUL in 41 of 41 and splits into NUL-separated parts; 8,342 of those parts are entirely printable ASCII, 1,385 distinct, with repeats across payloads. The probe drops empty and non-printable parts, so the count covers printable parts and does not establish that every part of every block is printable. `tools/psin/body-record.json` records these counts. The names are data, not format semantics.
+
+Every other block id occurs in the `PSCH` id table, and a block whose id is a structure type's id holds that structure's records: the length is a whole multiple of the declared record size, and each field's storage follows the schema. The record and value grammar is specified in [metadata/pmap](../../metadata/pmap/README.md) (PSIN-M03 to M05). A block id below `0x100` other than 1 has no decoded grammar.
 
 ### `PSCH` section
 
@@ -184,13 +186,15 @@ The `PSCH` body holds a count and a table of `(id, offset)` pairs, followed by o
 | table end | 8 bytes | Uninterpreted; values start after it |
 | value `i` | bytes | `[offset_i, offset_{i+1})`, or to the body end for the last value |
 
-The table tiles the body exactly in 62 of 62 payloads: the first offset is the table end plus 8, offsets increase, and the last value ends at the body length. The value bytes are opaque. Their internal layout is not decoded.
+The table tiles the body exactly in 62 of 62 payloads: the first offset is the table end plus 8, offsets increase, and the last value ends at the body length. Each value starts with a word whose high byte is the kind (`0` structure, `1` enumeration), whose middle byte is a subtype and whose low half is a record count; a structure value then holds a record size, 12-byte field records and a trailer, and an enumeration value holds 16-byte member records. The full grammar, the pair-offset rule and the value forms are specified in [metadata/pmap](../../metadata/pmap/README.md) (PSIN-M01, M02, M05). Value kinds the population does not establish stay opaque, and their internal layout is not decoded.
 
 The `PSCH` id set contains every other `PMAP` block id in 62 of 62 payloads. The reverse does not hold: `tools/psin/body-record.json` records 711 `PSCH` ids that no `PMAP` block uses across the 62 payloads.
 
 ### Negative tests for the values
 
-Fixed record widths 1 to 64 do not consume all 1,170 `PSCH` values: the value common divisors are 1, 2 and 4, which are byte granularities, not records. The classifier records this as `value_common_divisors_1_to_64` in `value-record.json`. No zlib, gzip, bzip2, xz, LZMA, zstd or LZ4 signature occurs at a `PSCH` value or a block start. The zstd and LZ4 checks are signature checks only; no zstd or LZ4 decoder was run. No value or block yields a complete stream under raw deflate, zlib, gzip, bzip2, LZMA or LZMA-alone. Permissive calls can return partial output; those are not accepted as streams. Unlike the earlier whole-area test, this test isolates each value and block and checks end-of-stream. The value and block internals remain **Unknown**.
+Fixed record widths 1 to 64 do not consume all 1,170 `PSCH` values: the value common divisors are 1, 2 and 4, which are byte granularities, not records. The classifier records this as `value_common_divisors_1_to_64` in `value-record.json`. No zlib, gzip, bzip2, xz, LZMA, zstd or LZ4 signature occurs at a `PSCH` value or a block start. The zstd and LZ4 checks are signature checks only; no zstd or LZ4 decoder was run. No value or block yields a complete stream under raw deflate, zlib, gzip, bzip2, LZMA or LZMA-alone. Permissive calls can return partial output; those are not accepted as streams. Unlike the earlier whole-area test, this test isolates each value and block and checks end-of-stream.
+
+These negative tests stand as written: no value body is a compressed stream. The reading they rejected, a fixed-width record sequence, is not the reading the grammar uses, and the value internals are now decoded per PSIN-M01 and M02.
 
 ## `LSCH` and `LENM` section bodies
 
@@ -309,7 +313,7 @@ python -m unittest discover -s tools/psin
 - One build and one local archive set were examined.
 - The earlier 103 figure describes a narrower selection; the 757 figure covers the stated scope.
 - No executable path was traced and no historical RAGE format is claimed as a match.
-- No tag or value was assigned a semantic name. The `PSCH` value internals, the `LSCH` body tail, and the `LENM` chain and extra region are undecoded.
+- No tag or value was assigned a semantic name. The `LSCH` body tail and the `LENM` chain and extra region are undecoded. The `PMAP` type table and instance records are decoded ([metadata/pmap](../../metadata/pmap/README.md)); the value kinds the sample does not establish stay opaque, and no field meaning is claimed.
 - The descriptor `+0x00` word is uninterpreted.
 - The checksum seed is unexplained, and the algorithm is validated only on this container family.
 - Exact payload bytes stay outside this repository.
@@ -317,7 +321,9 @@ python -m unittest discover -s tools/psin
 ## Open questions
 
 - What selects the `LSCH` and `PMAP` grammars?
-- What do the `PSCH` values encode, and why does every `PMAP` block id at or above `0x100` occur in `PSCH`?
+- What do the `PMAP` field kinds the sample does not establish encode, and why does every `PMAP` block id at or above `0x100` occur in `PSCH`?
+- What does a `PSIG` signature protect or identify?
+- What do the `STDN`, `STFN` and `STNS` identifier bytes mean?
 - What do the `LSCH` marker-record fields and tail encode?
 - What does the `LENM` count delimit, and what follows the first chain?
 - Do the `LSCH` descriptor words identify data blocks, schemas or record counts?
