@@ -59,3 +59,9 @@ The earlier census reported 1,286 resources of this form and a later recursive w
 **Old reading.** One 64-byte `0x30` block in `data.rpf` had no established element width, and 23 arrays of that element type were not read.
 
 **Correction.** 38,291 `0x30` fields occupy eight bytes and the 578 wider slots are zero past eight, so the width is eight. The block reads; the 23 arrays that remain unread name an element type with no established width of any kind (PSIN-D17).
+
+## The inline-array codes were said to share one encoding
+
+**Old reading.** `0x50`, `0x53` and `0x54` are inline arrays with one encoding: the qualifier is the element descriptor's index, the auxiliary word the element count, and the elements sit at the field's offset.
+
+**Correction.** `0x50` and `0x53` do; `0x54` does not. Every `0x53` field leaves at least four bytes past its elements, and that word repeats the count: in `data.rpf` row 476 every 28-byte `0x53` field is six single-precision floats followed by `06 00 00 00`, and the first element of the one `0x53` array of references binds a record while the array's stored words are read at the field's offset. The one observed `0x54` field leaves eight bytes it cannot account for, and its element records read coherently only when they start eight bytes in, so its element offset is not established and the field keeps its bytes (PSIN-D21).

@@ -155,7 +155,9 @@ Container layouts are the ones `PSIN` stores, with one divergent pair (ODRP-F08)
 | `0x52` | Array | `{u64 reference, u16 length, u16 capacity, u32 zero}` |
 | `0x5C` | Array | `{u32 length, u32 capacity, u64 reference}`; a length within the capacity is read, a length beyond it is reported |
 | `0x75` | Map | `{u32 length, u32 second count, u64 reference}`; the second word is larger than the length in every observed map, its meaning is not established, and the two are never compared |
-| `0x50` / `0x53` / `0x54` | Inline array | The elements themselves, inside the record; the qualifier is the element descriptor's index and the auxiliary word the count (ODRP-D17) |
+| `0x50` | Inline array | The elements themselves, inside the record |
+| `0x53` | Inline array | The elements at the field's offset, then one word that repeats the count; in row 476 every sample is six floats and `06 00 00 00` |
+| `0x54` | Inline array, element storage not placed | The field keeps its bytes (ODRP-D17) |
 
 The element representation is the container form's rule (PSIN-D16): the target block's own element width decides, because the block is the storage; the element descriptor's field-table width applies only where the block establishes none, and the block's typed-pool stride only where neither does. A value is read when a reader consumes exactly that stride and the bytes are kept otherwise. Every array and map in `data.rpf` is read: 1,072,613 arrays and 14,508 maps, holding 15,082,453 elements, of which 725 are kept at an established stride with no established value. 4,199 empty arrays name an element type no width is established for and are counted apart.
 

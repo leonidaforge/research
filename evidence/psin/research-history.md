@@ -73,3 +73,27 @@ Interpretations that were once used for PSIN and later corrected. The current mo
 **Old reading.** One 64-byte `0x30` block in `data.rpf` had no established element width, and 23 arrays of that element type were not read.
 
 **Correction.** 38,291 `0x30` fields occupy eight bytes and the 578 wider slots are zero past eight, so the width is eight. The block reads; the 23 arrays that remain unread name an element type with no established width of any kind (PSIN-D17).
+
+## The inline-array codes were said to share one encoding
+
+**Old reading.** `0x50`, `0x53` and `0x54` are inline arrays with one encoding: the qualifier is the element descriptor's index, the auxiliary word the element count, and the elements sit at the field's offset.
+
+**Correction.** `0x50` and `0x53` do; `0x54` does not. Every `0x53` field leaves at least four bytes past its elements, and that word repeats the count: in `data.rpf` row 476 every 28-byte `0x53` field is six single-precision floats followed by `06 00 00 00`, and the first element of the one `0x53` array of references binds a record while the array's stored words are read at the field's offset. The one observed `0x54` field leaves eight bytes it cannot account for, and its element records read coherently only when they start eight bytes in, so its element offset is not established and the field keeps its bytes (PSIN-D21).
+
+## Six unresolved references and three failed containers in `data.rpf` row 167
+
+**Old reading.** The decoder read `0x54` elements from the field's offset, and row 167 (`0x337EDE3D.zmt`) then reported two arrays whose length exceeded a zero second word, one reference to an offset past its block and six references that bind nowhere. They were recorded as values the population reaches and cannot decode.
+
+**Correction.** They were the decoder's own error. The two element records of structure `0x6491710E` in that field read coherently only when they start eight bytes into it: every reference then binds an aligned record of a block the table holds, the two maps state 2 entries against second words 3 and 9, and the float fields hold -1.0 and 360.0. With `0x54` reported unread, the population has no failed container from a length or an offset and the only unresolved references are two words of an `0x53` array in row 189 (`0x39FBA401.zmt`) that encode no block.
+
+## The second word of a `0x75` map was said to be at least the entry count
+
+**Old reading.** The second word is larger than the entry count in the four maps examined (16 against 114, 2 against 24, 64 against 509, 4 against 43), and two properties were stated: it is never smaller than the entry count, and it is not a capacity in the array form's sense.
+
+**Correction.** Over the population it is smaller: 7,242 of the 50,958 `0x75` maps state 2 entries against a second word of 1, and 2,534 state 2 against 2. No bound of any kind is established, and the word is never compared with the length. The first property is withdrawn; the second stands (PSIN-D22).
+
+## The vehicle layout document's maps were said to be `0x73`
+
+**Old reading.** The 1,026 maps of `data/ai/vehiclelayoutsets` are `0x73`, the one map with its length in the second word, and all of them store 32 slots with 1 to 6 used entries, the entry block advancing by the first word times the entry stride.
+
+**Correction.** Those 1,026 maps are `0x75`. The 8,253 `0x73` maps of the population are elsewhere, and in every non-empty one of them the first word is 32 whatever the entry count, so it is not a capacity and nothing observed says the entries are laid out by it. The word's meaning is not established, it is kept as stored and never compared with the length (PSIN-D18).

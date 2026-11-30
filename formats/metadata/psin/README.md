@@ -24,7 +24,7 @@ Numbers as of 2026-11-29. Confidence is **confirmed**, **inferred** or **unknown
 | Array elements | Confirmed for structure, reference, hash, enumeration and scalar elements; element bytes kept where the element value is not established (PSIN-D16) |
 | Map entries | Confirmed: entries are the records of the target block, in stored order, not copies (PSIN-D16); a link states whether its target record was decoded (PSIN-D19) |
 | Bit sets | Confirmed: `0x63`, `0x64`, `0x65`, `0x68` are 1, 2, 4 and 8-byte lanes, qualifier is the bit count (PSIN-D17) |
-| Inline arrays | Confirmed: `0x50`, `0x53`, `0x54` share one encoding, qualifier is the descriptor index, auxiliary the count (PSIN-D17) |
+| Inline arrays | Confirmed for `0x50` and `0x53`: qualifier is the descriptor index, auxiliary the count, elements at the field's offset; `0x53` also carries one word past the elements that repeats the count. `0x54` is an inline array whose element storage is **not placed** (PSIN-D21) |
 | Opaque widths | Established by the population for 65 type words; the value's meaning is not claimed (PSIN-D17) |
 | Array-header pools (`0x5c`) | Confirmed on both stored blocks: 3,412 headers, every span inside its target (PSIN-D14) |
 | Field semantics | Unknown |
@@ -150,7 +150,9 @@ The low 16 bits are the type code; the high 16 bits qualify it and, for arrays, 
 | `0x4a` | 32-bit hash | 4 | Confirmed |
 | `0x4d` | 64-bit hash | 8 in a record, 4 in a pool | Inferred |
 | `0x4f` | identifier, qualifier 5 | 8 | Inferred |
-| `0x50` / `0x53` / `0x54` | inline array: `auxiliary` elements of the descriptor | count x element | Confirmed layout (PSIN-D17) |
+| `0x50` | inline array: `auxiliary` elements of the descriptor, at the field's offset | count x element | Confirmed layout (PSIN-D17) |
+| `0x53` | inline array of `auxiliary` elements at the field's offset, then one word that repeats the count | count x element + 4 | Confirmed (PSIN-D21) |
+| `0x54` | inline array whose element storage is not placed | — | Unknown (PSIN-D21) |
 | `0x52` / `0x5c` | array | 16 | Confirmed |
 | `0x60` / `0x61` / `0x62` | enumeration value | 1 / 2 / 4 | Inferred |
 | `0x63` / `0x64` / `0x65` / `0x68` | bit set, lane 1 / 2 / 4 / 8 bytes | qualifier bits rounded to the lane | Confirmed (PSIN-D17) |
@@ -197,11 +199,15 @@ The qualifier is the declared bit count and the code is the lane: `0x63` one byt
 
 ### The `0x73` map
 
-`0x73` is the one map whose capacity comes before its entry count: `{u32 capacity, u32 length, u64 reference}`. All 1,026 maps of this code in the vehicle layout document store 32 slots and 1 to 6 used entries, and the entry block advances by the capacity times the entry stride. The key and value descriptors are the low and high halves of the auxiliary word, as for `0x71`.
+`0x73` is the one map whose length is the second word: `{u32 first word, u32 length, u64 reference}`. The population has 8,296 maps of this code; the first word is 32 in every non-empty one, whatever the entry count, so it is neither the entry count nor a bound the entries are measured against. **Superseded:** this file stated that the 1,026 maps of the vehicle layout document were `0x73` and that the entry block advances by the first word times the entry stride. Those 1,026 maps are `0x75`, and the advance was never measured. The key and value descriptors are the low and high halves of the auxiliary word, as for `0x71`.
 
 ### Inline arrays
 
-`0x50`, `0x53` and `0x54` share one encoding: the qualifier is the index of the element descriptor in the owning structure, the auxiliary word is the element count, and the elements are stored in the record at the field's offset. The array fits when `count x stride` is no larger than the field's extent; the rest of the extent is padding, not more elements. An element descriptor whose width is established as opaque is read at that width, so an inline array of `0x14` elements is read rather than refused.
+`0x50` and `0x53` are inline arrays whose elements start at the field's offset: the qualifier is the index of the element descriptor in the owning structure, the auxiliary word is the element count, and the array fits when `count x stride` is no larger than the field's extent, the rest being alignment padding. In the population, 702 of 706 `0x50` fields of the top-level documents fill their extent exactly.
+
+An `0x53` field also carries one word past its elements, and that word equals the count: 46 of 74 such fields leave exactly four bytes over, and the rest leave that word plus alignment padding (8 bytes in 18, 12 in 1, 16 in 9). In the object graph of `data.rpf` row 476, every `0x53` field of the 28-byte form holds six single-precision floats followed by `06 00 00 00`, and the floats run in the ordered ramps a table of angles or weights would have. The word is not part of the elements and does not shift them.
+
+`0x54` is not the same thing. **Superseded:** this file stated that all three codes share one encoding. Its one observed field (PSIN-D21) leaves eight bytes it cannot account for, and its two element records of structure `0x6491710E` read coherently only when they start eight bytes into the field: read from the field's offset they give a map and an array with a length past a zero second word and references to misaligned offsets; read eight bytes in, every reference binds an aligned record, the two maps state 2 entries against second words 3 and 9, and the float fields hold -1.0 and 360.0. That is one document, so the field's element offset is recorded as unestablished and the bytes are kept.
 
 ### Map entries that were not decoded
 
@@ -213,29 +219,28 @@ A `0x10` pool is NUL-terminated UTF-8. A pool that does not end with a NUL is re
 
 ### Counts after the change
 
-`data.rpf`, recursive, 23,075 rows, 19,744 documents decoded, 3 partial, 0 failed.
+`data.rpf`, recursive, 23,075 rows. The walk reads 2,573 `PSIN` signatures — 2,517 documents this decoder supports and 56 `PMAP` it does not — 15,768 `0DRP` and 1,462 `RBF0`: 19,803 recognised metadata resources, of which 19,747 are supported. The structural status over the supported forms is 19,744 decoded, 3 partial and 0 failed; the three partial are one `PSIN` document whose text pool has no terminator (row 338) and two a value budget cut (rows 143 and 611).
 
 | Outcome | PSIN | 0DRP |
 | ------- | ---: | ---: |
-| Field values unresolved | 5,057 | 0 |
-| Distinct type words unresolved | 2 | 0 |
+| Field values unresolved | 6,023 | 0 |
+| Distinct type words unresolved | 3 | 0 |
 | Field values opaque, width established | 1,205,785 | 264,051 |
 | Distinct type words opaque | 65 | 8 |
-| Bit sets wider than one 64-bit word | 79,291 | |
-| Map entries whose record was not decoded | 1,040 | |
-| Containers whose element type establishes no width | 23 | |
-| Unsupported blocks | 1 | |
+| Bit sets wider than one 64-bit word | 79,291 | 0 |
+| Map entries whose record was not decoded | 1,040 | 0 |
+| Containers whose element type establishes no width | 23 | 0 |
+| Unsupported blocks | 1 | 0 |
 | Arrays whose element bytes were kept | 141,507 | 725 |
-| Containers that failed | 26 | 0 |
-| Unresolved references | 6 | 0 |
-| Truncated pools | 4 | |
-| Truncated documents | 2 | |
+| Unresolved references | 2 | 0 |
+| Truncated pools | 4 | 0 |
+| Truncated documents | 2 | 0 |
 
-**Superseded.** The earlier figure of 1,571,720 unresolved PSIN field values counted values whose width is now established as opaque. Opaque is not interpreted: none of those values is claimed as a value, only kept at a known width. The earlier figure of 21,146 inline arrays is superseded too, because `0x53` and `0x54` are read now.
+**Superseded.** The figures of 1,571,720 and 1,850,868 values without an established width counted values whose width is now opaque, and the figure of 1,205,785 opaque values with 5,057 unresolved ones belonged to a pass that read `0x54` elements from the field's offset. That reading is withdrawn (PSIN-D21): the 966 `0x54` values are unresolved, the three failed containers and four unresolved references it produced in row 167 are gone, and the figures are 966 lower because the element records of those fields are no longer decoded.
 
-The two unresolved words are `0x42` (4,337 fields) and `0x77` (720). `0x42` is a reference into a `0x10` pool in the resource form; the PSIN occurrences name no block this decoder can follow, and the reason is recorded per field. `0x77` has 715 of its 720 fields zero past eight bytes: an eight-byte value in a sixteen-byte slot and a sixteen-byte value are both consistent with that, and nothing else in the data separates them.
+The unresolved words are `0x54` (966 values whose element storage is not placed), `0x42` (4,337, a reference into a `0x10` pool in the resource form whose `PSIN` occurrences name no block this decoder can follow) and `0x77` (720, of which 715 have zero bytes past eight, so an eight-byte value in a sixteen-byte slot and a sixteen-byte value cannot be told apart). Two references bind nowhere, both in `data.rpf` row 189 (`0x39FBA401.zmt`) inside an `0x53` inline array of references: two of its stored words name no block, while the sibling element in the same array binds a record.
 
-The 26 containers that failed split by category: 23 `element_type_undecoded` in two documents (`data.rpf` rows 312 and 667), and three in row 167 inside records of inline arrays, two reporting a length beyond their capacity and one an offset past its block. They are kept as failures with their categories, not smoothed over. Six references bind nowhere and are reported with their reason.
+The 23 containers that were not read name an element type with no established width: 11 in row 312 whose element descriptor is a bit set with a qualifier of zero, and 12 in row 667 whose element descriptor is `0x53`.
 
 
 ## Enumerations
@@ -284,13 +289,16 @@ Two header layouts exist, and which one a type uses is not a matter of taste: th
 | array `0x52` | `u64` reference, `u16` length, `u16` capacity, `u32` zero | Confirmed |
 | array `0x5c` | `u32` length, `u32` capacity, `u64` reference | Confirmed (PSIN-D15) |
 | map `0x71` | `u64` one, `u64` reference, `u16` length, `u16` capacity, `u32` zero | Confirmed |
-| map `0x75` | `u32` length, `u32` second count, `u64` reference | Confirmed (PSIN-D15) |
+| map `0x75` | `u32` length, `u32` second word, `u64` reference | Confirmed (PSIN-D15) |
+| map `0x73` | `u32` first word, `u32` length, `u64` reference | Confirmed (PSIN-D18) |
 
 **Superseded.** An earlier version of this file stated `0x5c` and `0x75` as `u16` length, `u16` capacity, `u64` reference, `u32` zero. That reading is refuted by the bytes: in a `0x5c` field whose header is `CD 01 00 00 CD 01 00 00 02 00 C0 05 …` the length and capacity are both 461 and the reference begins at byte 8, and the `u16` reading takes the capacity from the length's high half (always zero below 65,536) and the reference four bytes early. Every non-empty container that failed under the old reading fails exactly this way: 106,192 arrays and 8,122 maps reported a length that disagreed with a zero capacity, and the reference they read named no block. The corrected layout is the one a `0x5c` pool element holds and the one the resource form reads, so the two forms agree.
 
 The length word is how many elements the array or the map holds. For an array the second word is the capacity, and a length within it is read as that many elements; a length **beyond** it contradicts the buffer and is reported, not guessed at. For a `0x71` map the second word equals the length in all 1,877 observed maps, and a length beyond it is a contradiction.
 
-A `0x75` map's second word is **larger** than the entry count in all four maps of that layout that were examined: 16 entries against 114, 2 against 24, 64 against 509, 4 against 43. What it counts is not established. A hash-table bucket count would explain a ratio of 7 to 12, and so would an allocated capacity, and no observed map separates the two. Two things are established: it is never smaller than the entry count, and it is not a capacity in the sense the array form uses, because the entries are not stored in that many slots. It is never compared to the entry count.
+A `0x75` map's second word is larger than the entry count in the four maps that were first examined (16 entries against 114, 2 against 24, 64 against 509, 4 against 43), and what it counts is not established. A hash-table bucket count would explain a ratio of 7 to 12, and so would an allocated capacity, and no observed map separates the two. **Superseded:** this file stated that the word is never smaller than the entry count. Over the whole population it is: 7,242 of the 50,958 `0x75` maps state 2 entries against a second word of 1, and 2,534 state 2 against 2. A bucket count that can fall below the number of buckets used is not a hash-table size, and no bound of any kind is established. The word is never compared with the length, and the entries are the length's count either way.
+
+A `0x73` map is the one form whose length is the second word. Its first word is 32 in every non-empty map of the population (8,253 maps), whatever the entry count, so it is not a capacity the entries are measured against and not a count of anything observed; it is kept as stored and never compared. The entries are the length's count from the reference's offset, as in every map form.
 
 A `0x71` map that holds nothing is an all-zero header, so its count is read before its leading `one` word is checked. An empty `0x75` map stores no block either, so its reference is zero.
 
@@ -341,7 +349,7 @@ A second pass over the population changed four things, three of them in the deco
 
 **A truncated read is not a complete one.** One document (`data.rpf` row 312, `0x6A2E2D37.zmt`) reported status `decoded` while its own counters said the read was truncated. The status now includes the truncation.
 
-**The second word of a `0x75` map is not established as a bucket count.** It is larger than the entry count in all four observed maps and no observed property separates a bucket count from an allocated capacity. It is not compared to the entry count either way.
+**The second word of a `0x75` map is not established as a bucket count.** It is larger than the entry count in the four maps first examined and smaller in 7,242 of the 50,958 maps of the population, so no bound is established either way. It is not compared to the entry count.
 
 | Counter | Before the review | After |
 | ------- | ----------------: | ----: |
@@ -572,7 +580,7 @@ No game bytes, table dumps or extracted payloads are stored in this repository.
 - The block-table, schema and header findings are confirmed on the containers that decoded. The 62 `PMAP` containers are outside everything here except their section tags.
 - The type codes are adopted from a community specification and corroborated only in the weak sense that the values they produce are coherent (floats that look like positions and colours, references that bind to whole records, arrays whose lengths match their blocks). They are not derived from game code.
 - The exhaustive measurement stands in `## Field representations (2026-11-29)`: one 55-byte `0x10` pool in `data.rpf` does not end with a NUL, and the `0x13` representations of the wider scan are undecided. The earlier figure of 116 blocks in 89 containers, taken from a partial selection, is superseded.
-- The element types `0x14`, `0x17`, `0x30`, `0x31`, `0x35`, `0x36`, `0x4b`, `0x5a`, `0x61`, `0x73`, `0x76` and the `0x4d`/`0x4f` family with a non-zero second byte (`0x0e4d`, `0x054f`, `0x124d`, …) have widths established by the population and no established meaning. Their bytes are kept whole and they are counted as opaque: 1,205,785 values over 65 type words. **The earlier figures of 1,850,868 and 1,571,720 unresolved values are superseded.** Unresolved now means the width itself is not established, and that is 5,057 values over two type words. The second byte of a `0x4d`/`0x4f` code is **not** the field-table width: a `0x0e4d` field occupies four bytes in every occurrence, while `type_width` states eight for `0x4d`. What the second byte selects is not established.
+- The element types `0x14`, `0x17`, `0x30`, `0x31`, `0x35`, `0x36`, `0x4b`, `0x5a`, `0x61`, `0x73`, `0x76` and the `0x4d`/`0x4f` family with a non-zero second byte (`0x0e4d`, `0x054f`, `0x124d`, …) have widths established by the population and no established meaning. Their bytes are kept whole and they are counted as opaque: 1,205,785 values over 65 type words. **The earlier figures of 1,850,868 and 1,571,720 unresolved values are superseded.** Unresolved now means the width itself is not established, and that is 6,023 values: `0x54` (966, whose element storage is not placed), `0x42` and `0x77`. The second byte of a `0x4d`/`0x4f` code is **not** the field-table width: a `0x0e4d` field occupies four bytes in every occurrence, while `type_width` states eight for `0x4d`. What the second byte selects is not established, and a combination never observed is not assumed to share the family's width.
 - A bit set keeps every stored byte. **The earlier statement that every observed bit set declares 1 to 32 bits and occupies four bytes is superseded**: bit sets of 205 bits in 28 bytes exist and 79,291 PSIN sets are wider than one 64-bit word. The qualifier is the bit count and the code is the lane.
 - No field meaning is established, so no structure is assigned a purpose.
 - The `.zmt` rows in this installation hold gameplay, effect, AI, container, UI and level metadata. Nothing in the population was established to be a vehicle, ped or weapon definition; see the note on vehicle names below.
@@ -582,8 +590,9 @@ No game bytes, table dumps or extracted payloads are stored in this repository.
 - What do the blocks whose type no structure defines hold? Their type words are field type codes, but the element width does not follow the field width for every code; an array's element count against the block length would decide it.
 - What does the second byte of a `0x4d`/`0x4f` type code select? A `0x0e4d` field is four bytes and a `0x054f` field is eight in every occurrence, so the base code's width does not apply to the composite; the selector itself is not identified.
 - What does `0x77` hold? 715 of its 720 fields are zero past eight bytes, which an eight-byte value in a sixteen-byte slot and a sixteen-byte value both explain.
+- Where do the elements of a `0x53` or `0x54` field start? In the one document whose elements hold containers they read coherently eight bytes into the field, which would put an 8-byte header before them; no observed field of either code fills its extent with a count times a stride, so no header size is established.
 - Why does `0x42` name no block in the PSIN occurrences while its `0DRP` counterpart is an eight-byte reference into a `0x10` pool?
-- What are the 23 arrays whose element type establishes no width?
+- What are the 23 containers whose element descriptor establishes no width? Eleven name a bit set with a qualifier of zero and twelve name `0x53`.
 - What is the `PMAP` family's instance layout?
 - What does the structure signature word protect or identify?
 - What do the `0x14`, `0x16` and `0x33` pools hold?
