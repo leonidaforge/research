@@ -97,3 +97,9 @@ Interpretations that were once used for PSIN and later corrected. The current mo
 **Old reading.** The 1,026 maps of `data/ai/vehiclelayoutsets` are `0x73`, the one map with its length in the second word, and all of them store 32 slots with 1 to 6 used entries, the entry block advancing by the first word times the entry stride.
 
 **Correction.** Those 1,026 maps are `0x75`. The 8,253 `0x73` maps of the population are elsewhere, and in every non-empty one of them the first word is 32 whatever the entry count, so it is not a capacity and nothing observed says the entries are laid out by it. The word's meaning is not established, it is kept as stored and never compared with the length (PSIN-D18).
+
+## `PSCH` values were recorded as undecoded
+
+**Old reading.** The `PSCH` bodies tiled into a count, id/offset pairs and values, and the values themselves were opaque: no fixed record width 1 to 64 divided all of them, and their common divisors were only 1, 2 and 4, so a fixed-width record table was rejected and the internals were left Unknown.
+
+**Correction.** The values are self-describing. Each begins with one word whose high byte is the kind, whose middle byte is a subtype and whose low half is a record count; a structure value then holds a record size, 12-byte field records and a trailer, and an enumeration value holds 16-byte member records. Instance blocks are records of the declared size, and four field representations are established. The 56 `PMAP` payloads of `data.rpf` decode completely (PSIN-M01 to M05); the six payloads that the wider 62-payload framing sample adds were not re-checked. The rejected fixed-width reading and the stream negatives still stand: neither is the encoding the grammar uses.
