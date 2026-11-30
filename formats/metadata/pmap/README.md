@@ -27,7 +27,7 @@ Identity: ASCII `PSIN` at offset 0, first section `PMAP`, so the tag at
 | Descriptor field (name hash `0x100`) occupies no storage | Confirmed (56/56, PSIN-M04) |
 | Value forms: flag, 32-bit hash, inline string, name reference | Confirmed (56/56, PSIN-M05) |
 | `PSIG` body: one `u32` per type in table order | Confirmed (56/56, PSIN-M06) |
-| Identifier sections `STDN`, `STFN`, `STNS` | Confirmed (layout, 56/56, PSIN-M07) |
+| Identifier sections `STDN`, `STFN`, `STNS` | Confirmed (layout, 56/56, PSIN-M07); `STFN`'s leading word is uninterpreted |
 | Field-name hash domain | Confirmed (case-sensitive one-at-a-time, PSIN-M08) |
 | Field meanings, `PSIG` signature meaning, identifier bytes | Unknown |
 | Composite value kinds `0x0C` and `0x0D` | Unknown (kept as bytes) |
@@ -107,7 +107,8 @@ big-endian throughout.
 ### Name table (block id `1`)
 
 NUL-separated strings, the last terminated (PSIN-F21). A name reference selects
-one of them by byte offset.
+one of them by byte offset, and only at the start of an entry. Only the first
+block carrying the name-table id is read as the table; a repeat is kept as bytes.
 
 ### Identifier sections
 
@@ -120,8 +121,12 @@ n × 16-byte identifiers, no header
 `STFN`:
 
 ```text
-u32 count, then count × 16-byte identifiers
+u32 leading word, then 16-byte identifiers to the end of the body
 ```
+
+The leading word is **not** the entry count. The one payload carrying this section
+stores `0x83060001` (2,198,175,777) against 58 identifiers. No meaning is claimed
+for the word; it is kept as stored.
 
 `STNS` (little-endian):
 
@@ -152,10 +157,11 @@ The four observed forms and their coverage across the value sample:
 | `kind` 0x0B, qualifier 2, eight bytes, `(offset << 20) \| block` | name-table reference | 7,115 |
 | any other kind or qualifier | stored bytes | 33,528 |
 
-A name reference binds only into block `1`. A reference into another block, a
-block number past the directory, an offset past the name table and bytes that
-are not a terminated string are four distinct faults; a faulted reference is
-reported, not followed (PSIN-M05). Every name reference in the sample binds.
+A name reference binds only into block `1`, and only at an offset that starts an
+entry. A reference into another block, a block number past the directory, an
+offset that starts no entry and bytes that are not a terminated string are
+distinct faults; a faulted reference is reported, not followed (PSIN-M05). Every
+name reference in the sample binds.
 
 The remaining 33,528 values have an established extent and no established
 representation. Composite kinds `0x0C` and `0x0D` are the largest group among
@@ -170,6 +176,16 @@ reproduces, which is what places them in that domain rather than in a second
 hash function; a preimage is a candidate, not an established identity
 (PSIN-M08). No name is claimed for a hash that has no preimage, and a stored
 hash stays the identity in every serialized document.
+
+## Status rule
+
+A document is reported as whole when the type table tiled, the block table
+followed the `0x10`/16-byte chain, every block that names a structure divided
+into its records, every identifier body tiled and no read limit stopped a walk.
+A block table that leaves that chain, a block that does not divide, a field
+placed outside its record, an identifier body that does not tile and a read limit
+are all reported as partial. A block id below `0x100` that names no type is not a
+fault: its bytes stay in the payload and it is counted as a block with no grammar.
 
 ## Population
 
@@ -193,9 +209,26 @@ Section orders: 52 × `PMAP, PSCH, PSIG, STNS, CHKS`; three insert `STDN` before
 `STNS`; one inserts `STFN`. No payload carries an unknown section.
 
 The grammar is confirmed on this sample. The wider framing sample of 62 unique
-`PMAP` payloads (PSIN-F15) draws from several top-level archives; the six
-payloads it adds beyond `data.rpf` were not re-checked for the value grammar, so
-they remain unconfirmed rather than assumed.
+`PMAP` payloads (PSIN-F15) draws from several top-level archives. The six payloads
+it adds beyond `data.rpf` were recovered from that record (`packs.rpf` rows 67, 80
+and 145; `anim.rpf` rows 247, 248 and 260) and decoded one at a time through the
+archive workflow:
+
+| Resource | Logical size | Sections | Outcome |
+| -------- | -----------: | -------- | ------- |
+| `packs.rpf` row 67 | 248 | `PMAP PSCH PSIG STNS CHKS` | decoded: 1 type, 1 block, 1 record |
+| `packs.rpf` row 80 | 462,852 | `PMAP PSCH PSIG STDN STNS CHKS` | decoded: 224 types, 178 blocks, 10,806 records |
+| `packs.rpf` row 145 | 1,292 | `PMAP PSCH PSIG STNS CHKS` | partial: block id `0x100`, 800 bytes against a declared 24-byte record |
+| `anim.rpf` row 247 | 309,376 | `PMAP PSCH PSIG STDN STNS CHKS` | decoded: 11 types, 7 blocks, 7 records |
+| `anim.rpf` row 248 | 976,116 | `PMAP PSCH PSIG STDN STNS CHKS` | decoded: 17 types, 12 blocks, 9,709 records |
+| `anim.rpf` row 260 | 1,852 | `PMAP PSCH PSIG STNS CHKS` | decoded: 3 types, 1 block, 1 record |
+
+So 61 of the 62 decode. The exception is recorded rather than explained away:
+in `packs.rpf` row 145 the block whose id is `0x00000100` is 800 bytes while the
+type table declares a 24-byte record for that id, and the block's content is
+sparse (16 `\x80` bytes, then zeros, then a cluster around offset 400). Whether
+the block holds records with a header, another structure's records, or no
+records at all is not established (PSIN-M03).
 
 ## Reproduction
 
@@ -209,14 +242,17 @@ lforge debug names metadata inventory <ARCHIVE> --exe <EXECUTABLE> --recursive -
 
 which decodes every metadata payload it meets, counts the `PMAP` instance blocks
 in its storage report, and collects the type ids, field names and member names
-into the identifier inventory. It reported 19,803 decoded documents and no
-undecodable row over 42 archives and 23,075 rows.
+into the identifier inventory. It reported 19,803 recognized documents over 42
+archives and 23,075 rows: 19,800 decoded, three partial, none undecodable, with
+the four forms counted separately (2,517 `LSCH`, 56 `PMAP`, 1,462 `RBF0` and
+15,768 `0DRP`).
 
 ## Limits
 
 - One build and one local archive set. The value grammar rests on the 56
-  payloads of `data.rpf`; the six `PMAP` payloads of the wider framing sample
-  were not re-checked.
+  payloads of `data.rpf`, and the six payloads of the wider framing sample were
+  decoded afterwards: five agree and one reports a block that does not divide
+  into the record size its type declares.
 - The field and member counts are those of the documents, not a survey of every
   name a document could carry.
 - No field meaning, `PSIG` signature meaning or identifier-byte meaning is
