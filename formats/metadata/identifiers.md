@@ -45,7 +45,7 @@ The RPF9 name hashes fold ASCII upper case to lower case and `\` to `/` before h
 | Metadata identifier | No | 32-bit | `0x0C928991` |
 | Archive path key | Yes | 32-bit | a different value |
 
-A 32-bit word is never reinterpreted across the two. The archive-side LUT files (`rpf9-key32.lut`, `rpf9-hash64.lut`) are not metadata name tables and are read as candidate text only, never as a namespace of identifiers.
+A 32-bit word is never reinterpreted across the two. The archive-side name tables are not metadata name tables and are read as candidate text only, never as a namespace of identifiers.
 
 ## IDENT-D03 — name-bearing positions
 

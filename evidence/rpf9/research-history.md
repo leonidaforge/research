@@ -2,6 +2,12 @@
 
 Interpretations that were once used for RPF9 and later corrected. The current model is in the [specification](../../formats/containers/rpf9/README.md).
 
+## The published name tables were stored in this repository
+
+**Old assumption.** The repository published the hash-validated name tables under `names/` and described their format, versions and distribution here, so RPF9-F108 compared the bundled application tables against those copies.
+
+**Correction.** A name table is application data, not a finding about the format. The tables now live in the Leonida Forge repository, are named after the hash function each one is validated against, and hold every key the installation stored rather than only the 22-archive sample. RPF9-F108 stands as the record of what was validated at the time; its byte-identity clause describes files that no longer exist here.
+
 ## Payloads behind the payload transform were counted as unreadable
 
 **Old assumption.** The reference scan treated every row behind the payload transform as unreadable, so its document and reference counts left those rows out.

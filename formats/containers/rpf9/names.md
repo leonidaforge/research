@@ -323,7 +323,7 @@ With those, a candidate matches a row when its stem hash or 32-bit key and its t
 
 ## Offline resolution limits
 
-The 22 authenticated local archives yielded 6534 rows, 6422 distinct 64-bit name hashes and 2145 distinct 32-bit keys (RPF9-F105). Without an external name source, no name was recovered and hashing the local archive file names as candidate paths matched no row. The metadata table stores no name text, so a tool can test candidates but cannot enumerate names from hashes. The trailing region was not examined for text. With the published LUT candidates, 2525 rows resolve (RPF9-F108): 2266 type-0, 125 type-255 and 134 type-11 rows.
+The 22 authenticated local archives yielded 6534 rows, 6422 distinct 64-bit name hashes and 2145 distinct 32-bit keys (RPF9-F105). Without an external name source, no name was recovered and hashing the local archive file names as candidate paths matched no row. The metadata table stores no name text, so a tool can test candidates but cannot enumerate names from hashes. The trailing region was not examined for text. With the name candidates available at the time, 2525 rows resolve (RPF9-F108): 2266 type-0, 125 type-255 and 134 type-11 rows.
 
 A local candidate table MAY hold:
 
@@ -334,11 +334,13 @@ A resolved name is display data. It MUST NOT replace the stored hash, change a r
 
 Structured content references are a second external source. They resolve a further 2,876 rows of the same 22 archives beyond the 2,392 rows the published LUT tables resolve, for a union of 5,268 of 6,534 rows (RPF9-F168). Those associations are **supported**, not **verified** by the payload: a match proves the text hashes to the stored key, and the 64-bit column confirms the text for the 1,067 dual-column rows, but no payload names the file.
 
-## Public name LUTs
+## Name tables
 
-The [public LUT files](../../../names/README.md) use a versioned `HASH<TAB>NAME` format with separate `hash64` and `key32` files. Each record is validated by hashing the name or its stem. The current files hold 2250 `hash64` and 233 `key32` candidates (RPF9-F108): 106 of the `key32` keys address type 255 and 127 address type 11. A record is a hash-validated candidate, not proof that the game used the text as the original filename.
+A name table is a list of `(key, text)` records that a tool may test against an archive. Each record MUST be validated by hashing its text with the namespace's algorithm and comparing the result to the key. Nothing in the table proves that the game used that text: a match proves the text reproduces the key and nothing more.
 
-A LUT has no type field. Different extensions with the same stem share a hash, so several names can map to one key. The resolver keeps those as separate candidates and reports ambiguity; it does not choose one.
+A table has no type field. Different extensions with the same stem share a hash, so several names can map to one key. The resolver keeps those as separate candidates and reports ambiguity; it does not choose one.
+
+The application that reads these tables owns them and lives in the Leonida Forge repository. This document states what a table means, not where one is stored.
 
 ## Candidate harvest
 
