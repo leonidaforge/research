@@ -1,7 +1,7 @@
 # Public name LUTs
 
 These files map verified RPF9 name hashes to candidate names. The published
-files are version 1; the reader and writer understand versions 1, 2 and 3.
+files are version 5; the reader and writer understand versions 1, 2, 3, 4 and 5.
 
 ## Format
 
@@ -82,9 +82,39 @@ every record is a name, version 2 when there are unnamed keys, version 3 when
 there are string records, and version 4 only when some record states evidence
 other than `stored`. A version 1, 2 or 3 file therefore reads as if every key
 were `stored`, and a round trip through the reader leaves it byte-identical.
+That rule decides between versions 1 to 4. A table of stems is written as
+version 5 whatever its records are, because version 5 is not a lower bound on
+the same model but a different one.
 
 A reader that understands versions 1 to 3 MUST refuse a version 4 file rather
 than read its four-field records as a name with a tab in it.
+
+### Version 5
+
+A version 5 file declares `# leonida-forge-lut: 5` and holds two fields per
+record: the hash and the text.
+
+```text
+0x0123456789ABCDEF<TAB>relative/path/file
+```
+
+- The text MUST reproduce the hash as written, under the namespace's own
+  function. No stem rule, no placeholder and no per-record flag qualify it, so
+a reader needs no policy to check a record.
+- The record carries no extension. The engine hashes the stem, so the extension
+  was never part of the key; a reader takes it from the entry type.
+- There is no key set and no evidence field. A key with no text is not written,
+  because a table of names cannot state a key's origin.
+
+The earlier versions mixed a proof with an inference and gave a reader no way to
+tell them apart. A version 4 record could hold a text that only reproduced its
+key after stripping the last `.`; on one installation 41% of the `key32`
+records and every `hash64` record were of that kind, and a reader that hashed
+the text as written rejected them. Version 5 removes the ambiguity by making the
+writer refuse any text that does not reproduce its key.
+
+A reader that understands versions 1 to 4 MUST refuse a version 5 file rather
+than apply the stem rule to it.
 
 `hash64` is the engine's 64-bit name hash: MurmurHash3 x64-128 with seed 0,
 first word, over the normalized stem, with only the low byte of the length
@@ -106,30 +136,36 @@ A 32-bit value is never reinterpreted as a 64-bit hash or the reverse.
 
 ## Validation
 
-Every named record was checked by hashing the name, or the stem before its last
-`.`, with the declared algorithm and comparing it to the declared hash. A
-matching hash proves only that the text is a mathematical preimage. It does not
-prove that the game developer chose that text as the original filename.
+Every record was checked by hashing the text as written, with the namespace's
+algorithm, and comparing it to the declared hash. A matching hash proves only
+that the text is a mathematical preimage. It does not prove that the game
+developer chose that text as the original filename.
 
 An unnamed record is a key that some archive stored and no discovered string
-reproduced. It carries no claim beyond the key's width and namespace.
+reproduced. It carries no claim beyond the key's width and namespace. Version 5
+writes no unnamed record: a name table cannot state where a key came from, and a
+key without a text is not a mapping.
 
 ## Provenance
 
-The current files contain hash-validated candidates from two local sources:
+The current files contain hash-validated candidates from three sources:
 
 - text extracted from readable, authenticated native RPF9 payloads;
-- text extracted from the initialized sections of a user-provided executable.
+- text extracted from the initialized sections of a user-provided executable;
+- text published by third-party GTA VI naming projects, accepted only where it
+  reproduces a key that this installation stores.
+
+The third source is the bulk of the current files and is new. It carries a
+publication question that the maintainers have not settled: a candidate from
+there is validated here by hashing it, which proves the text is a preimage of a
+key and nothing about who first found it or under what terms it was published.
+A reader who needs mappings from local evidence alone SHOULD treat this section
+as the boundary and filter accordingly.
 
 A candidate was accepted only when the extension and row type were consistent
-with the public type/extension knowledge. For `hash64` the only established
-extension mapping is `rpf` to type 0, so these records are relative `.rpf`
-paths. For `key32` the established types are 255, the engine's no-type class,
-and types 11 and 14 from the executable's per-type class tables. Types 11 and
-14 have no confirmed extension, so their candidates are path stems without an
-invented extension. Payloads behind the unsupported payload transform were
-skipped and are not sources. Raw payload text, executable bytes, archive bytes
-and local paths are not published.
+with the engine's type/extension table. Payloads behind the unsupported payload
+transform were skipped and are not sources. Raw payload text, executable bytes,
+archive bytes and local paths are not published.
 
 The records are candidate mappings, not independently established original
 developer filenames. A hash match can be coincidental, particularly in the
@@ -138,29 +174,28 @@ several names for one hash.
 
 ## Current coverage
 
-The published files hold 2250 `hash64` records and 233 `key32` records. Of the
-`key32` keys, 106 address type 255 rows and 127 address type 11 rows; 211 keys
-over 228 payload-matched rows came from payload text and 22 keys over 31 rows
-from the executable, with no key from both sources. Applied to the 22
-authenticated local archives, the pair resolves 2525 of 6534 rows with no
-ambiguous row under the strict type matching described above: 2266 type-0
-rows, 125 type-255 rows and 134 type-11 rows. The remaining 4009 rows have no
-published candidate. A re-hash audit found no unverified record, no key with
-more than one normalized name, no duplicate spelling and no path-unsafe name.
-These counts are observations from one build and one local sample, not limits
-of the format; the harvest run was truncated by its explicit byte, string and
-match limits.
+The published files hold 882,520 `hash64` records and 200,110 `key32` records.
+The `key32` records address 198,289 keys, because a 32-bit hash collides: 1,800
+keys carry more than one text. Reading the files back and re-hashing every
+record confirms that all 1,082,630 reproduce their key as written.
 
-The type-255 numbers count different things and are not expected to agree. The
-harvest matched 177 type-255 rows, the published `key32` table holds 106
-type-255 keys, and the final table resolves 125 type-255 rows. A match record
-is one occurrence of a candidate string whose hash equals a stored key; the
-distinct keys are the unique hashes among those records; the matched rows are
-all rows whose class-authoritative key is one of those hashes, so several rows
-can share one key and the row count exceeds the key count. The resolved rows
-are those whose class-authoritative key survives validation and publication.
-Rows that matched only through the other class's column, or through an unknown
-class, are rejected by the type-class rule and are not counted as resolved.
+| | `hash64` | `key32` |
+| --- | --- | --- |
+| records | 882,520 | 200,110 |
+| keys | 882,520 | 198,289 |
+| keys with more than one name | 0 | 1,797 |
+| texts that are not safe relative paths | 0 | 126 |
+| normalized duplicates | 0 | 17 |
+
+The 126 texts are collision artefacts: a garbage string that happens to hash to
+a stored key reproduces it as faithfully as a name does. They are true records
+and no names, so a consumer that applies them as names MUST check the path.
+
+These counts are observations from one build and one local sample, not limits of
+the format. The names come from the whole installation rather than the 22
+archives the earlier files were built from, which is why the coverage grew by
+two to three orders of magnitude and why the provenance section now separates
+the local sources from the third-party one.
 
 ## Contributing
 
