@@ -154,7 +154,7 @@ that this decoder does not inflate; their descriptors are reported as
 unsupported before any pixel interpretation. Format coverage in a store is
 therefore not the same as decode coverage.
 
-These readings are used by the application's texture viewer and shared decoder.
+These readings were checked by decoding sampled stores with an application-side decoder used as a measurement tool. They are observations about the format, not a claim about engine behavior.
 They remain **Probable**, not Confirmed: one store, no engine code traced, and
 a coherent image does not by itself prove the codec identity. They are not
 registered as a numbered finding; the counts and the image checks are the

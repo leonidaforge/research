@@ -233,8 +233,8 @@ records at all is not established (PSIN-M03).
 ## Reproduction
 
 The payloads were enumerated and dumped from `data.rpf` with a temporary probe
-around `lforge_core::access` and `lforge_rage9::psin`, then decoded with
-`lforge_rage9::psin::pmap::decode`. The committed form of the same walk is
+and decoded with the application's PSIN/PMAP decoder, used as a measurement
+tool. The committed form of the same walk is
 
 ```text
 lforge debug names metadata inventory <ARCHIVE> --exe <EXECUTABLE> --recursive --storage --json

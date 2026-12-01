@@ -359,20 +359,19 @@ A reader without game data can check the cryptographic claims at the level they 
 
 The checks use author-created keys, states, tables and records. They validate the published rules, not any real archive. Engine-fixed tables and real key states are never redistributed.
 
-## Implementation
+## Reproduction
 
-Leonida Forge implements the chain in `crates/rage9/src/rpf/metadata/`:
+The commands that exercise the chain on a user-provided executable are:
 
-| Module         | Role                                                                                       |
-| -------------- | ------------------------------------------------------------------------------------------ |
-| `transform/`   | Span runner, descriptor parsing, `Cipher` and `CipherSource`                               |
-| `recognize/`   | Structural recognition of the static key registry and the static cipher descriptor         |
-| `provider/`    | Fixed-table recognition, encoded block operation and archive-dependent candidate selection |
-| `probe.rs`     | Bounded step-1 compatibility probe and `A`-table validation                                |
-| `signature.rs` | Signature record, message spans, key resolution and double-hash verification               |
-| `verify.rs`    | Steps 1, 2, 4 and 5, the trust classification and authenticated metadata opening           |
+```text
+lforge archive probe <archive> --executable <exe>
+lforge archive metadata <archive> --executable <exe> --entries
+lforge archive extract <archive> --executable <exe> --row <n> --output <file>
+```
 
-`verify::open_authenticated` returns parsed metadata only when the signature verifies and the decoded table parses. The type boundary keeps unverified bytes out of the trusted reader. `lforge archive probe <archive> --executable <exe>` reports the recognition, signature, archive-pass and trust stages. `lforge archive metadata <archive> --executable <exe> --entries` lists native rows, and `lforge archive extract <archive> --executable <exe> --row <n> --output <file>` extracts a supported payload. Native listing requires authentication for processed metadata; unprocessed metadata remains readable without an executable. Decoded but unsigned metadata is reported separately and never unlocks the trusted path.
+`probe` reports the recognition, signature, archive-pass and trust stages; `metadata` lists native rows; `extract` writes a supported payload. Native listing requires authentication for processed metadata, and unprocessed metadata remains readable without an executable.
+
+The application's implementation of this chain is documented in `leonida-forge`. Module layout and the authenticated-reader API are implementation documentation and are not repeated here.
 
 ## Relation to earlier RPF versions
 

@@ -625,8 +625,8 @@ size is published.
 
 The drawable is **not** reconstructed in the engine sense. The decoded payload
 is split into two segments at an inferred boundary. The geometry and texture
-references are decoded by the Leonida Forge viewer; the engine's shader
-semantics and the remaining unknown fields are not.
+references were decoded by a renderer used as a measurement tool; the engine's
+shader semantics and the remaining unknown fields are not established.
 
 "Verified" in the status table means the bytes, pointer targets and counts were
 checked. It does not mean the field meanings are known; the "Not established"
@@ -642,7 +642,8 @@ column lists what remains uninterpreted.
 - The model flags at `+0x30`, the geometry `+0x30` word and the
   `0xFFFFFFFFFFFF0214` constant.
 - The shader record's `+0x38..+0x40` flag bytes are read as a render bucket by
-  the public material census; the exact per-shader meaning is not established.
+  an application-side material census; the exact per-shader meaning is not
+  established.
 - The parameter-table `+0x00` and `+0x06` words and the shader `+0x08` pointer.
 - The header `+0xB0` list and the header `+0x80` flag words.
 - The LOD distance sentinel and the `+0x70` values in A.

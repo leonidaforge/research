@@ -543,7 +543,7 @@ Those four figures are measured over `data.rpf` entered recursively on 2026-11-2
 
 The same run after the field-representation pass on 2026-11-29: 19,744 documents decoded, 3 partial, 0 failed. `undecodedContainers` is 26 (23 arrays whose element type states no width, 2 containers that report a length beyond their capacity and 1 whose offset lies past its block), `arrayElementsKept` is 141,507, `arraysEmptyUnknownType` is 29,134, `opaquePools` is 45, `unsupportedBlocks` is 1, `unresolvedReferences` is 6, `truncatedPools` is 4 and `truncatedDocuments` is 2. The figures in the table are kept as the record of the earlier pass.
 
-Folding those into the status would make a structural verdict depend on how much of the field schema is decoded, and would hide the pools behind it. The rule is one function per form, and the CLI, JSON, XML and the desktop viewer all read it rather than derive their own.
+Folding those into the status would make a structural verdict depend on how much of the field schema is decoded, and would hide the pools behind it. The structural status therefore counts undecoded values beside it instead of folding them in.
 
 ## Unsupported containers
 

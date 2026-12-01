@@ -44,12 +44,10 @@ Member counts are not uniform: 7,181 dictionaries hold one member, and the rest
 hold 2, 3, 4, 6, 8, 11, 12, 13, 15, 16, 17, 27, 48, 83 or 108. The largest
 observed dictionary holds 108 member drawables.
 
-The counts are reproduced by the two ignored real-resource tests
-`surveys_native_type_4_rows` and `surveys_native_type_3_rows` in
-`apps/desktop/src/files/model.rs`. Their inputs are a list of extracted archives
-and the executable that supplies the archive keys; they print the aggregates
-this document quotes and fail on a structural issue, a hash mismatch or an
-unreadable row.
+The counts were measured by two real-resource surveys run from the application
+over extracted archives and the executable that supplies the archive keys. A
+survey fails on a structural issue, a hash mismatch or an unreadable row. The
+survey itself is application documentation and is not described here.
 
 ## Root
 
@@ -99,9 +97,9 @@ Example: the hash `0xE727331E` is `joaat("farlod_structures_03")`; the member's
 stored name is `farlod_structures_03.#dr`.
 The hash is a derived label, not the member's identity. A reader MUST select a
 member by its index in the arrays, because that identifies one entry even when
-two entries share a hash or point at the same drawable. The public API exposes
-the stored hash and the hash computed from the stored name independently, so a
-mismatch is visible rather than silently repaired.
+two entries share a hash or point at the same drawable. The stored hash and the
+hash computed from the stored name MUST stay separate properties, so a mismatch
+is visible rather than silently repaired.
 
 ## Member states
 
@@ -128,9 +126,8 @@ through their original chains and 45,200 were read; 45,199 carry a native split,
 and 6,304 of those disagree with the inferred boundary. Of the disagreements,
 6,278 have no candidate, 1 has no dictionary root form, and 25 still yield a root
 form whose members all resolve. The inference can therefore land on a boundary
-that parses completely but is not the native one, which is why the app uses
-native page metadata whenever it is available and marks an inferred boundary as
-inferred.
+that parses completely but is not the native one. A reader MUST prefer the
+native page metadata and mark an inferred boundary as inferred.
 
 The 25 rows are located, and reading one explains what the overlap is. 22 sit in
 the `levels.rpf` rivers and canals groups
@@ -161,7 +158,7 @@ fails to decode as a pointer, and no value points at system data that lacks the
 member form.
 
 A member drawable's LOD chain is walked exactly as it is for a standalone
-drawable. The highest populated LOD is the one a viewer shows, and LOD
+drawable. The highest populated LOD is the one a renderer shows, and LOD
 selection happens inside the member, not in the dictionary root.
 
 ## Empty dictionaries
@@ -187,10 +184,10 @@ exactly one member drawable, see [fragments](../fragments/README.md).
 
 ## Verified members
 
-These members were decoded and rendered offscreen with the maintained example
-`crates/model/examples/dictionary_render.rs`, which uses only the shared
-`lforge-model`, `lforge-texture` and `lforge-renderer` crates. Every report below
-came from that example; the images were written outside the repository.
+These members were decoded and rendered offscreen with the application's
+dictionary renderer, used here as a measurement tool. Its implementation is
+application documentation. Every report below came from that renderer, and the
+images were written outside the repository.
 
 | Selector                                      | Members | Index | Stored hash  | Name                                    | Meshes | Primitives | Vertices | Triangles | Materials | Bindings | Resolved | Reconstructed | Geometry | Textures            |
 | --------------------------------------------- | ------: | ----: | ------------ | --------------------------------------- | -----: | ---------: | -------: | --------: | --------: | -------: | -------: | ------------: | -------- | ------------------- |

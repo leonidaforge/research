@@ -87,8 +87,8 @@ build, in the 8,209 rows that carry local type ID 4; its grammar is documented i
   pointers hold float matrices, fixed-point `0x3C00`/`0xBC00` words and a `u64`
   `2` with a name pointer; their shapes resemble collision or shape data, which
   was not interpreted and is not claimed.
-- Three fragments were decoded and rendered offscreen with
-  `crates/model/examples/fragment_render.rs`: `w_sg_goodwin_01_bolt_01_mid.#ft`
+- Three fragments were decoded and rendered offscreen with the application's
+  fragment renderer, used as a measurement tool: `w_sg_goodwin_01_bolt_01_mid.#ft`
   (`data.rpf!26!9`, 620 vertices, three reconstructed textures) shows a body and
   two rails positioned relative to each other; `mint_peacock_taxidermy_01.#ft`
   (41,613 vertices, four materials) and `prop_am_card_tarot_deck_01a.#ft` decode

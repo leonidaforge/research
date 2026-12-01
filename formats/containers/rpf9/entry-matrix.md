@@ -1,12 +1,13 @@
 # RPF9 entry matrix
 
-Machine-written from a `lforge archive census` run. Every row is one
+Machine-written from an archive census run. Every row is one
 combination of properties observed in the run: the entry type stored in
 the table of contents, the identification made from the decoded head, a
 normalised shape of that head, the storage shape, whether the payload
 transform applies, whether the payload decoded, whether the structure was
-validated, what the application can do with the entry, the extension the
-classification allowed and where that extension came from.
+validated, the extension the classification allowed and where that
+extension came from. A capability column, when present, is application
+output recorded for the application and is not a research claim.
 
 ## Coverage
 

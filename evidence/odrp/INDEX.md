@@ -63,16 +63,14 @@ The F series covers the stored layout. The D series covers the decoded document 
 
 ## Reproduction
 
-The walk ran through the implementation's decoder, which splits each payload from the row's page table and page map and then reads the tables. `<GAME_ROOT>` is a local installation and `<EXECUTABLE>` the game executable that matches the archive.
+The walk ran through the application's 0DRP decoder, used as a measurement tool. It splits each payload from the row's page table and page map and then reads the tables. `<GAME_ROOT>` is a local installation and `<EXECUTABLE>` the game executable that matches the archive.
 
 ```text
-cargo run -p lforge-rage9 --release --example odrp_population -- \
-    "<GAME_ROOT>/data.rpf" --executable "<EXECUTABLE>" --recursive --types
 lforge archive inspect "<GAME_ROOT>/data.rpf" --row 476 --metadata-output doc.json
 lforge archive inspect "<GAME_ROOT>/data.rpf" --enter row:2 --row 0 --metadata-output doc.xml --metadata-xml
 ```
 
-The harness records one JSON line per resource with the counts and the decoder's notes, and writes no payload bytes. The desktop Metadata Viewer was used to confirm that a real resource renders, on `data.rpf` row 476 and on the `zldbmt` resource of the nested archive `data.rpf!2`.
+The population harness records one JSON line per resource with the counts and the decoder's notes, and writes no payload bytes. A metadata viewer was used as a second check that a real resource renders, on `data.rpf` row 476 and on the `zldbmt` resource of the nested archive `data.rpf!2`.
 
 ## Limits
 

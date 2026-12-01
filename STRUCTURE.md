@@ -2,6 +2,8 @@
 
 Each mechanism is documented once, in the section that owns it. Other sections link to it.
 
+This repository owns GTA VI and RAGE research. It does not own application documentation. Implementation, export and website documentation live in their own repositories; see [Ownership](#ownership).
+
 ## Sections
 
 | Directory       | Holds                                                                                                       | Does not hold                                                  |
@@ -12,7 +14,6 @@ Each mechanism is documented once, in the section that owns it. Other sections l
 | `builds/`       | RVAs, vtables, object layouts and function roles for one identified executable                              | Format rules that do not depend on the build                   |
 | `evidence/`     | Source list, finding index and research history per subject                                                 | Raw reports, decompiler output, game data                      |
 | `tools/`        | Original, publishable research tools and their synthetic fixtures, including generic recognition interfaces | Private scripts, key-material dumps, extraction reports        |
-| `names/`        | Published, hash-validated name mappings and their format/provenance notes                                   | Payload text, executable extracts, unvalidated candidates      |
 
 A format document says _what_ the structure is. The build catalog says _where_ in one executable the evidence was found. The evidence index connects the two. Format documents cite findings by ID, such as `RPF9-F07`, and do not repeat addresses.
 
@@ -56,3 +57,16 @@ A container groups or indexes data. An encoding describes how one asset or value
 4. If a finding corrects an earlier one, fix the specification and add one entry to the research history.
 
 Do not create directories or files for formats that have not been researched.
+
+## Ownership
+
+| Subject | Owner |
+| ------- | ----- |
+| GTA VI formats, cryptography, engine mechanisms, build-specific findings, research coverage | this repository |
+| Application and library architecture, CLI, desktop, viewers, caching, performance, application capability, implementation tests | `leonida-forge` |
+| Export architecture, dataset generation, package schemas, preview workflows | `exporter` |
+| Import workflows, database and public data model, API, deployment | `website` |
+
+A document here MAY name a tool and its version to make a measurement reproducible. It MUST NOT describe the tool's design or its feature support. Application capability is not research coverage. Link to the owning repository instead of restating it.
+
+Every finding ID stays in its subject's evidence index. A finding that describes our software is marked retired there, with the implementation statement moved to its owner. IDs are never deleted, reused or renumbered.

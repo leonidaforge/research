@@ -86,11 +86,7 @@ Every id outside the two ranges is unregistered. `0xFF` is unregistered by const
 
 The tables were read from one build, `e95020b2`. They are a fact about that build's data, not about the format: another build may register different ids, and nothing here says it does not.
 
-What the application does with that when it is given a different executable:
-
-- The census takes the executable's SHA-256 as part of its checkpoint identity, so a run against another build never reuses a journal or a summary written against this one.
-- The registry document records `source_build` and the full SHA-256 of the executable it was read from, and `lforge archive registry --json` publishes them with the tables, so a reader can compare.
-- The classification applies the table to the type id whatever executable produced the archive. That is a deliberate choice: the type id comes from the archive, and the extension is the name the engine gives that id. It does not make the table verified for a build it was not read from, and the provenance field says `native` — a declaration — for exactly that reason.
+A reader that applies this table to another executable does so as a declaration, not a verified fact: the type id comes from the archive, and the extension is the name this build gives that id. The registry records the source build and the full SHA-256 of the executable it was read from, so the provenance can be compared. Nothing here makes the table verified for a build it was not read from.
 
 ## Limits
 

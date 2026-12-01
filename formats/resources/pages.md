@@ -68,7 +68,7 @@ The representative type 6 resource has these properties (RES-F24):
 | First chunk                  | zlib, stored 38,734, reconstructed 65,536          |
 | Last chunk                   | raw, stored 8,768, reconstructed 8,768             |
 | Logical system segment       | 74,304 bytes                                       |
-| Reconstructed by the CLI     | 65,536 bytes, status `partial`                     |
+| Reconstructed independently  | 65,536 bytes, status `partial`                     |
 
 The stored row is 47,520 bytes: 16 prefix + 38,734 stored zlib + 2 fill + 8,768 raw. The same terrain-tile archive holds five type 6 rows with a raw last system page; each declares 2 system pages and 0 graphics pages (RES-F24):
 

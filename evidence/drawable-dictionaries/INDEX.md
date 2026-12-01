@@ -66,24 +66,12 @@ Member counts, number of dictionaries: 1 → 7,181; 2 → 56; 3 → 5; 4 → 878
 
 ## Reproducing the aggregates
 
-Two ignored tests in `apps/desktop/src/files/model.rs` produce every number
-above:
+The counts above were measured by two real-resource surveys in the application,
+which read only caller-supplied paths: a type-4 survey that selects the declared
+type-4 rows and prints the counts, the member-state histogram, the hash match
+counts, the root words and every failure with its reason, and a type-3 survey
+that prints how many member drawables each root slot reaches. The surveys are
+application tooling and are documented in `leonida-forge`.
 
-- `surveys_native_type_4_rows` walks the caller-named archives, selects the
-  declared type-4 rows, and prints the counts, the member-state histogram, the
-  hash match counts, the root words and every failure with its reason.
-- `surveys_native_type_3_rows` does the same for type-3 rows and prints how many
-  member drawables each root slot reaches.
-
-They are ignored by default and read only caller-supplied paths:
-`LF_TEST_ARCHIVE_LIST` names a file of extracted archives, `LF_TEST_CHAIN_LIST`
-names a file of census chains (`data.rpf!7!0`) that the survey resolves to the
-archives that hold them, and `LF_TEST_EXECUTABLE` names the executable that
-supplies the archive keys. `LF_SURVEY_SELECTORS` prints the exact locator of
-every dictionary with at least that many members.
-
-The rendered members in the format document come from
-`cargo run -p lforge-model --example dictionary_render -- <resource> --split
-<hex|infer> [--member <index>]... [--textures <dir>] [--out <dir>]`, which is a
-maintained, compile-checked consumer of the public API and depends on no desktop
-code.
+The rendered members in the format document come from the application's
+dictionary renderer, used as a measurement tool; it depends on no desktop code.

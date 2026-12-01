@@ -51,11 +51,10 @@ Evidence: [evidence/rds5/INDEX.md](../../../evidence/rds5/INDEX.md). Corrections
 transfer history: [research-history.md](../../../evidence/rds5/research-history.md).
 Independent verification: [evidence/rds5-verification/INDEX.md](../../../evidence/rds5-verification/INDEX.md).
 
-## Viewer decoding
+## ETPF descriptor fields
 
-The Leonida Forge viewer reads the store directly and decodes mip 0 of the
-textures a drawable references. The fields it relies on were checked on the
-same stores:
+The ETPF descriptor fields below were checked against decoded stores and the
+textures a drawable references:
 
 | Field | Reading |
 | --- | --- |
@@ -70,22 +69,21 @@ same stores:
 
 - Mips are stored smallest first and the descriptor range is right-aligned, so
   level 0 occupies `encoded_len - level0_len` bytes at the end of the range.
-  The viewer exposes level 0 and does not descend to lower mips.
+  Only level 0 was decoded; lower mips were not.
 - Chunk classes `0x00` (stored) and `0x20` (zlib) decode. A level whose range
   includes another class is reported as unsupported instead of being decoded by
   guesswork.
 - Tile mode 0 uses the 64 KiB Gfx10 layout; tile modes 1 through 3 use the
-  4 KiB layout. The viewer reads level 0 from `encoded_len - level0_len`, so a
-  multi-level allocation is right-aligned. The 64 KiB path was checked against
-  the original model viewer on six sampled tile-0 textures: the reconstructed
-  level-0 bytes are identical. The corrected 4 KiB placement produced complete
-  images for multi-level samples where the earlier mip layout returned only
-  partial content.
+  4 KiB layout. Level 0 is read from `encoded_len - level0_len`, so a
+  multi-level allocation is right-aligned. The 64 KiB path was checked against a
+  second renderer on six sampled tile-0 textures: the reconstructed level-0
+  bytes are identical. The corrected 4 KiB placement produced complete images
+  for multi-level samples where the earlier mip layout returned only partial
+  content.
 - A full `.ttpf` census over the 46 stores below `data/ttdb` selected 38,542
   simple 2D, supported-format tile-0 descriptors. 38,303 have an encoded range
-  equal to the 64 KiB mip-chain total, and all 38,542 fit within it. The
-  reproducible probe is the `tile_zero_64k_corpus_census` test in the
-  application's texture crate. The earlier 37,175/37,413 figures are not
+  equal to the 64 KiB mip-chain total, and all 38,542 fit within it. The corpus
+  probe is application tooling. The earlier 37,175/37,413 figures are not
   reproducible with the recorded selection and are superseded by this census.
 - The 4 KiB reorder uses the observed element-bit orders for RGBA8, R16,
   BC1/BC4 and BC3/BC5/BC7 and drops the padding tiles. The tiled result was
@@ -101,8 +99,8 @@ same stores:
   reconstruct at level 0; the remaining levels use an undecoded storage class
   or an unsupported kind.
 
-The viewer does not decode the six undecoded storage classes, BCPack payloads,
-cube faces, 3D textures or array layers.
+Not decoded: the six undecoded storage classes, BCPack payloads, cube faces,
+3D textures and array layers.
 
 ## Status
 

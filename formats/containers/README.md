@@ -4,5 +4,5 @@ Formats that group or index several assets or records. Each format has its own d
 
 | Format | Used for | Status |
 |---|---|---|
-| [RPF9](rpf9/README.md) | GTA VI archives | Metadata layout and schema addressing known. Native TOC extraction works for stored and chunked rows; rows behind the payload transform remain unsupported. |
-| [RDS5](rds5/README.md) | RDS5 containers observed with the `.ttpf` extension | Header, records and ETPF extent known. zlib blocks extract; other selectors and entry meanings are unidentified. No texture decode. |
+| [RPF9](rpf9/README.md) | GTA VI archives | Metadata layout and schema addressing known. Native TOC extraction works for stored, chunked and payload-transformed rows; every transformed entry of the installation decodes (RPF9-F157). Name resolution needs an external candidate list. |
+| [RDS5](rds5/README.md) | RDS5 containers observed with the `.ttpf` extension | Header, records and ETPF extent known. `0x00` stored and `0x20` zlib blocks decode; six storage classes and several entry meanings remain unidentified. Sampled formats 28, 71/72, 80, 98 and 99 decode after the tile reorder. |

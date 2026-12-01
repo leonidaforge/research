@@ -203,7 +203,7 @@ So the observed population is display text and the tables that organise it, not 
 
 ## Reproduction
 
-The walk was produced with the implementation's own decoder, which splits each payload from the row's page table and the page map and then reads the tables:
+The walk was produced with the application's 0DRP decoder, used as a measurement tool. It splits each payload from the row's page table and the page map and then reads the tables:
 
 ```text
 cargo run -p lforge-rage9 --release --example odrp_population -- \

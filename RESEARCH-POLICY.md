@@ -2,6 +2,16 @@
 
 This document sets the method and the publication limits for this repository. It is not legal advice. Contributors are responsible for complying with the law and the license terms that apply to them.
 
+## Scope and ownership
+
+This repository publishes findings about GTA VI: its data, executable, formats and engine. It does not publish the design of our software.
+
+- A finding MUST describe the researched subject. A statement about the behaviour of a tool we wrote is application documentation and belongs to the repository that owns that tool.
+- A tool MAY be named, with its version, when it produced evidence. Reproduction commands and measurement limits are methodological. Module layout, class names, CLI design, caching, performance and feature support are not.
+- Research capability and application capability are separate subjects with separate owners. Neither implies the other: an unsupported application feature does not make a game format unknown, and a supported one does not make it understood.
+- Do not duplicate an authoritative description across repositories. State the fact once and link.
+- A superseded interpretation leaves the specification and is recorded in the subject's research history. A retired finding ID stays in the evidence index and is marked retired.
+
 ## Inputs
 
 - Analyze only material you can lawfully access.
@@ -151,7 +161,7 @@ interoperability and is permitted when each record is:
 - marked as a candidate unless the original name is independently established;
 - free of private paths, user names, credentials and cryptographic material.
 
-The public LUT files under `names/` are mapping data only. They MUST NOT be used
+A published LUT file is mapping data only. It MUST NOT be used
 to publish bulk extracted strings, readable payload text, executable byte
 ranges or unrelated embedded data. A 32-bit match is weaker than a 64-bit one
 and MUST NOT be presented as proof of original identity. Different names for

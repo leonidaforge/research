@@ -15,6 +15,11 @@ build [scarlett-e95020b2](../../builds/gta-vi/scarlett-e95020b2/README.md)
 through `lforge 0.1.0`. RPF9 finding IDs refer to the
 [RPF9 evidence index](../rpf9/INDEX.md).
 
+**Superseded coverage figures.** INV-F21, INV-F30 and INV-F36 record 823 rows as
+unreadable because of the payload transform. Later work established the
+transform (RPF9-F157 to RPF9-F160), and every entry of the installation now
+decodes. The sample counts remain as history; they are not a current limitation.
+
 ## Evidence types
 
 | Type                       | Meaning                                                                                                                                                            |

@@ -34,7 +34,7 @@ The original 18 rows remain a subset. Later archives were added to test the gram
 | Headers | 1,459 versioned, 3 versionless |
 | Distinct root names | 30 |
 
-This sample is the whole population of one archive, not a selection, and it is what RBF0-F18 to RBF0-F25 rest on. It was produced by the implementation's decoder, which walks the archive the way the CLI does and decodes every payload it reaches. Payloads outside `data.rpf` were walked separately under an entry bound; see RBF0-F26.
+This sample is the whole population of one archive, not a selection, and it is what RBF0-F18 to RBF0-F25 rest on. It was produced by the application's RBF0 decoder, used as a measurement tool; it walks the archive and decodes every payload it reaches. Payloads outside `data.rpf` were walked separately under an entry bound; see RBF0-F26.
 
 ## Evidence types
 

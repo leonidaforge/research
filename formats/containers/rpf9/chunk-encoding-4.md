@@ -53,8 +53,8 @@ the chunk logical sizes already sum to the entry's logical size. It is also not
 a zlib header. The same 16-byte zero prefix occurs before encoding-2 chunks
 (RPF9-F119, RPF9-F124), and the resource layout explains neither the presence
 nor the absence: every row with the prefix uses location record R and every row
-without it uses F, but the decoder derives the length from the sizes instead of
-reading the layout.
+without it uses F, but the length follows from the sizes rather than from the
+location layout.
 
 A reader MUST NOT assume the prefix from the encoding number. It MUST compute it
 from the entry's stored size and the chunk stored sizes, accept only the
@@ -92,8 +92,8 @@ All paths are installation-relative. `levels.rpf!N` names row `N` of
 
 The 390 rows with a copy chunk are 384 of type 73, three of type 6, two of type
 74 and the one type-255 row. Four type-73 rows store `3, 0, 3`: a copy chunk
-between two zlib chunks. The decoder therefore MUST decide each chunk from its
-own method; it MUST NOT assume that a copy chunk ends the stream.
+between two zlib chunks. A reader therefore MUST decide each chunk from its own
+method; it MUST NOT assume that a copy chunk ends the stream.
 
 | Type | Extension | Entries | Decoded bytes | Stored bytes |
 | ---: | --- | ---: | ---: | ---: |
@@ -132,29 +132,7 @@ then for each chunk either inflate exactly the compressed bytes and require the
 declared output, or copy and require equal sizes, then skip the padding
 (RPF9-F78).
 
-## Why the previous decoder failed
-
-The decoder accepted encoding 4 and decoded its chunk table. It then started
-chunk 0 at the payload offset, as it does for encoding 3, because the
-16-byte prefix was implemented only for encoding 2. On the 14,432 rows with a
-prefix, byte 0 is zero, not `0x78`, so zlib reported a bad header or an unknown
-compression method. The failure was a framing error, not evidence of another
-compression algorithm (RPF9-F152).
-
-This explains the three observations in the previous handoff:
-
-| Surface | Observed | Cause |
-| --- | --- | --- |
-| Census | `undecodable`, reason `the compressed data is invalid: deflate decompression error` | It read a 64-byte head, so it decoded chunk 0 and hit the framing error |
-| Extraction | `the compressed data is invalid: deflate decompression error` | Same decoder, same prefix error |
-| `archive ls` | `contents.state = "decoded"` | It built the `Payload` and validated the table's sizes, but decoded no chunk |
-
-The string `unrecognised chunk encoding` does not occur in the current or
-baseline build (commit `750db9e`). The census records the terminal state, not
-that string. `archive ls` now reports `validated` for this case, and `decoded`
-is reserved for a read that returned the payload (RPF9-F153).
-
-## Decoder rules
+## Reader rules
 
 A reader of encoding 4 MUST:
 
@@ -193,52 +171,33 @@ The run covered the eight nested archives that hold the entire population:
 | Failures | none |
 | Digest of all payload digests, in chain order | `80c4ec5b0c49fd17235b93ac2568f62e467515abab70d891ac071a8bf7a76cb9` |
 
-The 56 entries that decoded before the fix were extracted again with both
-builds. All 56 produced identical bytes, and each digest matched the
-verification record. The 55 `PSIN` rows and the `FORCE_EMPTY_RPF` row use no
-prefix, so the change leaves their framing untouched.
+The 56 entries that decoded before the prefix rule was established were read
+again. All 56 produced identical bytes, and each digest matched the verification
+record. The 55 `PSIN` rows and the `FORCE_EMPTY_RPF` row use no prefix, so the
+rule leaves their framing untouched.
 
 The full per-entry inventory is `affected-inventory.jsonl`, beside the
 verification streams in the analysis directory. It records the chain, row, type,
 extension, hashes, sizes, layout, encoding, chunk count and methods, stored
 prefix and bytes, digest, decoded classification and outcome for every entry.
 
-## Census after the fix
+## Coverage
 
-The payload census was run again over the whole installation with the fixed
-scanner, into a new checkpoint namespace. The enumeration is unchanged: 22
-roots, 4,373 archives (4,351 nested), 1,255,039 entries, 46 observed type ids.
-Every total reconciles and the run reports `complete: true`.
+After the prefix rule was established, the enumeration reads the same 22 roots,
+4,373 archives (4,351 nested), 1,255,039 entries and 46 type ids. Every
+encoding-4 entry decoded: 14,432 resource headers on system segment 5, 55 `PSIN`
+documents and one unrecognised 15-byte payload. The storage distribution is
+unchanged (`chunked-4` is 14,488), and the 750 rows that the same pass could not
+read were the payload-transform rows, not encoding-4 rows. Those later decoded
+too (RPF9-F157 to RPF9-F160).
 
-| Count | Before | After |
-| --- | ---: | ---: |
-| entries decoded | 1,239,857 | 1,254,289 |
-| entries undecoded | 15,182 | 750 |
-| `undecodable` | 14,432 | 0 |
-| `blocked` | 750 | 750 |
-| resource containers | 1,138,382 | 1,152,814 |
-| nothing recognised | 18,229 | 3,797 |
-| unresolved formats | 18,229 | 3,797 |
+No encoding-4 payload is an RPF9 archive, so the nested archive count remains
+4,351. No additional archive was opened, and the enumeration is complete without
+a second descent.
 
-The 14,432 rows move from `undecodable` to `partially-identified` resource
-containers. The 750 that remain undecoded are the payload-transform failures of
-the separate task; no encoding-4 row is among them. The storage distribution is
-unchanged (`chunked-4` is still 14,488).
-
-That task has since decoded its 750 rows, so a later census reports 0 undecoded,
-0 `blocked` and 3,047 nothing-recognised entries (RPF9-F160). The table above
-records this pass, not the final state.
-
-No newly readable payload is an RPF9 archive: the 14,432 resource headers, the
-55 `PSIN` documents and the one unrecognised payload are not archives, and the
-nested archive count remains 4,351. No additional archive was opened, so the
-enumeration is complete without a second descent.
-
-The pre-fix pass's scanner was `d9620f6c…`; the post-fix pass used `ef1cde45…`.
-An integrated rerun with the final build (`6560e67c…`) reproduced the same
-counts; its wall clock is not quoted because an unrelated scan shared the disk.
-Every journal records the scanner digest, so no run can reuse another's
-checkpoints.
+The earlier failure was a framing error, not evidence of another compression
+algorithm (RPF9-F152). The application-side history of that failure is not a
+research finding and is documented with the application.
 
 ## External research
 

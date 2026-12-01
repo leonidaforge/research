@@ -43,8 +43,8 @@ from the start of the skeleton record.
 
 The key map at `+0x20` is a table of `(u32 key, u32 bone index)` pairs. Every
 sampled skeleton stores two keys per bone: the bone record's 32-bit identifier
-and its 16-bit identifier. A slot of `0xFFFFFFFF` is empty. The map is not
-decoded by the application beyond this observation.
+and its 16-bit identifier. A slot of `0xFFFFFFFF` is empty. Nothing beyond the
+key pairs was decoded from the map.
 
 The word at `+0x1C` is close to twice the bone count but not equal to it on 24
 of 5,628 surveyed skeletons, where it is short by one or two. It is therefore
@@ -172,10 +172,10 @@ matrix holds its transpose. A reader that wants the mathematical matrices has to
 transpose both: the local array yields `R_local` after one transpose, and the
 inverse-bind array yields `R_model^T` after one transpose.
 
-The application checks both arrays. The local record is compared with the bone's
-own quaternion, which tests the quaternion convention at every bone without
-going through the hierarchy; the inverse-bind record is compared with the inverse
-of the composed pose. A disagreement is a diagnostic and makes the skeleton
+Both arrays were checked. The local record was compared with the bone's own
+quaternion, which tests the quaternion convention at every bone without going
+through the hierarchy; the inverse-bind record was compared with the inverse of
+the composed pose. A disagreement is a diagnostic and makes the skeleton
 `partial`.
 
 Tolerance: the values are `f32`, and the stored box and the stored matrix are
@@ -209,9 +209,9 @@ transposing a matrix is not inverting it once the linear part carries scale.
 
 ### Bind-pose terminology
 
-The stored local transforms are the pose the resource ships with. The application
-calls the composed result the **static pose** or **stored bind pose**, because
-the inverse-bind array validates against exactly that composition. No separately
+The stored local transforms are the pose the resource ships with. The composed
+result is called the **static pose** or **stored bind pose** here, because the
+inverse-bind array validates against exactly that composition. No separately
 authored pose was found, so an authored pose is not claimed. A record whose
 inverse-bind entry does not validate is reported and not used.
 
@@ -348,8 +348,8 @@ it occurs on ordinary weighted geometry too. Of the sampled resources:
 
 The dominator's scene holds 37 primitives in its highest populated LOD; the 29
 counted here are the geometries whose record declares a bone. The other eight
-declare no usable influence attribute and stay on the authored path, which is
-why the application reports `29 of 37 primitive(s) deform`.
+declare no usable influence attribute and stay on the authored path, so 29 of
+37 primitives deform.
 
 The decoder records one influence per vertex and leaves the choice of one bone
 for the whole primitive to the consumer, which is what
@@ -403,12 +403,10 @@ chains that do carry boxes, the peacock and the candlestick, report
 
 753 geometries declare neither attribute and their record declares one bone. The
 geometry record states no bone reference, so the reading is an inference from the
-declared count matching a one-bone skeleton. It is recorded as inferred:
-`VertexInfluences::inferred` is true, the status line reads
-`complete (inferred single bone)`, and the application excludes it from
-deformation by default. A caller opts in explicitly, and the viewer says how many
-primitives the choice covers. 479 geometries declare neither attribute and more
-than one bone; they stay unassociated under either policy.
+declared count matching a one-bone skeleton. The association is recorded as
+inferred and excluded from a default deformation check; a caller opts in
+explicitly. 479 geometries declare neither attribute and more than one bone; they
+stay unassociated under either policy.
 
 Accepted associations therefore cover three cases:
 
@@ -456,9 +454,9 @@ proof that no resource ever needs one.
 
 A verified influence set says which bones move a vertex. Turning that into
 geometry needs one assumption the record does not state: the pose the vertices
-are drawn at. The application evaluates at the reference pose, which the stored
-local transforms and the inverse-bind records define, and at poses a person
-enters by hand. It never evaluates an animation.
+are drawn at. The measurement uses the reference pose, which the stored local
+transforms and the inverse-bind records define, and poses entered by hand. No
+animation was evaluated.
 
 The bind transform of a bone is its stored model transform at the reference
 pose, `G_bind[i] = T(t_model[i]) * R(R_model[i])`. The stored inverse-bind records
@@ -587,19 +585,15 @@ decoded resource to a skeleton and reports the header, bones, hierarchy,
 composed pose, inverse-bind validation and geometry associations. The
 synthetic tests are in `tools/drawables/tests/test_skeleton_inspect.py`.
 
-The deformation numbers above come from the application's own harnesses, which
-read a resource through the native archive path:
+The deformation numbers above come from two measurement runs in the application,
+which read a resource through the native archive path:
 
-- `reports_deformation_support` prints, per chain, the bones, the primitives,
-  each influence set's status and whether it deforms.
-- `renders_the_verified_deformation` poses one bone of one chain, renders the
-  authored, posed, overlay, influence and reset frames, and asserts that a GPU
-  compute probe matches the CPU reference on every vertex of the chosen
-  primitive.
+- a support report that prints, per chain, the bones, the primitives, each
+  influence set's status and whether it deforms;
+- a render check that poses one bone of one chain, renders the authored, posed,
+  overlay, influence and reset frames, and compares a GPU compute probe with a
+  CPU reference on every vertex of the chosen primitive.
 
-The reusable part is `Pose`, `SkinningMatrices`, `deform_primitive` and
-`VertexInfluences` in `crates/scene`, with the decoders in
-`crates/model/src/influence.rs`. `examples/skinning-consumer` is a consumer that
-holds no game path: it takes a resource file, an optional dictionary member, a
-bone selector and a delta, and can render one frame or compare the GPU probe
-with the CPU reference.
+Both runs are application tooling; their implementation is documented in
+`leonida-forge`. What they establish here is that the declared influences deform
+the authored vertices under an independent CPU and GPU evaluation.

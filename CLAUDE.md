@@ -4,6 +4,19 @@ This repository documents verified technical research into GTA VI, RAGE file for
 
 It is a public research repository, not the Leonida Forge application.
 
+## Documentation ownership
+
+This repository documents GTA VI and the technology that runs it. It MUST NOT document the Leonida Forge application, the exporter or the website as subjects.
+
+- A research finding MUST describe the game, its data, its executable, its formats or its engine. A statement about our own software is not a game finding, even when the software reads game data.
+- Application architecture, CLI and desktop behaviour, viewers, caching, performance, error handling, tests and feature support belong to `leonida-forge`. Export workflows belong to `exporter`. Import, schemas and the public API belong to `website`.
+- References to those projects are allowed only as method and provenance: the tool that produced evidence, its exact version, reproduction commands and the limits of the measurement. They MUST NOT describe module layout or application design.
+- When one assignment covers research and implementation, each repository documents only its own side and links to the other.
+- Application capability is owned by `leonida-forge`. Research capability is owned here. A capability matrix MUST NOT present the two as one subject.
+- Do not duplicate an authoritative description. Link to the repository that owns it.
+- A finding that turns out to describe our software MUST be reclassified: keep its research evidence, move the implementation statement, keep the finding ID with a retired marker and update its references. Never delete or renumber an ID.
+- Record superseded interpretations in the subject's research history. Keep historical measurements with their date, build, scope and limits.
+
 ## Documentation and research quality
 
 - Prefer verified technical findings over documentation about the research process.
@@ -30,6 +43,7 @@ Write documentation for developers and researchers who need to understand, verif
 - Never invent format details, archive entries, field meanings, function relationships, decoded names, or research results.
 - Distinguish confirmed observations, probable interpretations, speculative hypotheses, rejected assumptions, and unknowns.
 - Significant technical claims must be traceable to supporting evidence.
+- A successful parse, render or extraction does not prove that a format is understood. State what the bytes establish and what the software merely accepts.
 - Separate general format knowledge from build-specific executable observations.
 - Document build fingerprints and RVAs when a finding depends on a specific executable.
 - Do not treat decompiler output as infallible. Validate interpretations against control flow, data access, and independent observations when possible.

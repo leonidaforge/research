@@ -80,14 +80,15 @@ descend into the archive in row 5, then open row 0.
 Survey archives: `data.rpf!26` (1,229 type-2 and 1,982 type-3 rows) and
 `levels.rpf!5`, which form the narrow corpus. The wide corpus is 27 archive
 files named in a list passed as `LF_TEST_ARCHIVE_LIST`; the same archives are
-the ones the fragment census used. The survey test is
-`surveys_native_skeleton_rows` in `apps/desktop/src/files/model.rs`; the four
-resources are asserted by `decodes_real_skeleton_resources`.
+the ones the fragment census used. The survey is application tooling and is
+documented in `leonida-forge`; the four resources are checked by a second
+real-resource test.
 
 ## Deformation measurements
 
-The two evaluators are the CPU reference in `crates/scene` and a GPU compute
-probe in `crates/renderer`, run over the same skinning matrices.
+The two evaluators are an independent CPU reference and a GPU compute probe, run
+over the same skinning matrices. Both are application tooling; the point of the
+comparison is that two independent evaluations agree.
 
 | Chain                | Canonical path                                                                  | Posed bone | Pose (bone-local Z) | Vertices compared | Worst difference |
 | -------------------- | ------------------------------------------------------------------------------- | ---------- | ------------------- | ----------------: | ---------------: |

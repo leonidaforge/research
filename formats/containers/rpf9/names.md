@@ -340,7 +340,7 @@ A name table is a list of `(key, text)` records that a tool may test against an 
 
 A table has no type field. Different extensions with the same stem share a hash, so several names can map to one key. The resolver keeps those as separate candidates and reports ambiguity; it does not choose one.
 
-The application that reads these tables owns them and lives in the Leonida Forge repository. This document states what a table means, not where one is stored.
+A name table is application data. Where one is stored is not a research finding; this document states what a table means, not where a tool keeps it.
 
 ## Candidate harvest
 
@@ -364,10 +364,6 @@ A pipeline walks every archive under the installation directory, enters an entry
 
 Decoded payloads yield four to eight byte ASCII runs that no archive can have stored as a name: in the first run, 1,897,189 of 2,802,283 stored candidates were at most four bytes and the average length was 4.8 bytes. A scanned run is now kept only when it is shaped like a relative path, or like an engine identifier of at least six bytes built from letters, digits, `_`, `@` and `-` with either a separator or at least twelve bytes. Parsed documents keep their own field names at any length. Runs the policy refused are counted per entry and reported, so the exclusion is visible rather than silent. On a 200 MiB mixed corpus the policy refused 17,582,529 runs and kept 152,255.
 
-### Cost
-
-The first run wrote every string with two candidate statements and up to twelve key rows, committed per entry, and reached about 31 KiB/s of decoded payload: 521 MiB in 4.8 hours. Discoveries now buffer to a bounded batch that is written as one transaction of sorted inserts. Measured on the same 200 MiB corpus, with the extraction and persistence stages timed separately: 16.4 MiB/s on a fresh state and 17.0 MiB/s on a populated one; extraction 4.8 s, persistence 5.9 s, flush 0.05 s, reconcile 0.03 s. The full installation measured 10.4 MiB/s sustained while it was running (1.4 GiB in 134 s of archive time).
-
 ### LUT evidence
 
 The state separates a key read from a stored field whose class the archive establishes from a key read from a column whose class it does not. Version 4 of the LUT keeps that distinction: every record states the key's evidence, one or more of `stored`, `literal`, `candidate` and `baseline`. A file whose keys are all stored is still written with the older version, so no existing file changes. Evidence never changes a name: a name is written only when hashing the text reproduces the key, and the evidence says what the key's origin was.
@@ -381,7 +377,7 @@ The state separates a key read from a stored field whose class the archive estab
 | RPF9 row, any other type | both columns | 32 and 64 | by width | not established | yes, `candidate` |
 | Structured payload | hexadecimal literal | 32 or 64 | by width | explicit text | yes, `literal` |
 | Structured payload | number under a hash field name | 32 or 64 | by field hint | field name only | yes, `literal` |
-| Texture dictionary record | name hash at the name record | 32 | `key32` | verified on one sample | no; reachable through `archive resource --dictionary` |
+| Texture dictionary record | name hash at the name record | 32 | `key32` | verified on one sample | no; not part of the archive-wide scan |
 | Drawable texture parameter | `name_hash` | 32 | `key32` | verified on five rows | no |
 | Type 14 payload | string table and 40-byte records | unknown | unknown | one unrecorded sample | no |
 | RBF0, RDS5, PSIN | none established | - | - | - | no |
@@ -398,7 +394,7 @@ Run 1 walked every archive of the installation and saw the types 0, 5, 11, 66, 8
 
 ### The unreadable script resource
 
-One row is unreadable: row 0 of the nested archive `script.rpf!/row:0`, of type 89. It declares one chunk with encoding 2, logical size 1,310,720 bytes, 331,728 stored bytes, and payload cipher type 17 with key id `0x1000002D`. The transform verifier accepts no candidate keystream under either range rule, and the recovery scanner finds no zlib stream in that region. The stored bytes are not a plain zlib, raw deflate, LZMA or bzip2 stream, which is expected behind the transform and does not identify the blocker. The installation contains no other type 89 row, so there is no peer to compare against. The published reader will not weaken its verification to read it.
+One row is unreadable: row 0 of the nested archive `script.rpf!/row:0`, of type 89. It declares one chunk with encoding 2, logical size 1,310,720 bytes, 331,728 stored bytes, and payload cipher type 17 with key id `0x1000002D`. The transform verifier accepts no candidate keystream under either range rule, and the recovery scanner finds no zlib stream in that region. The stored bytes are not a plain zlib, raw deflate, LZMA or bzip2 stream, which is expected behind the transform and does not identify the blocker. The installation contains no other type 89 row, so there is no peer to compare against. The bytes remain unverified and no reading of them is established.
 
 ## Synthetic example
 

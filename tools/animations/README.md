@@ -6,7 +6,7 @@ read without the application and compared against it.
 
 The point of the tool is independence. It was written from the format notes in
 `formats/animations/README.md`, it is plain Python, and it shares no code with
-the Rust decoder in `lforge-rage9`. When `verify.py compare` agrees with a dump
+the application's Rust decoder. When `verify.py compare` agrees with a dump
 from the application consumer, two implementations of the notes agree, not one
 implementation with itself.
 

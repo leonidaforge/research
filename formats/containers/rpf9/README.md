@@ -18,7 +18,7 @@ All integers are little-endian. Offsets are relative to the start of the archive
 | [payloads.md](payloads.md)                                 | Payload addressing, reads, decoding, chunk tables, observed storage layout      |
 | [chunk-encoding-4.md](chunk-encoding-4.md)                 | The encoding-4 chunk table and framing, its samples and its verification        |
 | [payload-transform.md](payload-transform.md)               | Transform descriptor fields, covered range, counter, storage integration        |
-| [entry-classification.md](entry-classification.md)         | Identifying what an entry holds, claims, extensions, capability                 |
+| [entry-classification.md](entry-classification.md)         | Type, payload, read state, declared extension and coverage                      |
 | [type-registry.md](type-registry.md)                       | The engine's native type-to-extension table and its reverse lookup              |
 | [type-inventory.md](type-inventory.md)                     | Every entry of every archive, as the metadata pass enumerated it                |
 | [entry-matrix.md](entry-matrix.md)                         | Every observed combination of type, identification, storage and capability      |
