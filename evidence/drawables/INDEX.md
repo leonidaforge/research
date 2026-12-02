@@ -9,7 +9,7 @@ semantics.
 
 The subject is the decoded payload structure observed in two named rows that
 carry local type ID 2, plus recovered resources from the same `levels.rpf` used
-for the AABB and material checks. The type ID is a local CLI assignment, not a
+for the AABB and material checks. The type ID is a local row label, not a
 format identity. Findings are cited from
 [formats/resources/drawables/README.md](../../formats/resources/drawables/README.md).
 
@@ -193,7 +193,7 @@ field.
   drawables and 2,006 models. The material checks cover the first 8 drawables in
   recovery order with at least two shaders. Other type IDs and builds were not
   inspected.
-- The local type ID 2 is a CLI assignment, not a format identity; the label
+- The local type ID 2 is a row label, not a format identity; the label
   "drawable" is the subject name used by this iteration.
 - The cross-sample evidence covers the named rows and the recovered population
   stated per finding.

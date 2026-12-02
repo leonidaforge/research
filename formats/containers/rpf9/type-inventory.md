@@ -6,8 +6,7 @@ the table of contents, the identification made from the decoded head, a
 normalised shape of that head, the storage shape, whether the payload
 transform applies, whether the payload decoded, whether the structure was
 validated, the extension the classification allowed and where that
-extension came from. A capability column, when present, is application
-output recorded for the application and is not a research claim.
+extension came from. Schema 3 publishes research fields only.
 
 ## Coverage
 
@@ -75,68 +74,60 @@ discovered root and no stopped scan is a count of the installation.
 | roots_opened | 22 |
 | roots_stopped | 0 |
 
-## Outcomes
-
-Every entry has exactly one, so the counts add up to the entry count.
-
-| Outcome | Entries |
-| ------- | ------: |
-| not-probed | 1,255,039 |
-
 ## Type summary
 
 Sorted by type id. `declared` is the extension the engine registers for the type;
 `from payload` is an extension the bytes themselves established. `archives` is the
 exact number of archives that hold an entry of the type.
 
-| Type | Entries | Archives | Declared | From payload | Outcomes |
-| ---- | ------: | -------: | -------- | ------------ | -------- |
-| 0 | 4,351 | 17 | `rpf` 4,351 | - | not-probed 4,351 |
-| 2 | 167,897 | 1,289 | `zdr` 167,897 | - | not-probed 167,897 |
-| 3 | 55,488 | 265 | `zft` 55,488 | - | not-probed 55,488 |
-| 4 | 48,584 | 179 | `zdd` 48,584 | - | not-probed 48,584 |
-| 5 | 2,612 | 33 | `ztd` 2,612 | - | not-probed 2,612 |
-| 6 | 92,199 | 970 | `zbn` 92,199 | - | not-probed 92,199 |
-| 11 | 48,612 | 422 | `zmt` 48,612 | - | not-probed 48,612 |
-| 14 | 2 | 2 | `zdatb` 2 | - | not-probed 2 |
-| 15 | 250,434 | 1,204 | `zbdr` 250,434 | - | not-probed 250,434 |
-| 16 | 22,382 | 132 | `zbdd` 22,382 | - | not-probed 22,382 |
-| 17 | 22,440 | 263 | `zbft` 22,440 | - | not-probed 22,440 |
-| 18 | 611 | 2 | `zvert` 611 | - | not-probed 611 |
-| 64 | 443 | 2 | `mrf` 443 | - | not-probed 443 |
-| 66 | 87 | 7 | `gfx` 87 | - | not-probed 87 |
-| 67 | 62,384 | 384 | `zcd` 62,384 | - | not-probed 62,384 |
-| 69 | 1 | 1 | `zpmd` 1 | - | not-probed 1 |
-| 70 | 8,443 | 67 | `zpm` 8,443 | - | not-probed 8,443 |
-| 72 | 226 | 4 | `zpt` 226 | - | not-probed 226 |
-| 73 | 166,072 | 316 | `zmap` 166,072 | - | not-probed 166,072 |
-| 74 | 6,308 | 591 | `ztyp` 6,308 | - | not-probed 6,308 |
-| 77 | 3 | 1 | `zjd` 3 | - | not-probed 3 |
-| 78 | 25,608 | 131 | `zad` 25,608 | - | not-probed 25,608 |
-| 79 | 27,644 | 12 | `znv` 27,644 | - | not-probed 27,644 |
-| 86 | 11 | 1 | `zfd` 11 | - | not-probed 11 |
-| 87 | 15,067 | 185 | `zas` 15,067 | - | not-probed 15,067 |
-| 88 | 40,019 | 5 | `zsm` 40,019 | - | not-probed 40,019 |
-| 89 | 746 | 2 | `zscript` 746 | - | not-probed 746 |
-| 93 | 211 | 1 | `zfc` 211 | - | not-probed 211 |
-| 94 | 80 | 1 | `zlfc` 80 | - | not-probed 80 |
-| 95 | 518 | 2 | `zcg` 518 | - | not-probed 518 |
-| 96 | 1 | 1 | `zasd` 1 | - | not-probed 1 |
-| 99 | 98 | 1 | `zcps` 98 | - | not-probed 98 |
-| 100 | 27,482 | 11 | `zsp` 27,482 | - | not-probed 27,482 |
-| 101 | 5 | 1 | `ztsl` 5 | - | not-probed 5 |
-| 102 | 142 | 13 | `zmmd` 142 | - | not-probed 142 |
-| 103 | 6,762 | 17 | `zfid` 6,762 | - | not-probed 6,762 |
-| 104 | 1,476 | 1 | `zmsk` 1,476 | - | not-probed 1,476 |
-| 105 | 1,476 | 1 | `zhdat` 1,476 | - | not-probed 1,476 |
-| 108 | 32,878 | 4 | `zascd` 32,878 | - | not-probed 32,878 |
-| 109 | 4 | 4 | `zrd` 4 | - | not-probed 4 |
-| 110 | 5 | 5 | `zsmam` 5 | - | not-probed 5 |
-| 111 | 30,511 | 39 | `zldbmt` 30,511 | - | not-probed 30,511 |
-| 113 | 2,715 | 1 | `zkit` 2,715 | - | not-probed 2,715 |
-| 114 | 518 | 2 | `zcgc` 518 | - | not-probed 518 |
-| 115 | 8,415 | 4 | `zcov` 8,415 | - | not-probed 8,415 |
-| 255 | 73,068 | 171 | - | - | not-probed 73,068 |
+| Type | Entries | Archives | Declared | From payload |
+| ---- | ------: | -------: | -------- | ------------ |
+| 0 | 4,351 | 17 | `rpf` 4,351 | - |
+| 2 | 167,897 | 1,289 | `zdr` 167,897 | - |
+| 3 | 55,488 | 265 | `zft` 55,488 | - |
+| 4 | 48,584 | 179 | `zdd` 48,584 | - |
+| 5 | 2,612 | 33 | `ztd` 2,612 | - |
+| 6 | 92,199 | 970 | `zbn` 92,199 | - |
+| 11 | 48,612 | 422 | `zmt` 48,612 | - |
+| 14 | 2 | 2 | `zdatb` 2 | - |
+| 15 | 250,434 | 1,204 | `zbdr` 250,434 | - |
+| 16 | 22,382 | 132 | `zbdd` 22,382 | - |
+| 17 | 22,440 | 263 | `zbft` 22,440 | - |
+| 18 | 611 | 2 | `zvert` 611 | - |
+| 64 | 443 | 2 | `mrf` 443 | - |
+| 66 | 87 | 7 | `gfx` 87 | - |
+| 67 | 62,384 | 384 | `zcd` 62,384 | - |
+| 69 | 1 | 1 | `zpmd` 1 | - |
+| 70 | 8,443 | 67 | `zpm` 8,443 | - |
+| 72 | 226 | 4 | `zpt` 226 | - |
+| 73 | 166,072 | 316 | `zmap` 166,072 | - |
+| 74 | 6,308 | 591 | `ztyp` 6,308 | - |
+| 77 | 3 | 1 | `zjd` 3 | - |
+| 78 | 25,608 | 131 | `zad` 25,608 | - |
+| 79 | 27,644 | 12 | `znv` 27,644 | - |
+| 86 | 11 | 1 | `zfd` 11 | - |
+| 87 | 15,067 | 185 | `zas` 15,067 | - |
+| 88 | 40,019 | 5 | `zsm` 40,019 | - |
+| 89 | 746 | 2 | `zscript` 746 | - |
+| 93 | 211 | 1 | `zfc` 211 | - |
+| 94 | 80 | 1 | `zlfc` 80 | - |
+| 95 | 518 | 2 | `zcg` 518 | - |
+| 96 | 1 | 1 | `zasd` 1 | - |
+| 99 | 98 | 1 | `zcps` 98 | - |
+| 100 | 27,482 | 11 | `zsp` 27,482 | - |
+| 101 | 5 | 1 | `ztsl` 5 | - |
+| 102 | 142 | 13 | `zmmd` 142 | - |
+| 103 | 6,762 | 17 | `zfid` 6,762 | - |
+| 104 | 1,476 | 1 | `zmsk` 1,476 | - |
+| 105 | 1,476 | 1 | `zhdat` 1,476 | - |
+| 108 | 32,878 | 4 | `zascd` 32,878 | - |
+| 109 | 4 | 4 | `zrd` 4 | - |
+| 110 | 5 | 5 | `zsmam` 5 | - |
+| 111 | 30,511 | 39 | `zldbmt` 30,511 | - |
+| 113 | 2,715 | 1 | `zkit` 2,715 | - |
+| 114 | 518 | 2 | `zcgc` 518 | - |
+| 115 | 8,415 | 4 | `zcov` 8,415 | - |
+| 255 | 73,068 | 171 | - | - |
 
 ## Distributions
 
@@ -151,18 +142,6 @@ exact number of archives that hold an entry of the type.
 | Value | Entries |
 | ----- | ------: |
 | none | 1,255,039 |
-
-### Capability
-
-| Value | Entries |
-| ----- | ------: |
-| unprobed | 1,255,039 |
-
-### Outcome
-
-| Value | Entries |
-| ----- | ------: |
-| not-probed | 1,255,039 |
 
 ### Extension
 
@@ -297,79 +276,79 @@ exact number of archives that hold an entry of the type.
 
 ## Every combination
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 0 | none | not-read | stored | no | not-read | unknown | unprobed | rpf | 4351 | 17 |
-| 2 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zdr | 164701 | 1287 |
-| 2 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | zdr | 3196 | 2 |
-| 3 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zft | 55488 | 265 |
-| 4 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zdd | 48328 | 178 |
-| 4 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | zdd | 256 | 1 |
-| 5 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | ztd | 2612 | 33 |
-| 6 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zbn | 90545 | 969 |
-| 6 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | zbn | 1654 | 1 |
-| 11 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zmt | 28295 | 202 |
-| 11 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | zmt | 19572 | 286 |
-| 11 | none | not-read | chunked-3 | yes | not-read | unknown | unprobed | zmt | 496 | 12 |
-| 11 | none | not-read | raw-deflate | no | not-read | unknown | unprobed | zmt | 157 | 2 |
-| 11 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | zmt | 88 | 1 |
-| 11 | none | not-read | raw-deflate | yes | not-read | unknown | unprobed | zmt | 4 | 4 |
-| 14 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | zdatb | 1 | 1 |
-| 14 | none | not-read | chunked-3 | yes | not-read | unknown | unprobed | zdatb | 1 | 1 |
-| 15 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zbdr | 245666 | 1203 |
-| 15 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | zbdr | 4768 | 1 |
-| 16 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zbdd | 22126 | 131 |
-| 16 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | zbdd | 256 | 1 |
-| 17 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zbft | 22440 | 263 |
-| 18 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zvert | 611 | 2 |
-| 64 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | mrf | 443 | 2 |
-| 66 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | gfx | 87 | 7 |
-| 67 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zcd | 62375 | 383 |
-| 67 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | zcd | 9 | 1 |
-| 69 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zpmd | 1 | 1 |
-| 70 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zpm | 8443 | 67 |
-| 72 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zpt | 226 | 4 |
-| 73 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zmap | 161985 | 312 |
-| 73 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | zmap | 4087 | 4 |
-| 74 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | ztyp | 6135 | 589 |
-| 74 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | ztyp | 173 | 2 |
-| 77 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zjd | 3 | 1 |
-| 78 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zad | 25608 | 131 |
-| 79 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | znv | 27644 | 12 |
-| 86 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zfd | 11 | 1 |
-| 87 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zas | 15067 | 185 |
-| 88 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zsm | 40019 | 5 |
-| 89 | none | not-read | chunked-2 | yes | not-read | unknown | unprobed | zscript | 746 | 2 |
-| 93 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | zfc | 211 | 1 |
-| 94 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | zlfc | 80 | 1 |
-| 95 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zcg | 518 | 2 |
-| 96 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | zasd | 1 | 1 |
-| 99 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zcps | 98 | 1 |
-| 100 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zsp | 27482 | 11 |
-| 101 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | ztsl | 5 | 1 |
-| 102 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zmmd | 142 | 13 |
-| 103 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zfid | 6762 | 17 |
-| 104 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | zmsk | 1476 | 1 |
-| 105 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | zhdat | 1476 | 1 |
-| 108 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zascd | 32878 | 4 |
-| 109 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zrd | 4 | 4 |
-| 110 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zsmam | 5 | 5 |
-| 111 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zldbmt | 30511 | 39 |
-| 113 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zkit | 2715 | 1 |
-| 114 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zcgc | 518 | 2 |
-| 115 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zcov | 8415 | 4 |
-| 255 | none | not-read | stored | no | not-read | unknown | unprobed | - | 72475 | 127 |
-| 255 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | - | 441 | 46 |
-| 255 | none | not-read | chunked-3 | yes | not-read | unknown | unprobed | - | 151 | 2 |
-| 255 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | - | 1 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 0 | none | not-read | stored | no | not-read | unknown | rpf | 4351 | 17 |
+| 2 | none | not-read | chunked-2 | no | not-read | unknown | zdr | 164701 | 1287 |
+| 2 | none | not-read | chunked-4 | no | not-read | unknown | zdr | 3196 | 2 |
+| 3 | none | not-read | chunked-2 | no | not-read | unknown | zft | 55488 | 265 |
+| 4 | none | not-read | chunked-2 | no | not-read | unknown | zdd | 48328 | 178 |
+| 4 | none | not-read | chunked-4 | no | not-read | unknown | zdd | 256 | 1 |
+| 5 | none | not-read | chunked-2 | no | not-read | unknown | ztd | 2612 | 33 |
+| 6 | none | not-read | chunked-2 | no | not-read | unknown | zbn | 90545 | 969 |
+| 6 | none | not-read | chunked-4 | no | not-read | unknown | zbn | 1654 | 1 |
+| 11 | none | not-read | chunked-2 | no | not-read | unknown | zmt | 28295 | 202 |
+| 11 | none | not-read | chunked-3 | no | not-read | unknown | zmt | 19572 | 286 |
+| 11 | none | not-read | chunked-3 | yes | not-read | unknown | zmt | 496 | 12 |
+| 11 | none | not-read | raw-deflate | no | not-read | unknown | zmt | 157 | 2 |
+| 11 | none | not-read | chunked-4 | no | not-read | unknown | zmt | 88 | 1 |
+| 11 | none | not-read | raw-deflate | yes | not-read | unknown | zmt | 4 | 4 |
+| 14 | none | not-read | chunked-3 | no | not-read | unknown | zdatb | 1 | 1 |
+| 14 | none | not-read | chunked-3 | yes | not-read | unknown | zdatb | 1 | 1 |
+| 15 | none | not-read | chunked-2 | no | not-read | unknown | zbdr | 245666 | 1203 |
+| 15 | none | not-read | chunked-4 | no | not-read | unknown | zbdr | 4768 | 1 |
+| 16 | none | not-read | chunked-2 | no | not-read | unknown | zbdd | 22126 | 131 |
+| 16 | none | not-read | chunked-4 | no | not-read | unknown | zbdd | 256 | 1 |
+| 17 | none | not-read | chunked-2 | no | not-read | unknown | zbft | 22440 | 263 |
+| 18 | none | not-read | chunked-2 | no | not-read | unknown | zvert | 611 | 2 |
+| 64 | none | not-read | chunked-3 | no | not-read | unknown | mrf | 443 | 2 |
+| 66 | none | not-read | chunked-3 | no | not-read | unknown | gfx | 87 | 7 |
+| 67 | none | not-read | chunked-2 | no | not-read | unknown | zcd | 62375 | 383 |
+| 67 | none | not-read | chunked-4 | no | not-read | unknown | zcd | 9 | 1 |
+| 69 | none | not-read | chunked-2 | no | not-read | unknown | zpmd | 1 | 1 |
+| 70 | none | not-read | chunked-2 | no | not-read | unknown | zpm | 8443 | 67 |
+| 72 | none | not-read | chunked-2 | no | not-read | unknown | zpt | 226 | 4 |
+| 73 | none | not-read | chunked-2 | no | not-read | unknown | zmap | 161985 | 312 |
+| 73 | none | not-read | chunked-4 | no | not-read | unknown | zmap | 4087 | 4 |
+| 74 | none | not-read | chunked-2 | no | not-read | unknown | ztyp | 6135 | 589 |
+| 74 | none | not-read | chunked-4 | no | not-read | unknown | ztyp | 173 | 2 |
+| 77 | none | not-read | chunked-2 | no | not-read | unknown | zjd | 3 | 1 |
+| 78 | none | not-read | chunked-2 | no | not-read | unknown | zad | 25608 | 131 |
+| 79 | none | not-read | chunked-2 | no | not-read | unknown | znv | 27644 | 12 |
+| 86 | none | not-read | chunked-2 | no | not-read | unknown | zfd | 11 | 1 |
+| 87 | none | not-read | chunked-2 | no | not-read | unknown | zas | 15067 | 185 |
+| 88 | none | not-read | chunked-2 | no | not-read | unknown | zsm | 40019 | 5 |
+| 89 | none | not-read | chunked-2 | yes | not-read | unknown | zscript | 746 | 2 |
+| 93 | none | not-read | chunked-3 | no | not-read | unknown | zfc | 211 | 1 |
+| 94 | none | not-read | chunked-3 | no | not-read | unknown | zlfc | 80 | 1 |
+| 95 | none | not-read | chunked-2 | no | not-read | unknown | zcg | 518 | 2 |
+| 96 | none | not-read | chunked-3 | no | not-read | unknown | zasd | 1 | 1 |
+| 99 | none | not-read | chunked-2 | no | not-read | unknown | zcps | 98 | 1 |
+| 100 | none | not-read | chunked-2 | no | not-read | unknown | zsp | 27482 | 11 |
+| 101 | none | not-read | chunked-2 | no | not-read | unknown | ztsl | 5 | 1 |
+| 102 | none | not-read | chunked-2 | no | not-read | unknown | zmmd | 142 | 13 |
+| 103 | none | not-read | chunked-2 | no | not-read | unknown | zfid | 6762 | 17 |
+| 104 | none | not-read | chunked-3 | no | not-read | unknown | zmsk | 1476 | 1 |
+| 105 | none | not-read | chunked-3 | no | not-read | unknown | zhdat | 1476 | 1 |
+| 108 | none | not-read | chunked-2 | no | not-read | unknown | zascd | 32878 | 4 |
+| 109 | none | not-read | chunked-2 | no | not-read | unknown | zrd | 4 | 4 |
+| 110 | none | not-read | chunked-2 | no | not-read | unknown | zsmam | 5 | 5 |
+| 111 | none | not-read | chunked-2 | no | not-read | unknown | zldbmt | 30511 | 39 |
+| 113 | none | not-read | chunked-2 | no | not-read | unknown | zkit | 2715 | 1 |
+| 114 | none | not-read | chunked-2 | no | not-read | unknown | zcgc | 518 | 2 |
+| 115 | none | not-read | chunked-2 | no | not-read | unknown | zcov | 8415 | 4 |
+| 255 | none | not-read | stored | no | not-read | unknown | - | 72475 | 127 |
+| 255 | none | not-read | chunked-3 | no | not-read | unknown | - | 441 | 46 |
+| 255 | none | not-read | chunked-3 | yes | not-read | unknown | - | 151 | 2 |
+| 255 | none | not-read | chunked-4 | no | not-read | unknown | - | 1 | 1 |
 
 ## By entry type
 
 ### Type 0: 4351 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 0 | none | not-read | stored | no | not-read | unknown | unprobed | rpf | 4351 | 17 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 0 | none | not-read | stored | no | not-read | unknown | rpf | 4351 | 17 |
 
 Samples of type 0 as `not-read`:
 - `anim.rpf!0`: - bytes, head ``
@@ -399,10 +378,10 @@ Samples of type 0 as `not-read`:
 
 ### Type 2: 167897 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 2 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zdr | 164701 | 1287 |
-| 2 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | zdr | 3196 | 2 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 2 | none | not-read | chunked-2 | no | not-read | unknown | zdr | 164701 | 1287 |
+| 2 | none | not-read | chunked-4 | no | not-read | unknown | zdr | 3196 | 2 |
 
 Samples of type 2 as `not-read`:
 - `data.rpf!14!0`: - bytes, head ``
@@ -428,9 +407,9 @@ Samples of type 2 as `not-read`:
 
 ### Type 3: 55488 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 3 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zft | 55488 | 265 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 3 | none | not-read | chunked-2 | no | not-read | unknown | zft | 55488 | 265 |
 
 Samples of type 3 as `not-read`:
 - `data.rpf!26!0`: - bytes, head ``
@@ -451,10 +430,10 @@ Samples of type 3 as `not-read`:
 
 ### Type 4: 48584 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 4 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zdd | 48328 | 178 |
-| 4 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | zdd | 256 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 4 | none | not-read | chunked-2 | no | not-read | unknown | zdd | 48328 | 178 |
+| 4 | none | not-read | chunked-4 | no | not-read | unknown | zdd | 256 | 1 |
 
 Samples of type 4 as `not-read`:
 - `data.rpf!7!0`: - bytes, head ``
@@ -484,9 +463,9 @@ Samples of type 4 as `not-read`:
 
 ### Type 5: 2612 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 5 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | ztd | 2612 | 33 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 5 | none | not-read | chunked-2 | no | not-read | unknown | ztd | 2612 | 33 |
 
 Samples of type 5 as `not-read`:
 - `data.rpf!1!0`: - bytes, head ``
@@ -507,10 +486,10 @@ Samples of type 5 as `not-read`:
 
 ### Type 6: 92199 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 6 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zbn | 90545 | 969 |
-| 6 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | zbn | 1654 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 6 | none | not-read | chunked-2 | no | not-read | unknown | zbn | 90545 | 969 |
+| 6 | none | not-read | chunked-4 | no | not-read | unknown | zbn | 1654 | 1 |
 
 Samples of type 6 as `not-read`:
 - `levels.rpf!2!1`: - bytes, head ``
@@ -530,14 +509,14 @@ Samples of type 6 as `not-read`:
 
 ### Type 11: 48612 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 11 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zmt | 28295 | 202 |
-| 11 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | zmt | 19572 | 286 |
-| 11 | none | not-read | chunked-3 | yes | not-read | unknown | unprobed | zmt | 496 | 12 |
-| 11 | none | not-read | raw-deflate | no | not-read | unknown | unprobed | zmt | 157 | 2 |
-| 11 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | zmt | 88 | 1 |
-| 11 | none | not-read | raw-deflate | yes | not-read | unknown | unprobed | zmt | 4 | 4 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 11 | none | not-read | chunked-2 | no | not-read | unknown | zmt | 28295 | 202 |
+| 11 | none | not-read | chunked-3 | no | not-read | unknown | zmt | 19572 | 286 |
+| 11 | none | not-read | chunked-3 | yes | not-read | unknown | zmt | 496 | 12 |
+| 11 | none | not-read | raw-deflate | no | not-read | unknown | zmt | 157 | 2 |
+| 11 | none | not-read | chunked-4 | no | not-read | unknown | zmt | 88 | 1 |
+| 11 | none | not-read | raw-deflate | yes | not-read | unknown | zmt | 4 | 4 |
 
 Samples of type 11 as `not-read`:
 - `data.rpf!8!0`: - bytes, head ``
@@ -625,10 +604,10 @@ Samples of type 11 as `not-read`:
 
 ### Type 14: 2 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 14 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | zdatb | 1 | 1 |
-| 14 | none | not-read | chunked-3 | yes | not-read | unknown | unprobed | zdatb | 1 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 14 | none | not-read | chunked-3 | no | not-read | unknown | zdatb | 1 | 1 |
+| 14 | none | not-read | chunked-3 | yes | not-read | unknown | zdatb | 1 | 1 |
 
 Samples of type 14 as `not-read`:
 - `data.rpf!262`: - bytes, head ``
@@ -638,10 +617,10 @@ Samples of type 14 as `not-read`:
 
 ### Type 15: 250434 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 15 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zbdr | 245666 | 1203 |
-| 15 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | zbdr | 4768 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 15 | none | not-read | chunked-2 | no | not-read | unknown | zbdr | 245666 | 1203 |
+| 15 | none | not-read | chunked-4 | no | not-read | unknown | zbdr | 4768 | 1 |
 
 Samples of type 15 as `not-read`:
 - `pack/core_bvh4/core_bvh4.rpf!0!0`: - bytes, head ``
@@ -658,10 +637,10 @@ Samples of type 15 as `not-read`:
 
 ### Type 16: 22382 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 16 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zbdd | 22126 | 131 |
-| 16 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | zbdd | 256 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 16 | none | not-read | chunked-2 | no | not-read | unknown | zbdd | 22126 | 131 |
+| 16 | none | not-read | chunked-4 | no | not-read | unknown | zbdd | 256 | 1 |
 
 Samples of type 16 as `not-read`:
 - `pack/core_bvh4/core_bvh4.rpf!2!1`: - bytes, head ``
@@ -678,9 +657,9 @@ Samples of type 16 as `not-read`:
 
 ### Type 17: 22440 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 17 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zbft | 22440 | 263 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 17 | none | not-read | chunked-2 | no | not-read | unknown | zbft | 22440 | 263 |
 
 Samples of type 17 as `not-read`:
 - `pack/core_bvh4/core_bvh4.rpf!11!0`: - bytes, head ``
@@ -692,9 +671,9 @@ Samples of type 17 as `not-read`:
 
 ### Type 18: 611 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 18 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zvert | 611 | 2 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 18 | none | not-read | chunked-2 | no | not-read | unknown | zvert | 611 | 2 |
 
 Samples of type 18 as `not-read`:
 - `levels.rpf!1644!0`: - bytes, head ``
@@ -703,9 +682,9 @@ Samples of type 18 as `not-read`:
 
 ### Type 64: 443 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 64 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | mrf | 443 | 2 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 64 | none | not-read | chunked-3 | no | not-read | unknown | mrf | 443 | 2 |
 
 Samples of type 64 as `not-read`:
 - `anim.rpf!43!0`: - bytes, head ``
@@ -717,9 +696,9 @@ Samples of type 64 as `not-read`:
 
 ### Type 66: 87 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 66 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | gfx | 87 | 7 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 66 | none | not-read | chunked-3 | no | not-read | unknown | gfx | 87 | 7 |
 
 Samples of type 66 as `not-read`:
 - `data.rpf!1!3`: - bytes, head ``
@@ -728,10 +707,10 @@ Samples of type 66 as `not-read`:
 
 ### Type 67: 62384 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 67 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zcd | 62375 | 383 |
-| 67 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | zcd | 9 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 67 | none | not-read | chunked-2 | no | not-read | unknown | zcd | 62375 | 383 |
+| 67 | none | not-read | chunked-4 | no | not-read | unknown | zcd | 9 | 1 |
 
 Samples of type 67 as `not-read`:
 - `anim.rpf!5!0`: - bytes, head ``
@@ -760,18 +739,18 @@ Samples of type 67 as `not-read`:
 
 ### Type 69: 1 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 69 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zpmd | 1 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 69 | none | not-read | chunked-2 | no | not-read | unknown | zpmd | 1 | 1 |
 
 Samples of type 69 as `not-read`:
 - `anim.rpf!95!0`: - bytes, head ``
 
 ### Type 70: 8443 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 70 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zpm | 8443 | 67 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 70 | none | not-read | chunked-2 | no | not-read | unknown | zpm | 8443 | 67 |
 
 Samples of type 70 as `not-read`:
 - `anim.rpf!0!0`: - bytes, head ``
@@ -783,9 +762,9 @@ Samples of type 70 as `not-read`:
 
 ### Type 72: 226 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 72 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zpt | 226 | 4 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 72 | none | not-read | chunked-2 | no | not-read | unknown | zpt | 226 | 4 |
 
 Samples of type 72 as `not-read`:
 - `data.rpf!29!0`: - bytes, head ``
@@ -799,10 +778,10 @@ Samples of type 72 as `not-read`:
 
 ### Type 73: 166072 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 73 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zmap | 161985 | 312 |
-| 73 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | zmap | 4087 | 4 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 73 | none | not-read | chunked-2 | no | not-read | unknown | zmap | 161985 | 312 |
+| 73 | none | not-read | chunked-4 | no | not-read | unknown | zmap | 4087 | 4 |
 
 Samples of type 73 as `not-read`:
 - `levels.rpf!19!0`: - bytes, head ``
@@ -822,10 +801,10 @@ Samples of type 73 as `not-read`:
 
 ### Type 74: 6308 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 74 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | ztyp | 6135 | 589 |
-| 74 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | ztyp | 173 | 2 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 74 | none | not-read | chunked-2 | no | not-read | unknown | ztyp | 6135 | 589 |
+| 74 | none | not-read | chunked-4 | no | not-read | unknown | ztyp | 173 | 2 |
 
 Samples of type 74 as `not-read`:
 - `levels.rpf!0!0`: - bytes, head ``
@@ -848,9 +827,9 @@ Samples of type 74 as `not-read`:
 
 ### Type 77: 3 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 77 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zjd | 3 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 77 | none | not-read | chunked-2 | no | not-read | unknown | zjd | 3 | 1 |
 
 Samples of type 77 as `not-read`:
 - `anim.rpf!200!0`: - bytes, head ``
@@ -859,9 +838,9 @@ Samples of type 77 as `not-read`:
 
 ### Type 78: 25608 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 78 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zad | 25608 | 131 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 78 | none | not-read | chunked-2 | no | not-read | unknown | zad | 25608 | 131 |
 
 Samples of type 78 as `not-read`:
 - `pack/story000/story000.rpf!4!0`: - bytes, head ``
@@ -873,9 +852,9 @@ Samples of type 78 as `not-read`:
 
 ### Type 79: 27644 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 79 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | znv | 27644 | 12 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 79 | none | not-read | chunked-2 | no | not-read | unknown | znv | 27644 | 12 |
 
 Samples of type 79 as `not-read`:
 - `navmeshes.rpf!0!0`: - bytes, head ``
@@ -884,9 +863,9 @@ Samples of type 79 as `not-read`:
 
 ### Type 86: 11 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 86 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zfd | 11 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 86 | none | not-read | chunked-2 | no | not-read | unknown | zfd | 11 | 1 |
 
 Samples of type 86 as `not-read`:
 - `anim.rpf!99!0`: - bytes, head ``
@@ -895,9 +874,9 @@ Samples of type 86 as `not-read`:
 
 ### Type 87: 15067 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 87 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zas | 15067 | 185 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 87 | none | not-read | chunked-2 | no | not-read | unknown | zas | 15067 | 185 |
 
 Samples of type 87 as `not-read`:
 - `anim.rpf!1!0`: - bytes, head ``
@@ -912,9 +891,9 @@ Samples of type 87 as `not-read`:
 
 ### Type 88: 40019 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 88 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zsm | 40019 | 5 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 88 | none | not-read | chunked-2 | no | not-read | unknown | zsm | 40019 | 5 |
 
 Samples of type 88 as `not-read`:
 - `pack/core_restofworld/core_restofworld.rpf!7!0`: - bytes, head ``
@@ -929,9 +908,9 @@ Samples of type 88 as `not-read`:
 
 ### Type 89: 746 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 89 | none | not-read | chunked-2 | yes | not-read | unknown | unprobed | zscript | 746 | 2 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 89 | none | not-read | chunked-2 | yes | not-read | unknown | zscript | 746 | 2 |
 
 Samples of type 89 as `not-read`:
 - `pack/story000/story000_script.rpf!1!0`: - bytes, head ``
@@ -941,9 +920,9 @@ Samples of type 89 as `not-read`:
 
 ### Type 93: 211 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 93 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | zfc | 211 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 93 | none | not-read | chunked-3 | no | not-read | unknown | zfc | 211 | 1 |
 
 Samples of type 93 as `not-read`:
 - `packs.rpf!1!0`: - bytes, head ``
@@ -952,9 +931,9 @@ Samples of type 93 as `not-read`:
 
 ### Type 94: 80 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 94 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | zlfc | 80 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 94 | none | not-read | chunked-3 | no | not-read | unknown | zlfc | 80 | 1 |
 
 Samples of type 94 as `not-read`:
 - `packs.rpf!1!2`: - bytes, head ``
@@ -963,9 +942,9 @@ Samples of type 94 as `not-read`:
 
 ### Type 95: 518 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 95 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zcg | 518 | 2 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 95 | none | not-read | chunked-2 | no | not-read | unknown | zcg | 518 | 2 |
 
 Samples of type 95 as `not-read`:
 - `packs.rpf!0!0`: - bytes, head ``
@@ -974,18 +953,18 @@ Samples of type 95 as `not-read`:
 
 ### Type 96: 1 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 96 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | zasd | 1 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 96 | none | not-read | chunked-3 | no | not-read | unknown | zasd | 1 | 1 |
 
 Samples of type 96 as `not-read`:
 - `script.rpf!0!1`: - bytes, head ``
 
 ### Type 99: 98 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 99 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zcps | 98 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 99 | none | not-read | chunked-2 | no | not-read | unknown | zcps | 98 | 1 |
 
 Samples of type 99 as `not-read`:
 - `packs.rpf!56!0`: - bytes, head ``
@@ -994,9 +973,9 @@ Samples of type 99 as `not-read`:
 
 ### Type 100: 27482 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 100 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zsp | 27482 | 11 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 100 | none | not-read | chunked-2 | no | not-read | unknown | zsp | 27482 | 11 |
 
 Samples of type 100 as `not-read`:
 - `navmeshes.rpf!1!0`: - bytes, head ``
@@ -1005,9 +984,9 @@ Samples of type 100 as `not-read`:
 
 ### Type 101: 5 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 101 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | ztsl | 5 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 101 | none | not-read | chunked-2 | no | not-read | unknown | ztsl | 5 | 1 |
 
 Samples of type 101 as `not-read`:
 - `packs.rpf!36!0`: - bytes, head ``
@@ -1016,9 +995,9 @@ Samples of type 101 as `not-read`:
 
 ### Type 102: 142 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 102 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zmmd | 142 | 13 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 102 | none | not-read | chunked-2 | no | not-read | unknown | zmmd | 142 | 13 |
 
 Samples of type 102 as `not-read`:
 - `anim.rpf!3!0`: - bytes, head ``
@@ -1027,9 +1006,9 @@ Samples of type 102 as `not-read`:
 
 ### Type 103: 6762 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 103 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zfid | 6762 | 17 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 103 | none | not-read | chunked-2 | no | not-read | unknown | zfid | 6762 | 17 |
 
 Samples of type 103 as `not-read`:
 - `pack/core_restofworld/core_restofworld.rpf!2!795`: - bytes, head ``
@@ -1041,9 +1020,9 @@ Samples of type 103 as `not-read`:
 
 ### Type 104: 1476 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 104 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | zmsk | 1476 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 104 | none | not-read | chunked-3 | no | not-read | unknown | zmsk | 1476 | 1 |
 
 Samples of type 104 as `not-read`:
 - `levels.rpf!69!0`: - bytes, head ``
@@ -1052,9 +1031,9 @@ Samples of type 104 as `not-read`:
 
 ### Type 105: 1476 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 105 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | zhdat | 1476 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 105 | none | not-read | chunked-3 | no | not-read | unknown | zhdat | 1476 | 1 |
 
 Samples of type 105 as `not-read`:
 - `levels.rpf!1237!0`: - bytes, head ``
@@ -1063,9 +1042,9 @@ Samples of type 105 as `not-read`:
 
 ### Type 108: 32878 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 108 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zascd | 32878 | 4 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 108 | none | not-read | chunked-2 | no | not-read | unknown | zascd | 32878 | 4 |
 
 Samples of type 108 as `not-read`:
 - `anim.rpf!26!0`: - bytes, head ``
@@ -1080,9 +1059,9 @@ Samples of type 108 as `not-read`:
 
 ### Type 109: 4 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 109 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zrd | 4 | 4 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 109 | none | not-read | chunked-2 | no | not-read | unknown | zrd | 4 | 4 |
 
 Samples of type 109 as `not-read`:
 - `anim.rpf!12!0`: - bytes, head ``
@@ -1091,9 +1070,9 @@ Samples of type 109 as `not-read`:
 
 ### Type 110: 5 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 110 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zsmam | 5 | 5 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 110 | none | not-read | chunked-2 | no | not-read | unknown | zsmam | 5 | 5 |
 
 Samples of type 110 as `not-read`:
 - `pack/core_restofworld/core_restofworld.rpf!3!0`: - bytes, head ``
@@ -1104,9 +1083,9 @@ Samples of type 110 as `not-read`:
 
 ### Type 111: 30511 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 111 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zldbmt | 30511 | 39 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 111 | none | not-read | chunked-2 | no | not-read | unknown | zldbmt | 30511 | 39 |
 
 Samples of type 111 as `not-read`:
 - `data.rpf!2!0`: - bytes, head ``
@@ -1121,9 +1100,9 @@ Samples of type 111 as `not-read`:
 
 ### Type 113: 2715 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 113 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zkit | 2715 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 113 | none | not-read | chunked-2 | no | not-read | unknown | zkit | 2715 | 1 |
 
 Samples of type 113 as `not-read`:
 - `packs.rpf!55!0`: - bytes, head ``
@@ -1132,9 +1111,9 @@ Samples of type 113 as `not-read`:
 
 ### Type 114: 518 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 114 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zcgc | 518 | 2 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 114 | none | not-read | chunked-2 | no | not-read | unknown | zcgc | 518 | 2 |
 
 Samples of type 114 as `not-read`:
 - `packs.rpf!0!1`: - bytes, head ``
@@ -1143,9 +1122,9 @@ Samples of type 114 as `not-read`:
 
 ### Type 115: 8415 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 115 | none | not-read | chunked-2 | no | not-read | unknown | unprobed | zcov | 8415 | 4 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 115 | none | not-read | chunked-2 | no | not-read | unknown | zcov | 8415 | 4 |
 
 Samples of type 115 as `not-read`:
 - `navmeshes.rpf!9!0`: - bytes, head ``
@@ -1154,12 +1133,12 @@ Samples of type 115 as `not-read`:
 
 ### Type 255: 73068 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 255 | none | not-read | stored | no | not-read | unknown | unprobed | - | 72475 | 127 |
-| 255 | none | not-read | chunked-3 | no | not-read | unknown | unprobed | - | 441 | 46 |
-| 255 | none | not-read | chunked-3 | yes | not-read | unknown | unprobed | - | 151 | 2 |
-| 255 | none | not-read | chunked-4 | no | not-read | unknown | unprobed | - | 1 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 255 | none | not-read | stored | no | not-read | unknown | - | 72475 | 127 |
+| 255 | none | not-read | chunked-3 | no | not-read | unknown | - | 441 | 46 |
+| 255 | none | not-read | chunked-3 | yes | not-read | unknown | - | 151 | 2 |
+| 255 | none | not-read | chunked-4 | no | not-read | unknown | - | 1 | 1 |
 
 Samples of type 255 as `not-read`:
 - `audio.rpf!0!0`: - bytes, head ``

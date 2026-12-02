@@ -60,13 +60,6 @@ Do not create directories or files for formats that have not been researched.
 
 ## Ownership
 
-| Subject | Owner |
-| ------- | ----- |
-| GTA VI formats, cryptography, engine mechanisms, build-specific findings, research coverage | this repository |
-| Application and library architecture, CLI, desktop, viewers, caching, performance, application capability, implementation tests | `leonida-forge` |
-| Export architecture, dataset generation, package schemas, preview workflows | `exporter` |
-| Import workflows, database and public data model, API, deployment | `website` |
+The scope of this repository and of `leonida-forge`, `exporter` and `website` is defined in [RESEARCH-POLICY.md](RESEARCH-POLICY.md#scope-and-ownership). Each mechanism is documented once, by its owner. A document here MAY name a tool and its version to make a measurement reproducible, but it MUST NOT describe the tool's design or feature support.
 
-A document here MAY name a tool and its version to make a measurement reproducible. It MUST NOT describe the tool's design or its feature support. Application capability is not research coverage. Link to the owning repository instead of restating it.
-
-Every finding ID stays in its subject's evidence index. A finding that describes our software is marked retired there, with the implementation statement moved to its owner. IDs are never deleted, reused or renumbered.
+Every finding ID stays in its subject's evidence index. A finding that describes our software is marked retired there. IDs are never deleted, reused or renumbered.

@@ -3,7 +3,7 @@
 This document describes the decoded payload structure observed in two rows that
 carry local type ID 2. The two samples carry a header, up to four LOD slots,
 model and geometry records, vertex-buffer and index records, and a
-shader/material chain. The type ID is a local CLI assignment, not a format
+shader/material chain. The type ID is a local row label, not a format
 identity; other type-2 rows and other type IDs were not inspected. The label
 "drawable" is the subject name used by this iteration. The samples come from the
 Scarlett build
@@ -558,8 +558,8 @@ resolved by choosing one.
 
 ## Decoded geometry
 
-The viewer decodes the mesh blob and meshlet index buffer from the same rows.
-The following rules are **Confirmed** on samples A and B and were checked by
+The mesh blob and meshlet index buffer were decoded from the same rows. The
+following rules are **Confirmed** on samples A and B and were checked by
 reconstructing the stored bounds and rendering the result:
 
 - The vertex-buffer graphics target starts with the stream table. Word `k` at
@@ -661,7 +661,7 @@ column lists what remains uninterpreted.
   one build. The AABB checks cover 2,006 models and 1,990 drawables; the
   material checks cover 8 drawables. Other type IDs and other builds were not
   inspected.
-- The local type ID 2 is a CLI assignment, not a format identity; the label
+- The local type ID 2 is a row label, not a format identity; the label
   "drawable" is the subject name used by this iteration.
 - The stored rows were decoded by the CLI; the zlib streams were not
   independently re-inflated for this document.

@@ -38,7 +38,7 @@ reproduced. String observations are limited to offsets, counts and lengths.
 | Stored-prefix result | `PTFX` at offset 0 in one row, `common.rpf` row 151 |
 | Decoded top-level scan, 1 MiB cap | 2,366 untransformed rows extracted; one transient output write error retried successfully; one `PTFX` prefix |
 | Inventory payload sample | 144 attempts, 137 unique; no `PTFX` prefix |
-| Method | Read the first four stored bytes at each row's `payload_offset`; for the decoded scan, extract with the current CLI and read the first four decoded bytes |
+| Method | Read the first four stored bytes at each row's `payload_offset`; for the decoded scan, extract with the archive command and read the first four decoded bytes |
 
 The stored-prefix scan covers rows whose first stored bytes are not transformed.
 Chunked rows contribute their stored stream, so a compressed row whose decoded
@@ -88,7 +88,7 @@ checks. It does not print payload text.
 
 The stored-prefix scan reads the first four bytes at each manifest row's
 `payload_offset` and skips rows whose `payload_transform` is true. The
-decoded-prefix scan extracts each selected row with the current CLI and reads the
+decoded-prefix scan extracts each selected row with the archive command and reads the
 first four bytes of the output.
 
 ## Limits

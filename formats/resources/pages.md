@@ -15,7 +15,7 @@ A resource is stored as a sequence of chunks and reconstructed into two segments
 
 The row's logical size is the sum of the two reconstructed sizes. Both streams start with the zlib header `78 DA`. Each reconstructs to exactly its logical size (RES-F01).
 
-The current CLI reports the same sizes, page counts and pointer counts for this row. Its page map is at system offset `0x610` and declares one system page and one graphics page.
+The row's page map is at system offset `0x610` and declares one system page and one graphics page.
 
 ## Stored entry
 
@@ -101,11 +101,11 @@ Alternatives eliminated by these observations:
 
 The remaining interpretation is a raw stored page. Whether the engine copies a raw range directly into the page or treats it as a page with a different transport is **Unknown**; no engine code was traced.
 
-The current CLI reports `system_size` 65,536, status `partial` and "1 of 2 system pages found" for the representative. It finds only zlib streams, so it never sees the raw page (RES-F25).
+A reader that finds only zlib streams reports a 65,536-byte system size, `partial` and one of two system pages for the representative, because it never sees the raw page (RES-F25).
 
 ### Rule check
 
-The rule was run over 4,647 resources from 12 instance-placement nested archives. It reconstructs all 4,647 as complete: 9,041 zlib pages and 496 raw pages, with no packed page and no missing page. The packed split was not needed. The CLI reports `partial` for many of the same rows. This is the largest sample checked; it is not a census of every archive (RES-F35).
+The rule was run over 4,647 resources from 12 instance-placement nested archives. It reconstructs all 4,647 as complete: 9,041 zlib pages and 496 raw pages, with no packed page and no missing page. The packed split was not needed. A zlib-only reader reports `partial` for many of the same rows. This is the largest sample checked; it is not a census of every archive (RES-F35).
 
 The raw page sizes measured in the representative tile are 8,768, 4,464, 16,288, 8,304 and 14,176 bytes. A packed page was not observed in the sample; the synthetic fixture is its only test (RES-F27).
 
@@ -175,7 +175,7 @@ The declared counts match the reconstructed page groups in every rechecked compl
 
 ### Counterexample: a declared page with no stored chunk
 
-One `textures.rpf` nested row at entry `0x1000` declares one system page and two graphics pages but stores two streams. The current CLI reports status `partial` and `1 of 2 graphics pages found`. The graphics page present is `0x420000` bytes, a multiple of `0x10000`, consistent with a missing last page. Whether the absent page is missing or empty is not established (RES-F13). The archive row locator is not retained; the row is **Probable**.
+One `textures.rpf` nested row at entry `0x1000` declares one system page and two graphics pages but stores two streams. A reconstruction that finds one graphics page reports `1 of 2 graphics pages found`. The graphics page present is `0x420000` bytes, a multiple of `0x10000`, consistent with a missing last page. Whether the absent page is missing or empty is not established (RES-F13). The archive row locator is not retained; the row is **Probable**.
 
 ## Page sizes
 

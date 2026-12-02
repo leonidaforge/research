@@ -1,5 +1,5 @@
 {
- "schema": "leonida-forge.rpf9-entry-matrix/2",
+ "schema": "research.rpf9-entry-matrix/3",
  "census": "leonida-forge.rpf9-census-merged/2",
  "archive_roots": [
   "anim.rpf",
@@ -192,9 +192,6 @@
   "roots_opened": 22,
   "failed_roots": 0,
   "archives_resumed": 0
- },
- "outcomes": {
-  "not-probed": 1255039
  },
  "types": [
   {
@@ -434,9 +431,6 @@
    "entries": 4351,
    "archives": 17,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 4351
-   },
    "declared": {
     "rpf": 4351
    },
@@ -447,9 +441,6 @@
    "entries": 167897,
    "archives": 1289,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 167897
-   },
    "declared": {
     "zdr": 167897
    },
@@ -460,9 +451,6 @@
    "entries": 55488,
    "archives": 265,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 55488
-   },
    "declared": {
     "zft": 55488
    },
@@ -473,9 +461,6 @@
    "entries": 48584,
    "archives": 179,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 48584
-   },
    "declared": {
     "zdd": 48584
    },
@@ -486,9 +471,6 @@
    "entries": 2612,
    "archives": 33,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 2612
-   },
    "declared": {
     "ztd": 2612
    },
@@ -499,9 +481,6 @@
    "entries": 92199,
    "archives": 970,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 92199
-   },
    "declared": {
     "zbn": 92199
    },
@@ -512,9 +491,6 @@
    "entries": 48612,
    "archives": 422,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 48612
-   },
    "declared": {
     "zmt": 48612
    },
@@ -525,9 +501,6 @@
    "entries": 2,
    "archives": 2,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 2
-   },
    "declared": {
     "zdatb": 2
    },
@@ -538,9 +511,6 @@
    "entries": 250434,
    "archives": 1204,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 250434
-   },
    "declared": {
     "zbdr": 250434
    },
@@ -551,9 +521,6 @@
    "entries": 22382,
    "archives": 132,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 22382
-   },
    "declared": {
     "zbdd": 22382
    },
@@ -564,9 +531,6 @@
    "entries": 22440,
    "archives": 263,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 22440
-   },
    "declared": {
     "zbft": 22440
    },
@@ -577,9 +541,6 @@
    "entries": 611,
    "archives": 2,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 611
-   },
    "declared": {
     "zvert": 611
    },
@@ -590,9 +551,6 @@
    "entries": 443,
    "archives": 2,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 443
-   },
    "declared": {
     "mrf": 443
    },
@@ -603,9 +561,6 @@
    "entries": 87,
    "archives": 7,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 87
-   },
    "declared": {
     "gfx": 87
    },
@@ -616,9 +571,6 @@
    "entries": 62384,
    "archives": 384,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 62384
-   },
    "declared": {
     "zcd": 62384
    },
@@ -629,9 +581,6 @@
    "entries": 1,
    "archives": 1,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 1
-   },
    "declared": {
     "zpmd": 1
    },
@@ -642,9 +591,6 @@
    "entries": 8443,
    "archives": 67,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 8443
-   },
    "declared": {
     "zpm": 8443
    },
@@ -655,9 +601,6 @@
    "entries": 226,
    "archives": 4,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 226
-   },
    "declared": {
     "zpt": 226
    },
@@ -668,9 +611,6 @@
    "entries": 166072,
    "archives": 316,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 166072
-   },
    "declared": {
     "zmap": 166072
    },
@@ -681,9 +621,6 @@
    "entries": 6308,
    "archives": 591,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 6308
-   },
    "declared": {
     "ztyp": 6308
    },
@@ -694,9 +631,6 @@
    "entries": 3,
    "archives": 1,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 3
-   },
    "declared": {
     "zjd": 3
    },
@@ -707,9 +641,6 @@
    "entries": 25608,
    "archives": 131,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 25608
-   },
    "declared": {
     "zad": 25608
    },
@@ -720,9 +651,6 @@
    "entries": 27644,
    "archives": 12,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 27644
-   },
    "declared": {
     "znv": 27644
    },
@@ -733,9 +661,6 @@
    "entries": 11,
    "archives": 1,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 11
-   },
    "declared": {
     "zfd": 11
    },
@@ -746,9 +671,6 @@
    "entries": 15067,
    "archives": 185,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 15067
-   },
    "declared": {
     "zas": 15067
    },
@@ -759,9 +681,6 @@
    "entries": 40019,
    "archives": 5,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 40019
-   },
    "declared": {
     "zsm": 40019
    },
@@ -772,9 +691,6 @@
    "entries": 746,
    "archives": 2,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 746
-   },
    "declared": {
     "zscript": 746
    },
@@ -785,9 +701,6 @@
    "entries": 211,
    "archives": 1,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 211
-   },
    "declared": {
     "zfc": 211
    },
@@ -798,9 +711,6 @@
    "entries": 80,
    "archives": 1,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 80
-   },
    "declared": {
     "zlfc": 80
    },
@@ -811,9 +721,6 @@
    "entries": 518,
    "archives": 2,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 518
-   },
    "declared": {
     "zcg": 518
    },
@@ -824,9 +731,6 @@
    "entries": 1,
    "archives": 1,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 1
-   },
    "declared": {
     "zasd": 1
    },
@@ -837,9 +741,6 @@
    "entries": 98,
    "archives": 1,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 98
-   },
    "declared": {
     "zcps": 98
    },
@@ -850,9 +751,6 @@
    "entries": 27482,
    "archives": 11,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 27482
-   },
    "declared": {
     "zsp": 27482
    },
@@ -863,9 +761,6 @@
    "entries": 5,
    "archives": 1,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 5
-   },
    "declared": {
     "ztsl": 5
    },
@@ -876,9 +771,6 @@
    "entries": 142,
    "archives": 13,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 142
-   },
    "declared": {
     "zmmd": 142
    },
@@ -889,9 +781,6 @@
    "entries": 6762,
    "archives": 17,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 6762
-   },
    "declared": {
     "zfid": 6762
    },
@@ -902,9 +791,6 @@
    "entries": 1476,
    "archives": 1,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 1476
-   },
    "declared": {
     "zmsk": 1476
    },
@@ -915,9 +801,6 @@
    "entries": 1476,
    "archives": 1,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 1476
-   },
    "declared": {
     "zhdat": 1476
    },
@@ -928,9 +811,6 @@
    "entries": 32878,
    "archives": 4,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 32878
-   },
    "declared": {
     "zascd": 32878
    },
@@ -941,9 +821,6 @@
    "entries": 4,
    "archives": 4,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 4
-   },
    "declared": {
     "zrd": 4
    },
@@ -954,9 +831,6 @@
    "entries": 5,
    "archives": 5,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 5
-   },
    "declared": {
     "zsmam": 5
    },
@@ -967,9 +841,6 @@
    "entries": 30511,
    "archives": 39,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 30511
-   },
    "declared": {
     "zldbmt": 30511
    },
@@ -980,9 +851,6 @@
    "entries": 2715,
    "archives": 1,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 2715
-   },
    "declared": {
     "zkit": 2715
    },
@@ -993,9 +861,6 @@
    "entries": 518,
    "archives": 2,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 518
-   },
    "declared": {
     "zcgc": 518
    },
@@ -1006,9 +871,6 @@
    "entries": 8415,
    "archives": 4,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 8415
-   },
    "declared": {
     "zcov": 8415
    },
@@ -1019,15 +881,22 @@
    "entries": 73068,
    "archives": 171,
    "identifications": {},
-   "outcomes": {
-    "not-probed": 73068
-   },
    "declared": {},
    "payload": {}
   }
  ],
  "combinations": [
   {
+   "type": 0,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "stored",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "rpf",
+   "extension_provenance": "native",
+   "entries": 4351,
    "archive_count": 17,
    "archives": [
     "anim.rpf",
@@ -1039,13 +908,6 @@
     "pack/core_licenses/core_licenses_data.rpf",
     "pack/core_restofworld/core_restofworld.rpf"
    ],
-   "capability": "unprobed",
-   "entries": 4351,
-   "extension": "rpf",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "anim.rpf",
@@ -1191,14 +1053,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "stored",
-   "structure": "unknown",
-   "transform": false,
-   "type": 0,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 2,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zdr",
+   "extension_provenance": "native",
+   "entries": 164701,
    "archive_count": 1287,
    "archives": [
     "data.rpf!14",
@@ -1210,13 +1077,6 @@
     "levels.rpf!5",
     "levels.rpf!6"
    ],
-   "capability": "unprobed",
-   "entries": 164701,
-   "extension": "zdr",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "data.rpf!14",
@@ -1308,26 +1168,24 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 2,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 2,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-4",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zdr",
+   "extension_provenance": "native",
+   "entries": 3196,
    "archive_count": 2,
    "archives": [
     "levels.rpf!1719",
     "levels.rpf!1806"
    ],
-   "capability": "unprobed",
-   "entries": 3196,
-   "extension": "zdr",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "levels.rpf!1719",
@@ -1347,14 +1205,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-4",
-   "structure": "unknown",
-   "transform": false,
-   "type": 2,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 3,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zft",
+   "extension_provenance": "native",
+   "entries": 55488,
    "archive_count": 265,
    "archives": [
     "data.rpf!26",
@@ -1366,13 +1229,6 @@
     "levels.rpf!5",
     "levels.rpf!52"
    ],
-   "capability": "unprobed",
-   "entries": 55488,
-   "extension": "zft",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "data.rpf!26",
@@ -1464,14 +1320,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 3,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 4,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zdd",
+   "extension_provenance": "native",
+   "entries": 48328,
    "archive_count": 178,
    "archives": [
     "data.rpf!31",
@@ -1483,13 +1344,6 @@
     "levels.rpf!57",
     "levels.rpf!73"
    ],
-   "capability": "unprobed",
-   "entries": 48328,
-   "extension": "zdd",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "data.rpf!7",
@@ -1605,25 +1459,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 4,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 4,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-4",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zdd",
+   "extension_provenance": "native",
+   "entries": 256,
    "archive_count": 1,
    "archives": [
     "levels.rpf!1719"
    ],
-   "capability": "unprobed",
-   "entries": 256,
-   "extension": "zdd",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "levels.rpf!1719",
@@ -1643,14 +1495,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-4",
-   "structure": "unknown",
-   "transform": false,
-   "type": 4,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 5,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "ztd",
+   "extension_provenance": "native",
+   "entries": 2612,
    "archive_count": 33,
    "archives": [
     "data.rpf!1",
@@ -1662,13 +1519,6 @@
     "levels.rpf!1756",
     "levels.rpf!637"
    ],
-   "capability": "unprobed",
-   "entries": 2612,
-   "extension": "ztd",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "data.rpf!1",
@@ -1760,14 +1610,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 5,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 6,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zbn",
+   "extension_provenance": "native",
+   "entries": 90545,
    "archive_count": 969,
    "archives": [
     "levels.rpf!10",
@@ -1779,13 +1634,6 @@
     "levels.rpf!6",
     "levels.rpf!9"
    ],
-   "capability": "unprobed",
-   "entries": 90545,
-   "extension": "zbn",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "levels.rpf!2",
@@ -1841,25 +1689,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 6,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 6,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-4",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zbn",
+   "extension_provenance": "native",
+   "entries": 1654,
    "archive_count": 1,
    "archives": [
     "levels.rpf!1719"
    ],
-   "capability": "unprobed",
-   "entries": 1654,
-   "extension": "zbn",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "levels.rpf!1719",
@@ -1879,14 +1725,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-4",
-   "structure": "unknown",
-   "transform": false,
-   "type": 6,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 11,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zmt",
+   "extension_provenance": "native",
+   "entries": 28295,
    "archive_count": 202,
    "archives": [
     "data.rpf",
@@ -1898,13 +1749,6 @@
     "levels.rpf!21",
     "levels.rpf!25"
    ],
-   "capability": "unprobed",
-   "entries": 28295,
-   "extension": "zmt",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "data.rpf!8",
@@ -2020,14 +1864,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 11,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 11,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-3",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zmt",
+   "extension_provenance": "native",
+   "entries": 19572,
    "archive_count": 286,
    "archives": [
     "anim.rpf",
@@ -2039,13 +1888,6 @@
     "data.rpf!13",
     "data.rpf!2"
    ],
-   "capability": "unprobed",
-   "entries": 19572,
-   "extension": "zmt",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "anim.rpf!111",
@@ -2191,14 +2033,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-3",
-   "structure": "unknown",
-   "transform": false,
-   "type": 11,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 11,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-3",
+   "transform": true,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zmt",
+   "extension_provenance": "native",
+   "entries": 496,
    "archive_count": 12,
    "archives": [
     "anim.rpf",
@@ -2210,13 +2057,6 @@
     "pack/story000/story000.rpf!147",
     "pack/story000/story000.rpf!245"
    ],
-   "capability": "unprobed",
-   "entries": 496,
-   "extension": "zmt",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "anim.rpf",
@@ -2332,26 +2172,24 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-3",
-   "structure": "unknown",
-   "transform": true,
-   "type": 11,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 11,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "raw-deflate",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zmt",
+   "extension_provenance": "native",
+   "entries": 157,
    "archive_count": 2,
    "archives": [
     "data.rpf!0",
     "levels.rpf!1645"
    ],
-   "capability": "unprobed",
-   "entries": 157,
-   "extension": "zmt",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "data.rpf!0",
@@ -2377,25 +2215,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "raw-deflate",
-   "structure": "unknown",
-   "transform": false,
-   "type": 11,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 11,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-4",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zmt",
+   "extension_provenance": "native",
+   "entries": 88,
    "archive_count": 1,
    "archives": [
     "levels.rpf!1029"
    ],
-   "capability": "unprobed",
-   "entries": 88,
-   "extension": "zmt",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "levels.rpf!1029",
@@ -2415,14 +2251,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-4",
-   "structure": "unknown",
-   "transform": false,
-   "type": 11,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 11,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "raw-deflate",
+   "transform": true,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zmt",
+   "extension_provenance": "native",
+   "entries": 4,
    "archive_count": 4,
    "archives": [
     "pack/story000/story000.rpf!407",
@@ -2430,13 +2271,6 @@
     "pack/story000/story000.rpf!421",
     "pack/story000/story000.rpf!90"
    ],
-   "capability": "unprobed",
-   "entries": 4,
-   "extension": "zmt",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "pack/story000/story000.rpf!90",
@@ -2456,25 +2290,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "raw-deflate",
-   "structure": "unknown",
-   "transform": true,
-   "type": 11,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 14,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-3",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zdatb",
+   "extension_provenance": "native",
+   "entries": 1,
    "archive_count": 1,
    "archives": [
     "data.rpf"
    ],
-   "capability": "unprobed",
-   "entries": 1,
-   "extension": "zdatb",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "data.rpf",
@@ -2482,25 +2314,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-3",
-   "structure": "unknown",
-   "transform": false,
-   "type": 14,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 14,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-3",
+   "transform": true,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zdatb",
+   "extension_provenance": "native",
+   "entries": 1,
    "archive_count": 1,
    "archives": [
     "pack/story000/story000_script.rpf!2"
    ],
-   "capability": "unprobed",
-   "entries": 1,
-   "extension": "zdatb",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "pack/story000/story000_script.rpf!2",
@@ -2508,14 +2338,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-3",
-   "structure": "unknown",
-   "transform": true,
-   "type": 14,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 15,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zbdr",
+   "extension_provenance": "native",
+   "entries": 245666,
    "archive_count": 1203,
    "archives": [
     "pack/core_bvh4/core_bvh4.rpf!0",
@@ -2527,13 +2362,6 @@
     "pack/core_bvh4/core_bvh4.rpf!6",
     "pack/core_bvh4/core_bvh4.rpf!7"
    ],
-   "capability": "unprobed",
-   "entries": 245666,
-   "extension": "zbdr",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "pack/core_bvh4/core_bvh4.rpf!0",
@@ -2571,25 +2399,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 15,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 15,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-4",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zbdr",
+   "extension_provenance": "native",
+   "entries": 4768,
    "archive_count": 1,
    "archives": [
     "pack/core_bvh4/core_bvh4.rpf!772"
    ],
-   "capability": "unprobed",
-   "entries": 4768,
-   "extension": "zbdr",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "pack/core_bvh4/core_bvh4.rpf!772",
@@ -2609,14 +2435,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-4",
-   "structure": "unknown",
-   "transform": false,
-   "type": 15,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 16,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zbdd",
+   "extension_provenance": "native",
+   "entries": 22126,
    "archive_count": 131,
    "archives": [
     "pack/core_bvh4/core_bvh4.rpf!10",
@@ -2628,13 +2459,6 @@
     "pack/core_bvh4/core_bvh4.rpf!35",
     "pack/core_bvh4/core_bvh4.rpf!7"
    ],
-   "capability": "unprobed",
-   "entries": 22126,
-   "extension": "zbdd",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "pack/core_bvh4/core_bvh4.rpf!2",
@@ -2672,25 +2496,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 16,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 16,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-4",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zbdd",
+   "extension_provenance": "native",
+   "entries": 256,
    "archive_count": 1,
    "archives": [
     "pack/core_bvh4/core_bvh4.rpf!772"
    ],
-   "capability": "unprobed",
-   "entries": 256,
-   "extension": "zbdd",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "pack/core_bvh4/core_bvh4.rpf!772",
@@ -2710,14 +2532,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-4",
-   "structure": "unknown",
-   "transform": false,
-   "type": 16,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 17,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zbft",
+   "extension_provenance": "native",
+   "entries": 22440,
    "archive_count": 263,
    "archives": [
     "pack/core_bvh4/core_bvh4.rpf!11",
@@ -2729,13 +2556,6 @@
     "pack/core_bvh4/core_bvh4.rpf!25",
     "pack/core_bvh4/core_bvh4.rpf!26"
    ],
-   "capability": "unprobed",
-   "entries": 22440,
-   "extension": "zbft",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "pack/core_bvh4/core_bvh4.rpf!11",
@@ -2773,26 +2593,24 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 17,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 18,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zvert",
+   "extension_provenance": "native",
+   "entries": 611,
    "archive_count": 2,
    "archives": [
     "levels.rpf!1644",
     "levels.rpf!1937"
    ],
-   "capability": "unprobed",
-   "entries": 611,
-   "extension": "zvert",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "levels.rpf!1644",
@@ -2812,26 +2630,24 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 18,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 64,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-3",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "mrf",
+   "extension_provenance": "native",
+   "entries": 443,
    "archive_count": 2,
    "archives": [
     "anim.rpf!43",
     "pack/story000/story000.rpf!84"
    ],
-   "capability": "unprobed",
-   "entries": 443,
-   "extension": "mrf",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "anim.rpf!43",
@@ -2869,14 +2685,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-3",
-   "structure": "unknown",
-   "transform": false,
-   "type": 64,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 66,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-3",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "gfx",
+   "extension_provenance": "native",
+   "entries": 87,
    "archive_count": 7,
    "archives": [
     "data.rpf!1",
@@ -2887,13 +2708,6 @@
     "data.rpf!39",
     "data.rpf!6"
    ],
-   "capability": "unprobed",
-   "entries": 87,
-   "extension": "gfx",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "data.rpf!1",
@@ -2913,14 +2727,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-3",
-   "structure": "unknown",
-   "transform": false,
-   "type": 66,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 67,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zcd",
+   "extension_provenance": "native",
+   "entries": 62375,
    "archive_count": 383,
    "archives": [
     "anim.rpf!11",
@@ -2932,13 +2751,6 @@
     "anim.rpf!6",
     "anim.rpf!9"
    ],
-   "capability": "unprobed",
-   "entries": 62375,
-   "extension": "zcd",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "anim.rpf!5",
@@ -3048,25 +2860,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 67,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 67,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-4",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zcd",
+   "extension_provenance": "native",
+   "entries": 9,
    "archive_count": 1,
    "archives": [
     "levels.rpf!1719"
    ],
-   "capability": "unprobed",
-   "entries": 9,
-   "extension": "zcd",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "levels.rpf!1719",
@@ -3086,25 +2896,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-4",
-   "structure": "unknown",
-   "transform": false,
-   "type": 67,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 69,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zpmd",
+   "extension_provenance": "native",
+   "entries": 1,
    "archive_count": 1,
    "archives": [
     "anim.rpf!95"
    ],
-   "capability": "unprobed",
-   "entries": 1,
-   "extension": "zpmd",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "anim.rpf!95",
@@ -3112,14 +2920,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 69,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 70,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zpm",
+   "extension_provenance": "native",
+   "entries": 8443,
    "archive_count": 67,
    "archives": [
     "anim.rpf!0",
@@ -3131,13 +2944,6 @@
     "anim.rpf!7",
     "anim.rpf!8"
    ],
-   "capability": "unprobed",
-   "entries": 8443,
-   "extension": "zpm",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "anim.rpf!0",
@@ -3175,14 +2981,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 70,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 72,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zpt",
+   "extension_provenance": "native",
+   "entries": 226,
    "archive_count": 4,
    "archives": [
     "data.rpf!29",
@@ -3190,13 +3001,6 @@
     "pack/story000/story000.rpf!295",
     "pack/story000_restofworld/story000_restofworld.rpf!12"
    ],
-   "capability": "unprobed",
-   "entries": 226,
-   "extension": "zpt",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "data.rpf!29",
@@ -3246,14 +3050,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 72,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 73,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zmap",
+   "extension_provenance": "native",
+   "entries": 161985,
    "archive_count": 312,
    "archives": [
     "levels.rpf!19",
@@ -3265,13 +3074,6 @@
     "levels.rpf!51",
     "levels.rpf!61"
    ],
-   "capability": "unprobed",
-   "entries": 161985,
-   "extension": "zmap",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "levels.rpf!19",
@@ -3327,14 +3129,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 73,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 73,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-4",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zmap",
+   "extension_provenance": "native",
+   "entries": 4087,
    "archive_count": 4,
    "archives": [
     "levels.rpf!1029",
@@ -3342,13 +3149,6 @@
     "levels.rpf!772",
     "levels.rpf!927"
    ],
-   "capability": "unprobed",
-   "entries": 4087,
-   "extension": "zmap",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "levels.rpf!772",
@@ -3368,14 +3168,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-4",
-   "structure": "unknown",
-   "transform": false,
-   "type": 73,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 74,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "ztyp",
+   "extension_provenance": "native",
+   "entries": 6135,
    "archive_count": 589,
    "archives": [
     "levels.rpf!0",
@@ -3387,13 +3192,6 @@
     "levels.rpf!3",
     "levels.rpf!7"
    ],
-   "capability": "unprobed",
-   "entries": 6135,
-   "extension": "ztyp",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "levels.rpf!0",
@@ -3467,26 +3265,24 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 74,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 74,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-4",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "ztyp",
+   "extension_provenance": "native",
+   "entries": 173,
    "archive_count": 2,
    "archives": [
     "levels.rpf!1029",
     "levels.rpf!1549"
    ],
-   "capability": "unprobed",
-   "entries": 173,
-   "extension": "ztyp",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "levels.rpf!1029",
@@ -3506,25 +3302,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-4",
-   "structure": "unknown",
-   "transform": false,
-   "type": 74,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 77,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zjd",
+   "extension_provenance": "native",
+   "entries": 3,
    "archive_count": 1,
    "archives": [
     "anim.rpf!200"
    ],
-   "capability": "unprobed",
-   "entries": 3,
-   "extension": "zjd",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "anim.rpf!200",
@@ -3544,14 +3338,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 77,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 78,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zad",
+   "extension_provenance": "native",
+   "entries": 25608,
    "archive_count": 131,
    "archives": [
     "pack/story000/story000.rpf!11",
@@ -3563,13 +3362,6 @@
     "pack/story000/story000.rpf!25",
     "pack/story000/story000.rpf!4"
    ],
-   "capability": "unprobed",
-   "entries": 25608,
-   "extension": "zad",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "pack/story000/story000.rpf!4",
@@ -3607,14 +3399,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 78,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 79,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "znv",
+   "extension_provenance": "native",
+   "entries": 27644,
    "archive_count": 12,
    "archives": [
     "navmeshes.rpf!0",
@@ -3626,13 +3423,6 @@
     "navmeshes.rpf!3",
     "navmeshes.rpf!6"
    ],
-   "capability": "unprobed",
-   "entries": 27644,
-   "extension": "znv",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "navmeshes.rpf!0",
@@ -3652,25 +3442,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 79,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 86,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zfd",
+   "extension_provenance": "native",
+   "entries": 11,
    "archive_count": 1,
    "archives": [
     "anim.rpf!99"
    ],
-   "capability": "unprobed",
-   "entries": 11,
-   "extension": "zfd",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "anim.rpf!99",
@@ -3690,14 +3478,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 86,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 87,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zas",
+   "extension_provenance": "native",
+   "entries": 15067,
    "archive_count": 185,
    "archives": [
     "anim.rpf!1",
@@ -3709,13 +3502,6 @@
     "anim.rpf!56",
     "anim.rpf!57"
    ],
-   "capability": "unprobed",
-   "entries": 15067,
-   "extension": "zas",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "anim.rpf!1",
@@ -3771,14 +3557,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 87,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 88,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zsm",
+   "extension_provenance": "native",
+   "entries": 40019,
    "archive_count": 5,
    "archives": [
     "pack/core_restofworld/core_restofworld.rpf!7",
@@ -3787,13 +3578,6 @@
     "packs.rpf!23",
     "packs.rpf!50"
    ],
-   "capability": "unprobed",
-   "entries": 40019,
-   "extension": "zsm",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "pack/core_restofworld/core_restofworld.rpf!7",
@@ -3849,26 +3633,24 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 88,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 89,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": true,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zscript",
+   "extension_provenance": "native",
+   "entries": 746,
    "archive_count": 2,
    "archives": [
     "pack/story000/story000_script.rpf!1",
     "script.rpf!0"
    ],
-   "capability": "unprobed",
-   "entries": 746,
-   "extension": "zscript",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "pack/story000/story000_script.rpf!1",
@@ -3894,25 +3676,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": true,
-   "type": 89,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 93,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-3",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zfc",
+   "extension_provenance": "native",
+   "entries": 211,
    "archive_count": 1,
    "archives": [
     "packs.rpf!1"
    ],
-   "capability": "unprobed",
-   "entries": 211,
-   "extension": "zfc",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "packs.rpf!1",
@@ -3932,25 +3712,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-3",
-   "structure": "unknown",
-   "transform": false,
-   "type": 93,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 94,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-3",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zlfc",
+   "extension_provenance": "native",
+   "entries": 80,
    "archive_count": 1,
    "archives": [
     "packs.rpf!1"
    ],
-   "capability": "unprobed",
-   "entries": 80,
-   "extension": "zlfc",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "packs.rpf!1",
@@ -3970,26 +3748,24 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-3",
-   "structure": "unknown",
-   "transform": false,
-   "type": 94,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 95,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zcg",
+   "extension_provenance": "native",
+   "entries": 518,
    "archive_count": 2,
    "archives": [
     "packs.rpf!0",
     "packs.rpf!40"
    ],
-   "capability": "unprobed",
-   "entries": 518,
-   "extension": "zcg",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "packs.rpf!0",
@@ -4009,25 +3785,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 95,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 96,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-3",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zasd",
+   "extension_provenance": "native",
+   "entries": 1,
    "archive_count": 1,
    "archives": [
     "script.rpf!0"
    ],
-   "capability": "unprobed",
-   "entries": 1,
-   "extension": "zasd",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "script.rpf!0",
@@ -4035,25 +3809,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-3",
-   "structure": "unknown",
-   "transform": false,
-   "type": 96,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 99,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zcps",
+   "extension_provenance": "native",
+   "entries": 98,
    "archive_count": 1,
    "archives": [
     "packs.rpf!56"
    ],
-   "capability": "unprobed",
-   "entries": 98,
-   "extension": "zcps",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "packs.rpf!56",
@@ -4073,14 +3845,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 99,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 100,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zsp",
+   "extension_provenance": "native",
+   "entries": 27482,
    "archive_count": 11,
    "archives": [
     "navmeshes.rpf!1",
@@ -4092,13 +3869,6 @@
     "navmeshes.rpf!7",
     "navmeshes.rpf!8"
    ],
-   "capability": "unprobed",
-   "entries": 27482,
-   "extension": "zsp",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "navmeshes.rpf!1",
@@ -4118,25 +3888,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 100,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 101,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "ztsl",
+   "extension_provenance": "native",
+   "entries": 5,
    "archive_count": 1,
    "archives": [
     "packs.rpf!36"
    ],
-   "capability": "unprobed",
-   "entries": 5,
-   "extension": "ztsl",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "packs.rpf!36",
@@ -4156,14 +3924,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 101,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 102,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zmmd",
+   "extension_provenance": "native",
+   "entries": 142,
    "archive_count": 13,
    "archives": [
     "anim.rpf!28",
@@ -4175,13 +3948,6 @@
     "anim.rpf!81",
     "anim.rpf!82"
    ],
-   "capability": "unprobed",
-   "entries": 142,
-   "extension": "zmmd",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "anim.rpf!3",
@@ -4201,14 +3967,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 102,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 103,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zfid",
+   "extension_provenance": "native",
+   "entries": 6762,
    "archive_count": 17,
    "archives": [
     "pack/core_restofworld/core_restofworld.rpf!2",
@@ -4220,13 +3991,6 @@
     "packs.rpf!33",
     "packs.rpf!35"
    ],
-   "capability": "unprobed",
-   "entries": 6762,
-   "extension": "zfid",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "pack/core_restofworld/core_restofworld.rpf!2",
@@ -4264,25 +4028,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 103,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 104,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-3",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zmsk",
+   "extension_provenance": "native",
+   "entries": 1476,
    "archive_count": 1,
    "archives": [
     "levels.rpf!69"
    ],
-   "capability": "unprobed",
-   "entries": 1476,
-   "extension": "zmsk",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "levels.rpf!69",
@@ -4302,25 +4064,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-3",
-   "structure": "unknown",
-   "transform": false,
-   "type": 104,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 105,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-3",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zhdat",
+   "extension_provenance": "native",
+   "entries": 1476,
    "archive_count": 1,
    "archives": [
     "levels.rpf!1237"
    ],
-   "capability": "unprobed",
-   "entries": 1476,
-   "extension": "zhdat",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "levels.rpf!1237",
@@ -4340,14 +4100,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-3",
-   "structure": "unknown",
-   "transform": false,
-   "type": 105,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 108,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zascd",
+   "extension_provenance": "native",
+   "entries": 32878,
    "archive_count": 4,
    "archives": [
     "anim.rpf!26",
@@ -4355,13 +4120,6 @@
     "pack/story000/story000.rpf!142",
     "pack/story000_restofworld/story000_restofworld.rpf!4"
    ],
-   "capability": "unprobed",
-   "entries": 32878,
-   "extension": "zascd",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "anim.rpf!26",
@@ -4417,14 +4175,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 108,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 109,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zrd",
+   "extension_provenance": "native",
+   "entries": 4,
    "archive_count": 4,
    "archives": [
     "anim.rpf!12",
@@ -4432,13 +4195,6 @@
     "anim.rpf!178",
     "anim.rpf!25"
    ],
-   "capability": "unprobed",
-   "entries": 4,
-   "extension": "zrd",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "anim.rpf!12",
@@ -4458,14 +4214,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 109,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 110,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zsmam",
+   "extension_provenance": "native",
+   "entries": 5,
    "archive_count": 5,
    "archives": [
     "pack/core_restofworld/core_restofworld.rpf!3",
@@ -4474,13 +4235,6 @@
     "packs.rpf!4",
     "packs.rpf!5"
    ],
-   "capability": "unprobed",
-   "entries": 5,
-   "extension": "zsmam",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "pack/core_restofworld/core_restofworld.rpf!3",
@@ -4512,14 +4266,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 110,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 111,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zldbmt",
+   "extension_provenance": "native",
+   "entries": 30511,
    "archive_count": 39,
    "archives": [
     "data.rpf!11",
@@ -4531,13 +4290,6 @@
     "data.rpf!4",
     "data.rpf!5"
    ],
-   "capability": "unprobed",
-   "entries": 30511,
-   "extension": "zldbmt",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "data.rpf!2",
@@ -4593,25 +4345,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 111,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 113,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zkit",
+   "extension_provenance": "native",
+   "entries": 2715,
    "archive_count": 1,
    "archives": [
     "packs.rpf!55"
    ],
-   "capability": "unprobed",
-   "entries": 2715,
-   "extension": "zkit",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "packs.rpf!55",
@@ -4631,26 +4381,24 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 113,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 114,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zcgc",
+   "extension_provenance": "native",
+   "entries": 518,
    "archive_count": 2,
    "archives": [
     "packs.rpf!0",
     "packs.rpf!40"
    ],
-   "capability": "unprobed",
-   "entries": 518,
-   "extension": "zcgc",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "packs.rpf!0",
@@ -4670,14 +4418,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 114,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 115,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-2",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "zcov",
+   "extension_provenance": "native",
+   "entries": 8415,
    "archive_count": 4,
    "archives": [
     "navmeshes.rpf!11",
@@ -4685,13 +4438,6 @@
     "navmeshes.rpf!23",
     "navmeshes.rpf!9"
    ],
-   "capability": "unprobed",
-   "entries": 8415,
-   "extension": "zcov",
-   "extension_provenance": "native",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "navmeshes.rpf!9",
@@ -4711,14 +4457,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-2",
-   "structure": "unknown",
-   "transform": false,
-   "type": 115,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 255,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "stored",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "-",
+   "extension_provenance": "unresolved",
+   "entries": 72475,
    "archive_count": 127,
    "archives": [
     "audio.rpf!0",
@@ -4730,13 +4481,6 @@
     "audio.rpf!6",
     "audio.rpf!7"
    ],
-   "capability": "unprobed",
-   "entries": 72475,
-   "extension": "-",
-   "extension_provenance": "unresolved",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "audio.rpf!0",
@@ -4858,14 +4602,19 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "stored",
-   "structure": "unknown",
-   "transform": false,
-   "type": 255,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 255,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-3",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "-",
+   "extension_provenance": "unresolved",
+   "entries": 441,
    "archive_count": 46,
    "archives": [
     "audio.rpf!14",
@@ -4877,13 +4626,6 @@
     "pack/core_bvh4/core_bvh4.rpf!144",
     "pack/core_bvh4/core_bvh4.rpf!208"
    ],
-   "capability": "unprobed",
-   "entries": 441,
-   "extension": "-",
-   "extension_provenance": "unresolved",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "audio.rpf!14",
@@ -5029,26 +4771,24 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-3",
-   "structure": "unknown",
-   "transform": false,
-   "type": 255,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 255,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-3",
+   "transform": true,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "-",
+   "extension_provenance": "unresolved",
+   "entries": 151,
    "archive_count": 2,
    "archives": [
     "appdata0.rpf",
     "common.rpf"
    ],
-   "capability": "unprobed",
-   "entries": 151,
-   "extension": "-",
-   "extension_provenance": "unresolved",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "appdata0.rpf",
@@ -5080,25 +4820,23 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-3",
-   "structure": "unknown",
-   "transform": true,
-   "type": 255,
-   "variant": "not-read"
+   ]
   },
   {
+   "type": 255,
+   "identification": "none",
+   "variant": "not-read",
+   "storage": "chunked-4",
+   "transform": false,
+   "payload": "not-read",
+   "structure": "unknown",
+   "extension": "-",
+   "extension_provenance": "unresolved",
+   "entries": 1,
    "archive_count": 1,
    "archives": [
     "levels.rpf!1091"
    ],
-   "capability": "unprobed",
-   "entries": 1,
-   "extension": "-",
-   "extension_provenance": "unresolved",
-   "identification": "none",
-   "outcome": "not-probed",
-   "payload": "not-read",
    "samples": [
     {
      "archive": "levels.rpf!1091",
@@ -5106,12 +4844,7 @@
      "head": "",
      "size": null
     }
-   ],
-   "storage": "chunked-4",
-   "structure": "unknown",
-   "transform": false,
-   "type": 255,
-   "variant": "not-read"
+   ]
   }
  ],
  "rejections": null,

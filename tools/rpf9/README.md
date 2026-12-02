@@ -34,11 +34,15 @@ per-root lines. A type-0 row that the payload does not confirm as an archive is 
 failure: it is counted as a rejected candidate with a reason. `entry_matrix.py` writes
 `<NAME>.md` and `<NAME>.json` (default `entry-matrix`):
 one row per combination of entry type, identification, storage, transform, payload
-state, structure claim, extension, extension provenance and capability, with the number
-of entries, the archives it was seen in and samples that name the row and show the first
-bytes of its decoded head. The Markdown also carries every coverage count, the per-root
+state, structure claim, extension and extension provenance, with the number of entries,
+the archives it was seen in and samples that name the row and show the first bytes of
+its decoded head. The Markdown also carries every coverage count, the per-root
 breakdown and the property distributions, so a document quoting a figure quotes a
 machine-written one.
+
+Schema 3 publishes research fields only. It removes the application capability and
+terminal-outcome fields that schema 2 carried from the census input; the research
+fields and counts are unchanged.
 
 ### Progress and resumption
 

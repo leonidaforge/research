@@ -15,16 +15,9 @@ A plausible-looking format description without evidence will not be merged.
 
 ## Research findings and implementation findings
 
-A finding belongs in this repository only if it describes GTA VI: its data, its executable, its formats or its engine. A statement about our software is application documentation, even when the software operates on game data. The same rule applies to a reference to `leonida-forge`, `exporter` or `website`: the tool and its version, reproduction commands and measurement limits are allowed; module paths, class names, CLI design and feature support are not.
+Read [RESEARCH-POLICY.md](RESEARCH-POLICY.md#scope-and-ownership). A finding belongs here only if it describes the game. Exporter content mapping, application capability and website behavior belong to their own repositories.
 
-When a change covers both research and implementation, document each side in the repository that owns it and link across. Do not restate the other repository's description.
-
-If an existing finding is implementation-specific:
-
-1. Keep any game observation it contains.
-2. Move the implementation statement to the repository that owns it.
-3. Mark the ID retired in the evidence index with a pointer to its new home. Do not delete, reuse or renumber it.
-4. Update every reference that quoted it.
+If an existing finding is implementation-specific, keep its game observation, move the implementation statement, mark the ID retired in the evidence index with a pointer, and update every reference. Do not delete, reuse or renumber an ID.
 
 ## Corrections
 

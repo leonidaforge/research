@@ -4,13 +4,33 @@ This document sets the method and the publication limits for this repository. It
 
 ## Scope and ownership
 
-This repository publishes findings about GTA VI: its data, executable, formats and engine. It does not publish the design of our software.
+This section is the authoritative statement of what belongs in this repository and in its sibling repositories.
+
+| Repository | Owns |
+| ---------- | ---- |
+| `research` | General technical foundations of GTA VI and RAGE: binary layouts, containers, resource structures, serialization, compression, cryptography, hashing algorithms, executable behavior and engine mechanisms, and the evidence and reproducible experiments that establish them |
+| `leonida-forge` | Generic readers, writers, decoders, renderers, CLI and desktop functionality, implementation architecture, capabilities, limitations and tests |
+| `exporter` | Specific game content: file and archive locations, domain-specific metadata schemas, identifiers, field semantics and mappings, entity relationships, discovery and extraction rules, content counts, preview orchestration, export schemas and processing |
+| `website` | Import, persistence, APIs, publication, presentation, filtering and website-specific architecture |
+
+This repository publishes findings about the game. It does not publish the design of our software and it is not a game-content catalog.
 
 - A finding MUST describe the researched subject. A statement about the behaviour of a tool we wrote is application documentation and belongs to the repository that owns that tool.
+- Distinguish the generic serialization structure from the meaning and location of specific game-content fields. A 0DRP record layout belongs here; the identifiers and fields used to locate vehicle handling data belong in `exporter`. A generic skeleton record layout and a demonstrated transform mechanism belong here; specific vehicle bone names, hashes, asset associations and wheel positions belong in `exporter`.
+- Concrete content MAY remain here when it is necessary to prove, illustrate or reproduce a general technical finding. It MUST NOT turn the repository into a catalog of entities, and the authoritative domain mapping belongs in `exporter`.
 - A tool MAY be named, with its version, when it produced evidence. Reproduction commands and measurement limits are methodological. Module layout, class names, CLI design, caching, performance and feature support are not.
 - Research capability and application capability are separate subjects with separate owners. Neither implies the other: an unsupported application feature does not make a game format unknown, and a supported one does not make it understood.
-- Do not duplicate an authoritative description across repositories. State the fact once and link.
-- A superseded interpretation leaves the specification and is recorded in the subject's research history. A retired finding ID stays in the evidence index and is marked retired.
+- Do not duplicate an authoritative description across repositories. State the fact once and link. An exporter document links to the generic format specification instead of copying it.
+- When one assignment covers research and implementation, each repository documents only the side it owns and links to the other.
+- A superseded interpretation leaves the specification and is recorded in the subject's research history. A retired finding ID stays in the evidence index and is marked retired. IDs are never deleted, reused or renumbered.
+
+## Git and integration
+
+- Work on a dedicated branch in an isolated worktree. Do not edit another workstream's worktree.
+- Keep history linear. Merge commits are prohibited.
+- Never merge `main` into a feature branch; rebase onto it.
+- Integrate only by fast-forward after explicit maintainer approval. Do not push without approval.
+- Do not rewrite shared history or force-push without explicit authorization.
 
 ## Inputs
 

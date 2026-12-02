@@ -359,8 +359,34 @@ def read_output(path):
     return header, summary
 
 
+RESEARCH_FIELDS = (
+    'type',
+    'identification',
+    'variant',
+    'storage',
+    'transform',
+    'payload',
+    'structure',
+    'extension',
+    'extension_provenance',
+    'entries',
+    'archive_count',
+    'archives',
+    'samples',
+)
+
+
+def project(combination):
+    """The research fields of one census combination.
+
+    Application capability, its reason and the terminal outcome are produced by
+    the application. They are not research findings and are not published here.
+    """
+    return {name: combination[name] for name in RESEARCH_FIELDS if name in combination}
+
+
 def key(combination):
-    """Every reported property that separates one combination from another.
+    """Every published property that separates one combination from another.
 
     A combination that differs in any of these is a different finding and must
     not be merged into another one.
@@ -373,17 +399,14 @@ def key(combination):
         combination['transform'],
         combination['payload'],
         combination.get('structure'),
-        combination['capability'],
         combination['extension'],
         combination.get('extension_provenance'),
-        combination.get('outcome'),
     )
 
 
 def merge(summaries, failures, discovered):
     combinations = {}
     types = {}
-    outcomes = {}
     archives = 0
     entries = 0
     spooled = 0
@@ -399,8 +422,6 @@ def merge(summaries, failures, discovered):
             if name in ('roots_discovered', 'roots_opened'):
                 continue
             coverage[name] = coverage.get(name, 0) + value
-        for name, value in (summary.get('outcomes') or {}).items():
-            outcomes[name] = outcomes.get(name, 0) + value
         for item in summary['types']:
             existing = types.setdefault(
                 item['type'], {'type': item['type'], 'entries': 0, 'archives': 0}
@@ -413,7 +434,7 @@ def merge(summaries, failures, discovered):
             existing = combinations.get(key(combination))
             if existing is None:
                 combinations[key(combination)] = {
-                    **combination,
+                    **project(combination),
                     'archives': list(combination['archives']),
                     'samples': [dict(sample) for sample in combination['samples']],
                 }
@@ -457,7 +478,6 @@ def merge(summaries, failures, discovered):
         'types': [
             types[type_id] for type_id in sorted(types, key=lambda value: (value is None, value))
         ],
-        'outcomes': dict(sorted(outcomes.items())),
         'combinations': sorted(
             combinations.values(), key=lambda combination: -combination['entries']
         ),
@@ -472,9 +492,9 @@ def completion(merged, discovered):
     """Whether the merge is a census of the installation, and why not.
 
     Enumeration is what this decides. An entry whose payload decoded and matched
-    nothing is enumerated and has an outcome; an entry the run never reached is
-    not. A stopped scan, an unopened root, an archive that failed to open and
-    totals that disagree with each other all leave work undone.
+    nothing is enumerated; an entry the run never reached is not. A stopped
+    scan, an unopened root, an archive that failed to open and totals that
+    disagree with each other all leave work undone.
     """
     checks = {
         'roots_discovered': discovered,
@@ -509,9 +529,8 @@ def reconciles(merged):
     entries = merged['entries']
     by_combination = sum(item['entries'] for item in merged['combinations'])
     by_type = sum(item['entries'] for item in merged['types'])
-    by_outcome = sum(merged['outcomes'].values())
     by_root = sum(item['entries'] for item in merged['roots_detail'])
-    return entries == by_combination == by_type == by_outcome == by_root
+    return entries == by_combination == by_type == by_root
 
 
 def main():

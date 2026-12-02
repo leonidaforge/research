@@ -26,7 +26,7 @@ logical size, which is the completion condition for a copy chunk in encoding 3.
 The chunk method bits were not read, so the copy method is **Probable**. See
 [chunk layout](../../containers/rpf9/payloads.md#chunk-layout-and-decoding).
 
-The native CLI extracts exactly the logical size. Two extractions produced the
+Extraction yields exactly the logical size. Two extractions produced the
 same 47 bytes and SHA-256.
 
 ## Header and records

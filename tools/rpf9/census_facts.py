@@ -55,10 +55,6 @@ def main():
     for name, value in sorted((summary.get('coverage') or {}).items()):
         print('coverage {} {:,}'.format(name, value))
 
-    section('outcome')
-    for name, entries in distribution(combinations, lambda item: item.get('outcome')):
-        print('{} {:,}'.format(name, entries))
-
     section('identification')
     for name, entries in distribution(
         combinations, lambda item: item['identification'].split(':', 1)[0]
@@ -72,10 +68,6 @@ def main():
         if item['identification'].startswith('format:')
         else None,
     ):
-        print('{} {:,}'.format(name, entries))
-
-    section('capability')
-    for name, entries in distribution(combinations, lambda item: item['capability']):
         print('{} {:,}'.format(name, entries))
 
     section('extension provenance')

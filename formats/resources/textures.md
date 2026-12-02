@@ -19,7 +19,7 @@ iteration, not a recovered symbol. Findings are cited as `RES-F36` and listed in
 The positive sample is every type-5 row of the 25 nested archives below: 1,440
 resources, 5,484 records. The rows are type-0 rows of
 `<GAME_ROOT>/textures.rpf` and `<GAME_ROOT>/data.rpf`. The selection rule is the
-local CLI type ID 5 inside those nested archives. The counts and digests are in
+local row type ID 5 inside those nested archives. The counts and digests are in
 [Sample locators](../../evidence/resources/INDEX.md#texture-dictionary-sample).
 
 The negative sample is 469 rows of other local type IDs in the same nested
@@ -346,9 +346,8 @@ boundary. This is a page-reconstruction observation, not a dictionary field.
 These are image-consistency observations. They support BC3 for format 77 and
 BC7 for format 98 in native dictionaries; they do not establish either codec
 from engine code. The mapping remains **Probable**. The sampled records carry
-no stored names, so the viewer's `Texture N` labels are synthesized. They are
-not registered as a numbered finding; the row indices, counts and image checks
-are the evidence.
+no stored names, so any display label is synthesized and no original name is
+established. The row indices, counts and image checks are the evidence.
 
 Format 78 is a 16-byte block format. A sampled 512 x 128 record decoded as BC3
 to a coherent ornament strip on a white background, and its 98,304-byte

@@ -107,7 +107,7 @@ class MergeTest(unittest.TestCase):
         # A run that stopped early is not complete, and says why.
         self.assertFalse(merged['complete'])
         self.assertEqual(merged['completion']['reasons'], ['stopped_scans'])
-        self.assertEqual(merged['outcomes'], {'identified': 7})
+        self.assertNotIn('outcomes', merged)
         self.assertTrue(merged['completion']['checks']['reconciles'])
 
     def test_totals_that_disagree_make_the_run_incomplete(self):
@@ -139,9 +139,8 @@ class MergeTest(unittest.TestCase):
         )
         merged = census_all.merge([first], [], 1)
         self.assertTrue(merged['complete'])
-        self.assertEqual(
-            merged['outcomes'], {'undecodable': 1, 'blocked': 1}
-        )
+        self.assertNotIn('outcomes', merged)
+        self.assertEqual(len(merged['combinations']), 2)
 
     def test_a_metadata_pass_is_not_blocked_it_is_not_probed(self):
         first = summary(
@@ -152,7 +151,7 @@ class MergeTest(unittest.TestCase):
             ],
         )
         merged = census_all.merge([first], [], 1)
-        self.assertEqual(merged['outcomes'], {'not-probed': 2})
+        self.assertNotIn('outcomes', merged)
         self.assertTrue(merged['complete'])
 
     def test_exact_archive_counts_exceed_the_representative_list(self):
@@ -516,21 +515,33 @@ class MatrixTest(unittest.TestCase):
         row = [item for item in document['type_summary'] if item['type'] == 5][0]
         self.assertEqual(row['archives'], 7)
 
-    def test_combinations_that_differ_in_outcome_stay_apart(self):
+    def test_capability_and_outcome_are_not_published(self):
         first = summary(
             'a.rpf',
             2,
             [
-                combination(255, 'none', 1, 'bytes', outcome='unresolved'),
-                combination(255, 'none', 1, 'bytes', outcome='identified'),
+                combination(255, 'none', 1, capability='bytes', outcome='unresolved'),
+                combination(255, 'none', 1, capability='text', outcome='identified'),
             ],
         )
         merged = census_all.merge([first], [], 1)
-        self.assertEqual(len(merged['combinations']), 2)
-        self.assertEqual(
-            sorted(item['outcome'] for item in merged['combinations']),
-            ['identified', 'unresolved'],
-        )
+        # The two rows differ only in application fields, so they are one
+        # research combination and their entries are preserved.
+        self.assertEqual(len(merged['combinations']), 1)
+        self.assertEqual(merged['combinations'][0]['entries'], 2)
+        self.assertNotIn('capability', merged['combinations'][0])
+        self.assertNotIn('outcome', merged['combinations'][0])
+        self.assertNotIn('outcomes', merged)
+
+        document = entry_matrix.json_document(merged, entry_matrix.rows(merged))
+        self.assertEqual(document['schema'], 'research.rpf9-entry-matrix/3')
+        self.assertNotIn('outcomes', document)
+        for item in document['combinations']:
+            self.assertNotIn('capability', item)
+            self.assertNotIn('outcome', item)
+        text = entry_matrix.document(merged, entry_matrix.rows(merged))
+        self.assertNotIn('| Capability |', text)
+        self.assertNotIn('## Outcomes', text)
 
     def test_combinations_that_differ_in_provenance_stay_apart(self):
         first = summary(

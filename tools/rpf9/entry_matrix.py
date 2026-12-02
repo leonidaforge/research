@@ -15,6 +15,28 @@ import json
 import os
 import sys
 
+SCHEMA_ID = 'research.rpf9-entry-matrix/3'
+RESEARCH_FIELDS = (
+    'type',
+    'identification',
+    'variant',
+    'storage',
+    'transform',
+    'payload',
+    'structure',
+    'extension',
+    'extension_provenance',
+    'entries',
+    'archive_count',
+    'archives',
+    'samples',
+)
+
+
+def project(combination):
+    """Keep the research fields and drop application capability and outcome."""
+    return {name: combination[name] for name in RESEARCH_FIELDS if name in combination}
+
 
 def load(path):
     with io.open(path, encoding='utf-8') as handle:
@@ -41,8 +63,9 @@ def rows(summary):
 
 
 def json_document(summary, combinations):
+    combinations = [project(combination) for combination in combinations]
     return {
-        'schema': 'leonida-forge.rpf9-entry-matrix/2',
+        'schema': SCHEMA_ID,
         'census': summary['schema'],
         'archive_roots': summary.get('archive_roots') or [summary.get('root')],
         'roots_detail': summary.get('roots_detail'),
@@ -52,7 +75,6 @@ def json_document(summary, combinations):
         'complete': summary.get('complete'),
         'completion': summary.get('completion'),
         'coverage': summary.get('coverage'),
-        'outcomes': summary.get('outcomes'),
         'types': summary['types'],
         'type_summary': type_summary(combinations, summary),
         'combinations': combinations,
@@ -105,24 +127,6 @@ def completion_table(summary):
     ]
     for name in sorted(checks):
         lines.append('| {} | {} |'.format(name, cell(checks[name])))
-    lines.append('')
-    return lines
-
-
-def outcomes_table(summary):
-    outcomes = summary.get('outcomes') or {}
-    if not outcomes:
-        return []
-    lines = [
-        '## Outcomes',
-        '',
-        'Every entry has exactly one, so the counts add up to the entry count.',
-        '',
-        '| Outcome | Entries |',
-        '| ------- | ------: |',
-    ]
-    for name, entries in sorted(outcomes.items(), key=lambda item: -item[1]):
-        lines.append('| {} | {} |'.format(cell(name), cell(entries)))
     lines.append('')
     return lines
 
@@ -194,7 +198,6 @@ def type_summary(combinations, summary=None):
                 'entries': 0,
                 'archives': 0,
                 'identifications': {},
-                'outcomes': {},
                 'declared': {},
                 'payload': {},
             },
@@ -202,7 +205,6 @@ def type_summary(combinations, summary=None):
         entries = combination['entries']
         row['entries'] += entries
         row['archives'] = max(row['archives'], combination.get('archive_count') or 0)
-        tally(row['outcomes'], combination.get('outcome'), entries)
         provenance = combination.get('extension_provenance')
         extension = combination['extension']
         if provenance == 'native' and extension != '-':
@@ -226,8 +228,8 @@ def type_table(combinations, summary=None):
         '`from payload` is an extension the bytes themselves established. `archives` is the',
         'exact number of archives that hold an entry of the type.',
         '',
-        '| Type | Entries | Archives | Declared | From payload | Outcomes |',
-        '| ---- | ------: | -------: | -------- | ------------ | -------- |',
+        '| Type | Entries | Archives | Declared | From payload |',
+        '| ---- | ------: | -------: | -------- | ------------ |',
     ]
     for row in rows:
         declared = ', '.join(
@@ -238,18 +240,13 @@ def type_table(combinations, summary=None):
             '`{}` {}'.format(name, cell(entries))
             for name, entries in sorted(row['payload'].items())
         )
-        outcomes = ', '.join(
-            '{} {}'.format(name, cell(entries))
-            for name, entries in sorted(row['outcomes'].items())
-        )
         lines.append(
-            '| {} | {} | {} | {} | {} | {} |'.format(
+            '| {} | {} | {} | {} | {} |'.format(
                 cell(row['type']),
                 cell(row['entries']),
                 cell(row['archives']),
                 declared or '-',
                 payload or '-',
-                outcomes or '-',
             )
         )
     lines.append('')
@@ -260,8 +257,6 @@ def distribution_tables(combinations):
     tables = (
         ('Identification kind', lambda item: kind(item['identification'])),
         ('Format', lambda item: item['identification']),
-        ('Capability', lambda item: item['capability']),
-        ('Outcome', lambda item: item.get('outcome')),
         ('Extension', lambda item: item['extension']),
         ('Extension provenance', lambda item: item.get('extension_provenance')),
         ('Structure claim', lambda item: item.get('structure')),
@@ -287,12 +282,12 @@ def distribution_tables(combinations):
 
 def table(combinations):
     lines = [
-        '| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |',
-        '| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |',
+        '| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |',
+        '| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |',
     ]
     for combination in combinations:
         lines.append(
-            '| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |'.format(
+            '| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |'.format(
                 cell(combination['type']),
                 cell(combination['identification']),
                 cell(combination.get('variant')),
@@ -300,7 +295,6 @@ def table(combinations):
                 'yes' if combination['transform'] else 'no',
                 cell(combination['payload']),
                 cell(combination.get('structure')),
-                cell(combination['capability']),
                 cell(combination['extension']),
                 combination['entries'],
                 combination.get('archive_count', '-'),
@@ -341,8 +335,7 @@ def document(summary, combinations, title='RPF9 entry matrix'):
         'normalised shape of that head, the storage shape, whether the payload',
         'transform applies, whether the payload decoded, whether the structure was',
         'validated, the extension the classification allowed and where that',
-        'extension came from. A capability column, when present, is application',
-        'output recorded for the application and is not a research claim.',
+        'extension came from. Schema 3 publishes research fields only.',
         '',
         '## Coverage',
         '',
@@ -369,7 +362,6 @@ def document(summary, combinations, title='RPF9 entry matrix'):
     )
     parts.extend(roots_table(summary))
     parts.extend(completion_table(summary))
-    parts.extend(outcomes_table(summary))
     parts.extend(type_table(combinations, summary))
     parts.extend(distribution_tables(combinations))
     parts.extend(

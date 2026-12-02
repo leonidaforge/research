@@ -6,7 +6,7 @@ describes the whole population that the inventory reached, not a sample: 8,209
 rows that carry local type ID 4 in 53 extracted nested archives. Every one of
 them was read and every one has the structure below.
 
-The type ID is a local CLI assignment, not a format identity. The label
+The type ID is a local row label, not a format identity. The label
 "drawable dictionary" is the subject name used by this iteration. The rows come
 from the Scarlett build
 [e95020b2](../../../builds/gta-vi/scarlett-e95020b2/README.md).

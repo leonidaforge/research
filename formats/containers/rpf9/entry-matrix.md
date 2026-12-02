@@ -6,8 +6,7 @@ the table of contents, the identification made from the decoded head, a
 normalised shape of that head, the storage shape, whether the payload
 transform applies, whether the payload decoded, whether the structure was
 validated, the extension the classification allowed and where that
-extension came from. A capability column, when present, is application
-output recorded for the application and is not a research claim.
+extension came from. Schema 3 publishes research fields only.
 
 ## Coverage
 
@@ -69,70 +68,60 @@ discovered root and no stopped scan is a count of the installation.
 | reasons | none |
 | pending traversal | - |
 
-## Outcomes
-
-Every entry has exactly one, so the counts add up to the entry count.
-
-| Outcome | Entries |
-| ------- | ------: |
-| partially-identified | 1,158,361 |
-| identified | 93,631 |
-| unresolved | 3,047 |
-
 ## Type summary
 
 Sorted by type id. `declared` is the extension the engine registers for the type;
 `from payload` is an extension the bytes themselves established. `archives` is the
 exact number of archives that hold an entry of the type.
 
-| Type | Entries | Archives | Declared | From payload | Outcomes |
-| ---- | ------: | -------: | -------- | ------------ | -------- |
-| 0 | 4,351 | 17 | `rpf` 4,351 | - | partially-identified 4,351 |
-| 2 | 167,897 | 1,289 | `zdr` 167,897 | - | partially-identified 167,897 |
-| 3 | 55,488 | 265 | `zft` 55,488 | - | partially-identified 55,488 |
-| 4 | 48,584 | 179 | `zdd` 48,584 | - | partially-identified 48,584 |
-| 5 | 2,612 | 33 | `ztd` 2,612 | - | partially-identified 2,612 |
-| 6 | 92,199 | 970 | `zbn` 92,199 | - | partially-identified 92,199 |
-| 11 | 48,612 | 422 | `zmt` 48,612 | - | identified 20,284, partially-identified 28,328 |
-| 14 | 2 | 2 | `zdatb` 2 | - | unresolved 2 |
-| 15 | 250,434 | 1,204 | `zbdr` 250,434 | - | partially-identified 250,434 |
-| 16 | 22,382 | 132 | `zbdd` 22,382 | - | partially-identified 22,382 |
-| 17 | 22,440 | 263 | `zbft` 22,440 | - | partially-identified 22,440 |
-| 18 | 611 | 2 | `zvert` 611 | - | partially-identified 611 |
-| 64 | 443 | 2 | `mrf` 443 | - | partially-identified 443 |
-| 66 | 87 | 7 | `gfx` 87 | - | identified 87 |
-| 67 | 62,384 | 384 | `zcd` 62,384 | - | partially-identified 62,384 |
-| 69 | 1 | 1 | `zpmd` 1 | - | partially-identified 1 |
-| 70 | 8,443 | 67 | `zpm` 8,443 | - | partially-identified 8,443 |
-| 72 | 226 | 4 | `zpt` 226 | - | partially-identified 226 |
-| 73 | 166,072 | 316 | `zmap` 166,072 | - | partially-identified 166,072 |
-| 74 | 6,308 | 591 | `ztyp` 6,308 | - | partially-identified 6,308 |
-| 77 | 3 | 1 | `zjd` 3 | - | partially-identified 3 |
-| 78 | 25,608 | 131 | `zad` 25,608 | - | partially-identified 25,608 |
-| 79 | 27,644 | 12 | `znv` 27,644 | - | partially-identified 27,644 |
-| 86 | 11 | 1 | `zfd` 11 | - | partially-identified 11 |
-| 87 | 15,067 | 185 | `zas` 15,067 | - | partially-identified 15,067 |
-| 88 | 40,019 | 5 | `zsm` 40,019 | - | partially-identified 40,019 |
-| 89 | 746 | 2 | `zscript` 746 | - | partially-identified 746 |
-| 93 | 211 | 1 | `zfc` 211 | - | identified 211 |
-| 94 | 80 | 1 | `zlfc` 80 | - | identified 80 |
-| 95 | 518 | 2 | `zcg` 518 | - | partially-identified 518 |
-| 96 | 1 | 1 | `zasd` 1 | - | unresolved 1 |
-| 99 | 98 | 1 | `zcps` 98 | - | partially-identified 98 |
-| 100 | 27,482 | 11 | `zsp` 27,482 | - | partially-identified 27,482 |
-| 101 | 5 | 1 | `ztsl` 5 | - | partially-identified 5 |
-| 102 | 142 | 13 | `zmmd` 142 | - | partially-identified 142 |
-| 103 | 6,762 | 17 | `zfid` 6,762 | - | partially-identified 6,762 |
-| 104 | 1,476 | 1 | `zmsk` 1,476 | - | unresolved 1,476 |
-| 105 | 1,476 | 1 | `zhdat` 1,476 | - | unresolved 1,476 |
-| 108 | 32,878 | 4 | `zascd` 32,878 | - | partially-identified 32,878 |
-| 109 | 4 | 4 | `zrd` 4 | - | partially-identified 4 |
-| 110 | 5 | 5 | `zsmam` 5 | - | partially-identified 5 |
-| 111 | 30,511 | 39 | `zldbmt` 30,511 | - | partially-identified 30,511 |
-| 113 | 2,715 | 1 | `zkit` 2,715 | - | partially-identified 2,715 |
-| 114 | 518 | 2 | `zcgc` 518 | - | partially-identified 518 |
-| 115 | 8,415 | 4 | `zcov` 8,415 | - | partially-identified 8,415 |
-| 255 | 73,068 | 171 | - | `xml` 489 | identified 72,969, partially-identified 7, unresolved 92 |
+| Type | Entries | Archives | Declared | From payload |
+| ---- | ------: | -------: | -------- | ------------ |
+| 0 | 4,351 | 17 | `rpf` 4,351 | - |
+| 2 | 167,897 | 1,289 | `zdr` 167,897 | - |
+| 3 | 55,488 | 265 | `zft` 55,488 | - |
+| 4 | 48,584 | 179 | `zdd` 48,584 | - |
+| 5 | 2,612 | 33 | `ztd` 2,612 | - |
+| 6 | 92,199 | 970 | `zbn` 92,199 | - |
+| 11 | 48,612 | 422 | `zmt` 48,612 | - |
+| 14 | 2 | 2 | `zdatb` 2 | - |
+| 15 | 250,434 | 1,204 | `zbdr` 250,434 | - |
+| 16 | 22,382 | 132 | `zbdd` 22,382 | - |
+| 17 | 22,440 | 263 | `zbft` 22,440 | - |
+| 18 | 611 | 2 | `zvert` 611 | - |
+| 64 | 443 | 2 | `mrf` 443 | - |
+| 66 | 87 | 7 | `gfx` 87 | - |
+| 67 | 62,384 | 384 | `zcd` 62,384 | - |
+| 69 | 1 | 1 | `zpmd` 1 | - |
+| 70 | 8,443 | 67 | `zpm` 8,443 | - |
+| 72 | 226 | 4 | `zpt` 226 | - |
+| 73 | 166,072 | 316 | `zmap` 166,072 | - |
+| 74 | 6,308 | 591 | `ztyp` 6,308 | - |
+| 77 | 3 | 1 | `zjd` 3 | - |
+| 78 | 25,608 | 131 | `zad` 25,608 | - |
+| 79 | 27,644 | 12 | `znv` 27,644 | - |
+| 86 | 11 | 1 | `zfd` 11 | - |
+| 87 | 15,067 | 185 | `zas` 15,067 | - |
+| 88 | 40,019 | 5 | `zsm` 40,019 | - |
+| 89 | 746 | 2 | `zscript` 746 | - |
+| 93 | 211 | 1 | `zfc` 211 | - |
+| 94 | 80 | 1 | `zlfc` 80 | - |
+| 95 | 518 | 2 | `zcg` 518 | - |
+| 96 | 1 | 1 | `zasd` 1 | - |
+| 99 | 98 | 1 | `zcps` 98 | - |
+| 100 | 27,482 | 11 | `zsp` 27,482 | - |
+| 101 | 5 | 1 | `ztsl` 5 | - |
+| 102 | 142 | 13 | `zmmd` 142 | - |
+| 103 | 6,762 | 17 | `zfid` 6,762 | - |
+| 104 | 1,476 | 1 | `zmsk` 1,476 | - |
+| 105 | 1,476 | 1 | `zhdat` 1,476 | - |
+| 108 | 32,878 | 4 | `zascd` 32,878 | - |
+| 109 | 4 | 4 | `zrd` 4 | - |
+| 110 | 5 | 5 | `zsmam` 5 | - |
+| 111 | 30,511 | 39 | `zldbmt` 30,511 | - |
+| 113 | 2,715 | 1 | `zkit` 2,715 | - |
+| 114 | 518 | 2 | `zcgc` 518 | - |
+| 115 | 8,415 | 4 | `zcov` 8,415 | - |
+| 255 | 73,068 | 171 | - | `xml` 489 |
 
 ## Distributions
 
@@ -329,24 +318,6 @@ exact number of archives that hold an entry of the type.
 | xml:sPedDistractionModifiers | 1 |
 | xml:time_data | 1 |
 
-### Capability
-
-| Value | Entries |
-| ----- | ------: |
-| resource | 1,153,560 |
-| structural | 93,142 |
-| archive | 4,351 |
-| bytes | 3,495 |
-| text | 491 |
-
-### Outcome
-
-| Value | Entries |
-| ----- | ------: |
-| partially-identified | 1,158,361 |
-| identified | 93,631 |
-| unresolved | 3,047 |
-
 ### Extension
 
 | Value | Entries |
@@ -485,256 +456,256 @@ exact number of archives that hold an entry of the type.
 
 ## Every combination
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 0 | format:rpf9 | format:rpf9 | stored | no | decoded | probable | archive | rpf | 4351 | 17 |
-| 2 | resource:segment-5 | resource:s5:ptr:seg5+ptr:seg5 | chunked-2 | no | decoded | unknown | resource | zdr | 164701 | 1532 |
-| 2 | resource:segment-5 | resource:s5:ptr:seg5+ptr:seg5 | chunked-4 | no | decoded | unknown | resource | zdr | 3196 | 3 |
-| 3 | resource:segment-5 | resource:s5:ptr:seg5+ptr:seg5 | chunked-2 | no | decoded | unknown | resource | zft | 55488 | 320 |
-| 4 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | resource | zdd | 48328 | 178 |
-| 4 | resource:segment-5 | resource:s5:zero+small | chunked-4 | no | decoded | unknown | resource | zdd | 256 | 1 |
-| 5 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | resource | ztd | 2612 | 33 |
-| 6 | resource:segment-5 | resource:s5:small+zero | chunked-2 | no | decoded | unknown | resource | zbn | 90545 | 969 |
-| 6 | resource:segment-5 | resource:s5:small+zero | chunked-4 | no | decoded | unknown | resource | zbn | 1654 | 1 |
-| 11 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zmt | 28295 | 202 |
-| 11 | format:psin | format:psin | chunked-3 | no | decoded | verified | structural | zmt | 18294 | 282 |
-| 11 | format:rbf0 | format:rbf0 | chunked-3 | no | decoded | verified | structural | zmt | 1278 | 10 |
-| 11 | format:psin | format:psin | chunked-3 | yes | decoded | verified | structural | zmt | 437 | 10 |
-| 11 | format:rbf0 | format:rbf0 | raw-deflate | no | decoded | verified | structural | zmt | 156 | 1 |
-| 11 | format:rbf0 | format:rbf0 | chunked-3 | yes | decoded | verified | structural | zmt | 59 | 5 |
-| 11 | format:psin | format:psin | chunked-4 | no | decoded | verified | structural | zmt | 55 | 1 |
-| 11 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-4 | no | decoded | unknown | resource | zmt | 33 | 1 |
-| 11 | format:psin | format:psin | raw-deflate | yes | decoded | verified | structural | zmt | 4 | 4 |
-| 11 | format:psin | format:psin | raw-deflate | no | decoded | verified | structural | zmt | 1 | 1 |
-| 14 | none | binary:30030100 | chunked-3 | no | decoded | unknown | bytes | zdatb | 1 | 1 |
-| 14 | none | binary:58340400 | chunked-3 | yes | decoded | unknown | bytes | zdatb | 1 | 1 |
-| 15 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | resource | zbdr | 245666 | 1203 |
-| 15 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-4 | no | decoded | unknown | resource | zbdr | 4768 | 1 |
-| 16 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | resource | zbdd | 22126 | 131 |
-| 16 | resource:segment-5 | resource:s5:zero+small | chunked-4 | no | decoded | unknown | resource | zbdd | 256 | 1 |
-| 17 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | resource | zbft | 22440 | 263 |
-| 18 | resource:segment-5 | resource:s5:other+other | chunked-2 | no | decoded | unknown | resource | zvert | 611 | 4 |
-| 64 | signature:Observed("move") | signature:Observed("move") | chunked-3 | no | decoded | unknown | bytes | mrf | 443 | 2 |
-| 66 | format:gfx | format:gfx | chunked-3 | no | decoded | verified | structural | gfx | 87 | 7 |
-| 67 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | resource | zcd | 62375 | 383 |
-| 67 | resource:segment-5 | resource:s5:zero+zero | chunked-4 | no | decoded | unknown | resource | zcd | 9 | 1 |
-| 69 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | resource | zpmd | 1 | 1 |
-| 70 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | resource | zpm | 8443 | 67 |
-| 72 | resource:segment-5 | resource:s5:other+zero | chunked-2 | no | decoded | unknown | resource | zpt | 226 | 13 |
-| 73 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zmap | 161985 | 312 |
-| 73 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-4 | no | decoded | unknown | resource | zmap | 4087 | 4 |
-| 74 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | ztyp | 6135 | 589 |
-| 74 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-4 | no | decoded | unknown | resource | ztyp | 173 | 2 |
-| 77 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | resource | zjd | 3 | 1 |
-| 78 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | resource | zad | 25608 | 131 |
-| 79 | resource:segment-5 | resource:s5:small+zero | chunked-2 | no | decoded | unknown | resource | znv | 27644 | 12 |
-| 86 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | resource | zfd | 11 | 1 |
-| 87 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zas | 15067 | 185 |
-| 88 | resource:segment-5 | resource:s5:zero+other | chunked-2 | no | decoded | unknown | resource | zsm | 40019 | 10 |
-| 89 | resource:segment-5 | resource:s5:other+small | chunked-2 | yes | decoded | unknown | resource | zscript | 746 | 11 |
-| 93 | format:psin | format:psin | chunked-3 | no | decoded | verified | structural | zfc | 211 | 1 |
-| 94 | format:psin | format:psin | chunked-3 | no | decoded | verified | structural | zlfc | 80 | 1 |
-| 95 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | resource | zcg | 518 | 2 |
-| 96 | none | zeros | chunked-3 | no | decoded | unknown | bytes | zasd | 1 | 1 |
-| 99 | resource:segment-5 | resource:s5:other+small | chunked-2 | no | decoded | unknown | resource | zcps | 98 | 4 |
-| 100 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | resource | zsp | 27482 | 11 |
-| 101 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | ztsl | 5 | 1 |
-| 102 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | resource | zmmd | 142 | 13 |
-| 103 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zfid | 6762 | 17 |
-| 104 | none | binary:01000102 | chunked-3 | no | decoded | unknown | bytes | zmsk | 1476 | 1 |
-| 105 | none | binary:50414d48 | chunked-3 | no | decoded | unknown | bytes | zhdat | 1476 | 1 |
-| 108 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zascd | 32878 | 4 |
-| 109 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | resource | zrd | 4 | 4 |
-| 110 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | resource | zsmam | 5 | 5 |
-| 111 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zldbmt | 30511 | 39 |
-| 113 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zkit | 2715 | 1 |
-| 114 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zcgc | 518 | 3 |
-| 115 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zcov | 8415 | 4 |
-| 255 | format:adat | format:adat | stored | no | decoded | verified | structural | - | 71676 | 122 |
-| 255 | format:kb2 | format:kb2 | stored | no | decoded | verified | structural | - | 797 | 4 |
-| 255 | xml:CDataFileMgr__ContentChangeSetDef | xml:CDataFileMgr__ContentChangeSetDef | chunked-3 | no | decoded | verified | text | xml | 96 | 10 |
-| 255 | none | binary:12000000 | chunked-3 | no | decoded | unknown | bytes | - | 82 | 67 |
-| 255 | xml:timecycle_modifier_data | xml:timecycle_modifier_data | chunked-3 | no | decoded | verified | text | xml | 49 | 1 |
-| 255 | xml:rage__bgCrackType | xml:rage__bgCrackType | chunked-3 | yes | decoded | verified | text | xml | 36 | 1 |
-| 255 | xml:CVehiclePoints | xml:CVehiclePoints | chunked-3 | no | decoded | verified | text | xml | 32 | 1 |
-| 255 | xml:timecycle_keyframe_data | xml:timecycle_keyframe_data | chunked-3 | no | decoded | verified | text | xml | 27 | 1 |
-| 255 | xml:CTuningFile | xml:CTuningFile | chunked-3 | yes | decoded | verified | text | xml | 24 | 1 |
-| 255 | xml:CDataFileMgr__ContentChangeSetDef | xml:CDataFileMgr__ContentChangeSetDef | chunked-3 | yes | decoded | verified | text | xml | 21 | 1 |
-| 255 | xml:CDataFileMgr__ContentDef | xml:CDataFileMgr__ContentDef | chunked-3 | no | decoded | verified | text | xml | 11 | 10 |
-| 255 | xml:CTuningFile | xml:CTuningFile | chunked-3 | no | decoded | verified | text | xml | 10 | 1 |
-| 255 | xml:SSetupData | xml:SSetupData | chunked-3 | no | decoded | verified | text | xml | 10 | 10 |
-| 255 | none | text | chunked-3 | yes | decoded | unknown | bytes | - | 9 | 1 |
-| 255 | xml:WaveData | xml:WaveData | chunked-3 | yes | decoded | verified | text | xml | 6 | 1 |
-| 255 | format:edup | format:edup | chunked-3 | no | decoded | verified | structural | - | 5 | 5 |
-| 255 | xml:CDamageDataManager | xml:CDamageDataManager | chunked-3 | no | decoded | verified | text | xml | 5 | 1 |
-| 255 | xml:GridAtlasInfo | xml:GridAtlasInfo | chunked-3 | no | decoded | verified | text | xml | 4 | 1 |
-| 255 | xml:CCoverProcessorTuning | xml:CCoverProcessorTuning | chunked-3 | no | decoded | verified | text | xml | 3 | 1 |
-| 255 | format:psin | format:psin | chunked-3 | yes | decoded | verified | structural | - | 2 | 1 |
-| 255 | signature:Observed("mhiu") | signature:Observed("mhiu") | chunked-3 | no | decoded | unknown | bytes | - | 2 | 1 |
-| 255 | signature:Observed("sgd5") | signature:Observed("sgd5") | stored | no | decoded | unknown | bytes | - | 2 | 1 |
-| 255 | xml:CVehiclePerformanceMaps | xml:CVehiclePerformanceMaps | chunked-3 | no | decoded | verified | text | xml | 2 | 1 |
-| 255 | xml:ShoreWavePlacementData | xml:ShoreWavePlacementData | chunked-3 | no | decoded | verified | text | xml | 2 | 2 |
-| 255 | xml:VehicleControlsInfo | xml:VehicleControlsInfo | chunked-3 | yes | decoded | verified | text | xml | 2 | 1 |
-| 255 | xml:unvalidated | xml:unvalidated | chunked-3 | no | decoded | tentative | text | - | 2 | 1 |
-| 255 | none | text | chunked-4 | no | decoded | unknown | bytes | - | 1 | 1 |
-| 255 | signature:Observed("sps1") | signature:Observed("sps1") | chunked-3 | no | decoded | unknown | bytes | - | 1 | 1 |
-| 255 | xml:ActionCoordinator__ActionCoordinatorData | xml:ActionCoordinator__ActionCoordinatorData | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:BoatHullBlackList | xml:BoatHullBlackList | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CAimUpperBodyDataBlock | xml:CAimUpperBodyDataBlock | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CAnimSceneAttachSlotSetManager | xml:CAnimSceneAttachSlotSetManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CAnimalAnimationContexts | xml:CAnimalAnimationContexts | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CAnimalAttackBehaviours | xml:CAnimalAttackBehaviours | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CAttachmentSlotData | xml:CAttachmentSlotData | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CBaitingInfo | xml:CBaitingInfo | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CBodyAnimConstraintInfoStateSetManager | xml:CBodyAnimConstraintInfoStateSetManager | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CBreakableVehicleDoorLockManagerData | xml:CBreakableVehicleDoorLockManagerData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CClimbTuneMgr | xml:CClimbTuneMgr | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CCombatInfoMgr | xml:CCombatInfoMgr | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CContentsOfWeatherXmlFile | xml:CContentsOfWeatherXmlFile | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CConversationDictionary | xml:CConversationDictionary | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CConversationList | xml:CConversationList | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CDiscoverableCollection | xml:CDiscoverableCollection | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CDoorInteractionDataList | xml:CDoorInteractionDataList | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CDrivingStyleCollection | xml:CDrivingStyleCollection | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CDynamicScenarioManager | xml:CDynamicScenarioManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CEnergyConfigInfos | xml:CEnergyConfigInfos | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CEntityComponentLodManagerData | xml:CEntityComponentLodManagerData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CFallenSnowData | xml:CFallenSnowData | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CFiringPatternInfoManager | xml:CFiringPatternInfoManager | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CFleeDecisionMakerData | xml:CFleeDecisionMakerData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CFluidVesselManager | xml:CFluidVesselManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CGarageInitDataList | xml:CGarageInitDataList | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CGraphicsDefinitionsData | xml:CGraphicsDefinitionsData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CHazardNodes | xml:CHazardNodes | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CHeadbobConditionManager | xml:CHeadbobConditionManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CHealthConfigInfo | xml:CHealthConfigInfo | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CIdlePreferenceManager | xml:CIdlePreferenceManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CLadderMetadataManager | xml:CLadderMetadataManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CLadderRailsMetadataManager | xml:CLadderRailsMetadataManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CLassoDataManager | xml:CLassoDataManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CMissions | xml:CMissions | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CMoodConditionManager | xml:CMoodConditionManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CMovieQualityVariationMap | xml:CMovieQualityVariationMap | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CObjectComponentSetManager | xml:CObjectComponentSetManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPairedPedDataBlock | xml:CPairedPedDataBlock | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CParkingSplines | xml:CParkingSplines | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedAccuracyManager | xml:CPedAccuracyManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedArmourMetaData | xml:CPedArmourMetaData | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedBreathingTypes | xml:CPedBreathingTypes | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedComponentSetManager | xml:CPedComponentSetManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedDensityScoringConfigMap | xml:CPedDensityScoringConfigMap | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedFormationInfoManager | xml:CPedFormationInfoManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedHeadbobSettingsManager | xml:CPedHeadbobSettingsManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedInventoryLoadOutManager | xml:CPedInventoryLoadOutManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedMoodConditionTreesManager | xml:CPedMoodConditionTreesManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedMoodSettingsManager | xml:CPedMoodSettingsManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedMotivationInfoManager | xml:CPedMotivationInfoManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedScheduleInfoManager | xml:CPedScheduleInfoManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedSpeedDataBlock | xml:CPedSpeedDataBlock | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedTimeWarpSettingsManager | xml:CPedTimeWarpSettingsManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedVariationBodyTypeManager | xml:CPedVariationBodyTypeManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPersonaEnumValuesMap | xml:CPersonaEnumValuesMap | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPlayerDiscoverableDataCollection | xml:CPlayerDiscoverableDataCollection | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CProceduralInfo | xml:CProceduralInfo | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CScatteringTransmittance__FogVolumeListData | xml:CScatteringTransmittance__FogVolumeListData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CScenarioPropDataManager | xml:CScenarioPropDataManager | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CSceneTerrainAnalyzerMgrDataInstance | xml:CSceneTerrainAnalyzerMgrDataInstance | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CScenicViewManager | xml:CScenicViewManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CSearchPointOfInterestRuleSet | xml:CSearchPointOfInterestRuleSet | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CSnowTrackData | xml:CSnowTrackData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CStandardPosesManager | xml:CStandardPosesManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CTVPlaylistContainer | xml:CTVPlaylistContainer | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CTacticalAnalysisDistributionStore | xml:CTacticalAnalysisDistributionStore | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CTaskDataInfoManager | xml:CTaskDataInfoManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CTaskMoveLocalMovement__Tunables | xml:CTaskMoveLocalMovement__Tunables | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CTrainConfigs | xml:CTrainConfigs | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CTyreDataSet | xml:CTyreDataSet | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CUpperBodyIdleConditionManager | xml:CUpperBodyIdleConditionManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CUpperBodyIdleSettingsManager | xml:CUpperBodyIdleSettingsManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CVehicleAIHandlingEntry | xml:CVehicleAIHandlingEntry | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CVehicleBaseRatingsAndEstimatesMap | xml:CVehicleBaseRatingsAndEstimatesMap | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CVehicleBoneOffsetsArray | xml:CVehicleBoneOffsetsArray | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CVehicleComponentSetManager | xml:CVehicleComponentSetManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CVehicleDistantLightData | xml:CVehicleDistantLightData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CVehiclePointsMeta | xml:CVehiclePointsMeta | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CWeaponActionHashToIndexMappings | xml:CWeaponActionHashToIndexMappings | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Clock__Filter__Presets | xml:Clock__Filter__Presets | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Combat__GoalData__Store | xml:Combat__GoalData__Store | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Combat__Settings__ActionStore | xml:Combat__Settings__ActionStore | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Confront__StyleCollection | xml:Confront__StyleCollection | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CoverShadowTunables | xml:CoverShadowTunables | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CustomClouds | xml:CustomClouds | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:DiffractionProfiles | xml:DiffractionProfiles | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:EnvironmentalWaterDisturbManager | xml:EnvironmentalWaterDisturbManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:FogVolumeProfileList | xml:FogVolumeProfileList | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:GameShape__Data__LocationNameLoopkup | xml:GameShape__Data__LocationNameLoopkup | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:GameShape__Data__ManagerSettings | xml:GameShape__Data__ManagerSettings | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:GlintsProfiles | xml:GlintsProfiles | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:InteractionFoam_Tunables | xml:InteractionFoam_Tunables | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:InteriorGroups | xml:InteriorGroups | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:LUTColorblindnessVariationMap | xml:LUTColorblindnessVariationMap | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:LandingPageVideos | xml:LandingPageVideos | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:LightAnimationPresets | xml:LightAnimationPresets | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:LostTargetSearch__Tunables | xml:LostTargetSearch__Tunables | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:MainWaterTune | xml:MainWaterTune | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:MapState__Data__Templates | xml:MapState__Data__Templates | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:MaterialDataList | xml:MaterialDataList | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Mindset__CMindsetDictionary | xml:Mindset__CMindsetDictionary | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:ModelTagMappings | xml:ModelTagMappings | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:ModelTags | xml:ModelTags | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Modular__SM__AIBehaviour__LockControllerConfig | xml:Modular__SM__AIBehaviour__LockControllerConfig | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Modular__SM__AmbientCompanion__Profile__CBuddyMindsetProfileDictionary | xml:Modular__SM__AmbientCompanion__Profile__CBuddyMindsetProfileDictionary | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:OceanSimPresets | xml:OceanSimPresets | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:OceanWaveCalmingCurves | xml:OceanWaveCalmingCurves | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:PatchConstants | xml:PatchConstants | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:PathingStyleData | xml:PathingStyleData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:PedMotion__PedMotionData | xml:PedMotion__PedMotionData | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:PostFXSpline__Store | xml:PostFXSpline__Store | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:PromptInternal__PromptTunables | xml:PromptInternal__PromptTunables | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:RegionTintMap | xml:RegionTintMap | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Relationships__GroupsData | xml:Relationships__GroupsData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Respawn__MetaData | xml:Respawn__MetaData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:RumbleProfileList | xml:RumbleProfileList | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:SMandatoryPacksData | xml:SMandatoryPacksData | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:STPedMotionPredictionSetContainer | xml:STPedMotionPredictionSetContainer | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:STPedNavigationPredictiontPresetContainer | xml:STPedNavigationPredictiontPresetContainer | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:STS_Config | xml:STS_Config | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:SoftBoundTuningList | xml:SoftBoundTuningList | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:SpecialAbilityTagTargetsSettings | xml:SpecialAbilityTagTargetsSettings | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Sprinklers__RootData | xml:Sprinklers__RootData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:StudioConfigurationData | xml:StudioConfigurationData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Tactical__PointValidation__DataStore | xml:Tactical__PointValidation__DataStore | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:TargetScoring__ProfileDataStore_t_PedAccuracy__ScoringFactor__Enum | xml:TargetScoring__ProfileDataStore_t_PedAccuracy__ScoringFactor__Enum | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:TargetScoring__ProfileDataStore_t_PedTargetScoring__ScoringFactor__Enum | xml:TargetScoring__ProfileDataStore_t_PedTargetScoring__ScoringFactor__Enum | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:TextureGridInfo | xml:TextureGridInfo | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:TyreProfileList | xml:TyreProfileList | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:VehicleFragImpulseFunction | xml:VehicleFragImpulseFunction | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:WalkAndTalkProfileData | xml:WalkAndTalkProfileData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:WaterTessellationSettings__AllAllowancesAndThresholds | xml:WaterTessellationSettings__AllAllowancesAndThresholds | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:WeaponAnimations__ConfigData | xml:WeaponAnimations__ConfigData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:WeaponAnimations__FullbodyControllerData | xml:WeaponAnimations__FullbodyControllerData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Witnesses__Informations | xml:Witnesses__Informations | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:aiNavIMapGroupData | xml:aiNavIMapGroupData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:hrsSimTuneMgr | xml:hrsSimTuneMgr | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:naSpeechEventTypeBatchRequestParams | xml:naSpeechEventTypeBatchRequestParams | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:rage__MediaDecoderSettings | xml:rage__MediaDecoderSettings | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:rage__bgConfig | xml:rage__bgConfig | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:rage__crRetarget__SolversTunables | xml:rage__crRetarget__SolversTunables | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:rage__fragTuneStruct | xml:rage__fragTuneStruct | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:rage__fwRetargetCoordinatorConfig | xml:rage__fwRetargetCoordinatorConfig | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:rage__phMBS_MaterialParamsDatabase_Def | xml:rage__phMBS_MaterialParamsDatabase_Def | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:sCollisionEventScannerTuning | xml:sCollisionEventScannerTuning | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:sPedDamageModifiers | xml:sPedDamageModifiers | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:sPedDistractionModifiers | xml:sPedDistractionModifiers | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:time_data | xml:time_data | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 0 | format:rpf9 | format:rpf9 | stored | no | decoded | probable | rpf | 4351 | 17 |
+| 2 | resource:segment-5 | resource:s5:ptr:seg5+ptr:seg5 | chunked-2 | no | decoded | unknown | zdr | 164701 | 1532 |
+| 2 | resource:segment-5 | resource:s5:ptr:seg5+ptr:seg5 | chunked-4 | no | decoded | unknown | zdr | 3196 | 3 |
+| 3 | resource:segment-5 | resource:s5:ptr:seg5+ptr:seg5 | chunked-2 | no | decoded | unknown | zft | 55488 | 320 |
+| 4 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | zdd | 48328 | 178 |
+| 4 | resource:segment-5 | resource:s5:zero+small | chunked-4 | no | decoded | unknown | zdd | 256 | 1 |
+| 5 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | ztd | 2612 | 33 |
+| 6 | resource:segment-5 | resource:s5:small+zero | chunked-2 | no | decoded | unknown | zbn | 90545 | 969 |
+| 6 | resource:segment-5 | resource:s5:small+zero | chunked-4 | no | decoded | unknown | zbn | 1654 | 1 |
+| 11 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zmt | 28295 | 202 |
+| 11 | format:psin | format:psin | chunked-3 | no | decoded | verified | zmt | 18294 | 282 |
+| 11 | format:rbf0 | format:rbf0 | chunked-3 | no | decoded | verified | zmt | 1278 | 10 |
+| 11 | format:psin | format:psin | chunked-3 | yes | decoded | verified | zmt | 437 | 10 |
+| 11 | format:rbf0 | format:rbf0 | raw-deflate | no | decoded | verified | zmt | 156 | 1 |
+| 11 | format:rbf0 | format:rbf0 | chunked-3 | yes | decoded | verified | zmt | 59 | 5 |
+| 11 | format:psin | format:psin | chunked-4 | no | decoded | verified | zmt | 55 | 1 |
+| 11 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-4 | no | decoded | unknown | zmt | 33 | 1 |
+| 11 | format:psin | format:psin | raw-deflate | yes | decoded | verified | zmt | 4 | 4 |
+| 11 | format:psin | format:psin | raw-deflate | no | decoded | verified | zmt | 1 | 1 |
+| 14 | none | binary:30030100 | chunked-3 | no | decoded | unknown | zdatb | 1 | 1 |
+| 14 | none | binary:58340400 | chunked-3 | yes | decoded | unknown | zdatb | 1 | 1 |
+| 15 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | zbdr | 245666 | 1203 |
+| 15 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-4 | no | decoded | unknown | zbdr | 4768 | 1 |
+| 16 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | zbdd | 22126 | 131 |
+| 16 | resource:segment-5 | resource:s5:zero+small | chunked-4 | no | decoded | unknown | zbdd | 256 | 1 |
+| 17 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | zbft | 22440 | 263 |
+| 18 | resource:segment-5 | resource:s5:other+other | chunked-2 | no | decoded | unknown | zvert | 611 | 4 |
+| 64 | signature:Observed("move") | signature:Observed("move") | chunked-3 | no | decoded | unknown | mrf | 443 | 2 |
+| 66 | format:gfx | format:gfx | chunked-3 | no | decoded | verified | gfx | 87 | 7 |
+| 67 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | zcd | 62375 | 383 |
+| 67 | resource:segment-5 | resource:s5:zero+zero | chunked-4 | no | decoded | unknown | zcd | 9 | 1 |
+| 69 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | zpmd | 1 | 1 |
+| 70 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | zpm | 8443 | 67 |
+| 72 | resource:segment-5 | resource:s5:other+zero | chunked-2 | no | decoded | unknown | zpt | 226 | 13 |
+| 73 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zmap | 161985 | 312 |
+| 73 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-4 | no | decoded | unknown | zmap | 4087 | 4 |
+| 74 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | ztyp | 6135 | 589 |
+| 74 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-4 | no | decoded | unknown | ztyp | 173 | 2 |
+| 77 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | zjd | 3 | 1 |
+| 78 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | zad | 25608 | 131 |
+| 79 | resource:segment-5 | resource:s5:small+zero | chunked-2 | no | decoded | unknown | znv | 27644 | 12 |
+| 86 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | zfd | 11 | 1 |
+| 87 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zas | 15067 | 185 |
+| 88 | resource:segment-5 | resource:s5:zero+other | chunked-2 | no | decoded | unknown | zsm | 40019 | 10 |
+| 89 | resource:segment-5 | resource:s5:other+small | chunked-2 | yes | decoded | unknown | zscript | 746 | 11 |
+| 93 | format:psin | format:psin | chunked-3 | no | decoded | verified | zfc | 211 | 1 |
+| 94 | format:psin | format:psin | chunked-3 | no | decoded | verified | zlfc | 80 | 1 |
+| 95 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | zcg | 518 | 2 |
+| 96 | none | zeros | chunked-3 | no | decoded | unknown | zasd | 1 | 1 |
+| 99 | resource:segment-5 | resource:s5:other+small | chunked-2 | no | decoded | unknown | zcps | 98 | 4 |
+| 100 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | zsp | 27482 | 11 |
+| 101 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | ztsl | 5 | 1 |
+| 102 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | zmmd | 142 | 13 |
+| 103 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zfid | 6762 | 17 |
+| 104 | none | binary:01000102 | chunked-3 | no | decoded | unknown | zmsk | 1476 | 1 |
+| 105 | none | binary:50414d48 | chunked-3 | no | decoded | unknown | zhdat | 1476 | 1 |
+| 108 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zascd | 32878 | 4 |
+| 109 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | zrd | 4 | 4 |
+| 110 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | zsmam | 5 | 5 |
+| 111 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zldbmt | 30511 | 39 |
+| 113 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zkit | 2715 | 1 |
+| 114 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zcgc | 518 | 3 |
+| 115 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zcov | 8415 | 4 |
+| 255 | format:adat | format:adat | stored | no | decoded | verified | - | 71676 | 122 |
+| 255 | format:kb2 | format:kb2 | stored | no | decoded | verified | - | 797 | 4 |
+| 255 | xml:CDataFileMgr__ContentChangeSetDef | xml:CDataFileMgr__ContentChangeSetDef | chunked-3 | no | decoded | verified | xml | 96 | 10 |
+| 255 | none | binary:12000000 | chunked-3 | no | decoded | unknown | - | 82 | 67 |
+| 255 | xml:timecycle_modifier_data | xml:timecycle_modifier_data | chunked-3 | no | decoded | verified | xml | 49 | 1 |
+| 255 | xml:rage__bgCrackType | xml:rage__bgCrackType | chunked-3 | yes | decoded | verified | xml | 36 | 1 |
+| 255 | xml:CVehiclePoints | xml:CVehiclePoints | chunked-3 | no | decoded | verified | xml | 32 | 1 |
+| 255 | xml:timecycle_keyframe_data | xml:timecycle_keyframe_data | chunked-3 | no | decoded | verified | xml | 27 | 1 |
+| 255 | xml:CTuningFile | xml:CTuningFile | chunked-3 | yes | decoded | verified | xml | 24 | 1 |
+| 255 | xml:CDataFileMgr__ContentChangeSetDef | xml:CDataFileMgr__ContentChangeSetDef | chunked-3 | yes | decoded | verified | xml | 21 | 1 |
+| 255 | xml:CDataFileMgr__ContentDef | xml:CDataFileMgr__ContentDef | chunked-3 | no | decoded | verified | xml | 11 | 10 |
+| 255 | xml:CTuningFile | xml:CTuningFile | chunked-3 | no | decoded | verified | xml | 10 | 1 |
+| 255 | xml:SSetupData | xml:SSetupData | chunked-3 | no | decoded | verified | xml | 10 | 10 |
+| 255 | none | text | chunked-3 | yes | decoded | unknown | - | 9 | 1 |
+| 255 | xml:WaveData | xml:WaveData | chunked-3 | yes | decoded | verified | xml | 6 | 1 |
+| 255 | format:edup | format:edup | chunked-3 | no | decoded | verified | - | 5 | 5 |
+| 255 | xml:CDamageDataManager | xml:CDamageDataManager | chunked-3 | no | decoded | verified | xml | 5 | 1 |
+| 255 | xml:GridAtlasInfo | xml:GridAtlasInfo | chunked-3 | no | decoded | verified | xml | 4 | 1 |
+| 255 | xml:CCoverProcessorTuning | xml:CCoverProcessorTuning | chunked-3 | no | decoded | verified | xml | 3 | 1 |
+| 255 | format:psin | format:psin | chunked-3 | yes | decoded | verified | - | 2 | 1 |
+| 255 | signature:Observed("mhiu") | signature:Observed("mhiu") | chunked-3 | no | decoded | unknown | - | 2 | 1 |
+| 255 | signature:Observed("sgd5") | signature:Observed("sgd5") | stored | no | decoded | unknown | - | 2 | 1 |
+| 255 | xml:CVehiclePerformanceMaps | xml:CVehiclePerformanceMaps | chunked-3 | no | decoded | verified | xml | 2 | 1 |
+| 255 | xml:ShoreWavePlacementData | xml:ShoreWavePlacementData | chunked-3 | no | decoded | verified | xml | 2 | 2 |
+| 255 | xml:VehicleControlsInfo | xml:VehicleControlsInfo | chunked-3 | yes | decoded | verified | xml | 2 | 1 |
+| 255 | xml:unvalidated | xml:unvalidated | chunked-3 | no | decoded | tentative | - | 2 | 1 |
+| 255 | none | text | chunked-4 | no | decoded | unknown | - | 1 | 1 |
+| 255 | signature:Observed("sps1") | signature:Observed("sps1") | chunked-3 | no | decoded | unknown | - | 1 | 1 |
+| 255 | xml:ActionCoordinator__ActionCoordinatorData | xml:ActionCoordinator__ActionCoordinatorData | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:BoatHullBlackList | xml:BoatHullBlackList | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CAimUpperBodyDataBlock | xml:CAimUpperBodyDataBlock | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CAnimSceneAttachSlotSetManager | xml:CAnimSceneAttachSlotSetManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CAnimalAnimationContexts | xml:CAnimalAnimationContexts | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CAnimalAttackBehaviours | xml:CAnimalAttackBehaviours | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CAttachmentSlotData | xml:CAttachmentSlotData | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CBaitingInfo | xml:CBaitingInfo | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CBodyAnimConstraintInfoStateSetManager | xml:CBodyAnimConstraintInfoStateSetManager | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CBreakableVehicleDoorLockManagerData | xml:CBreakableVehicleDoorLockManagerData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CClimbTuneMgr | xml:CClimbTuneMgr | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CCombatInfoMgr | xml:CCombatInfoMgr | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CContentsOfWeatherXmlFile | xml:CContentsOfWeatherXmlFile | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CConversationDictionary | xml:CConversationDictionary | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CConversationList | xml:CConversationList | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CDiscoverableCollection | xml:CDiscoverableCollection | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CDoorInteractionDataList | xml:CDoorInteractionDataList | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CDrivingStyleCollection | xml:CDrivingStyleCollection | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CDynamicScenarioManager | xml:CDynamicScenarioManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CEnergyConfigInfos | xml:CEnergyConfigInfos | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CEntityComponentLodManagerData | xml:CEntityComponentLodManagerData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CFallenSnowData | xml:CFallenSnowData | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CFiringPatternInfoManager | xml:CFiringPatternInfoManager | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CFleeDecisionMakerData | xml:CFleeDecisionMakerData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CFluidVesselManager | xml:CFluidVesselManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CGarageInitDataList | xml:CGarageInitDataList | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CGraphicsDefinitionsData | xml:CGraphicsDefinitionsData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CHazardNodes | xml:CHazardNodes | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CHeadbobConditionManager | xml:CHeadbobConditionManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CHealthConfigInfo | xml:CHealthConfigInfo | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CIdlePreferenceManager | xml:CIdlePreferenceManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CLadderMetadataManager | xml:CLadderMetadataManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CLadderRailsMetadataManager | xml:CLadderRailsMetadataManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CLassoDataManager | xml:CLassoDataManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CMissions | xml:CMissions | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CMoodConditionManager | xml:CMoodConditionManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CMovieQualityVariationMap | xml:CMovieQualityVariationMap | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CObjectComponentSetManager | xml:CObjectComponentSetManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPairedPedDataBlock | xml:CPairedPedDataBlock | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CParkingSplines | xml:CParkingSplines | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedAccuracyManager | xml:CPedAccuracyManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedArmourMetaData | xml:CPedArmourMetaData | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedBreathingTypes | xml:CPedBreathingTypes | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedComponentSetManager | xml:CPedComponentSetManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedDensityScoringConfigMap | xml:CPedDensityScoringConfigMap | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedFormationInfoManager | xml:CPedFormationInfoManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedHeadbobSettingsManager | xml:CPedHeadbobSettingsManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedInventoryLoadOutManager | xml:CPedInventoryLoadOutManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedMoodConditionTreesManager | xml:CPedMoodConditionTreesManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedMoodSettingsManager | xml:CPedMoodSettingsManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedMotivationInfoManager | xml:CPedMotivationInfoManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedScheduleInfoManager | xml:CPedScheduleInfoManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedSpeedDataBlock | xml:CPedSpeedDataBlock | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedTimeWarpSettingsManager | xml:CPedTimeWarpSettingsManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedVariationBodyTypeManager | xml:CPedVariationBodyTypeManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPersonaEnumValuesMap | xml:CPersonaEnumValuesMap | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPlayerDiscoverableDataCollection | xml:CPlayerDiscoverableDataCollection | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CProceduralInfo | xml:CProceduralInfo | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CScatteringTransmittance__FogVolumeListData | xml:CScatteringTransmittance__FogVolumeListData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CScenarioPropDataManager | xml:CScenarioPropDataManager | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CSceneTerrainAnalyzerMgrDataInstance | xml:CSceneTerrainAnalyzerMgrDataInstance | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CScenicViewManager | xml:CScenicViewManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CSearchPointOfInterestRuleSet | xml:CSearchPointOfInterestRuleSet | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CSnowTrackData | xml:CSnowTrackData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CStandardPosesManager | xml:CStandardPosesManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CTVPlaylistContainer | xml:CTVPlaylistContainer | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CTacticalAnalysisDistributionStore | xml:CTacticalAnalysisDistributionStore | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CTaskDataInfoManager | xml:CTaskDataInfoManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CTaskMoveLocalMovement__Tunables | xml:CTaskMoveLocalMovement__Tunables | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CTrainConfigs | xml:CTrainConfigs | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CTyreDataSet | xml:CTyreDataSet | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CUpperBodyIdleConditionManager | xml:CUpperBodyIdleConditionManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CUpperBodyIdleSettingsManager | xml:CUpperBodyIdleSettingsManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CVehicleAIHandlingEntry | xml:CVehicleAIHandlingEntry | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CVehicleBaseRatingsAndEstimatesMap | xml:CVehicleBaseRatingsAndEstimatesMap | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CVehicleBoneOffsetsArray | xml:CVehicleBoneOffsetsArray | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CVehicleComponentSetManager | xml:CVehicleComponentSetManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CVehicleDistantLightData | xml:CVehicleDistantLightData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CVehiclePointsMeta | xml:CVehiclePointsMeta | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CWeaponActionHashToIndexMappings | xml:CWeaponActionHashToIndexMappings | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Clock__Filter__Presets | xml:Clock__Filter__Presets | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Combat__GoalData__Store | xml:Combat__GoalData__Store | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Combat__Settings__ActionStore | xml:Combat__Settings__ActionStore | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Confront__StyleCollection | xml:Confront__StyleCollection | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CoverShadowTunables | xml:CoverShadowTunables | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CustomClouds | xml:CustomClouds | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:DiffractionProfiles | xml:DiffractionProfiles | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:EnvironmentalWaterDisturbManager | xml:EnvironmentalWaterDisturbManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:FogVolumeProfileList | xml:FogVolumeProfileList | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:GameShape__Data__LocationNameLoopkup | xml:GameShape__Data__LocationNameLoopkup | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:GameShape__Data__ManagerSettings | xml:GameShape__Data__ManagerSettings | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:GlintsProfiles | xml:GlintsProfiles | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:InteractionFoam_Tunables | xml:InteractionFoam_Tunables | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:InteriorGroups | xml:InteriorGroups | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:LUTColorblindnessVariationMap | xml:LUTColorblindnessVariationMap | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:LandingPageVideos | xml:LandingPageVideos | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:LightAnimationPresets | xml:LightAnimationPresets | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:LostTargetSearch__Tunables | xml:LostTargetSearch__Tunables | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:MainWaterTune | xml:MainWaterTune | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:MapState__Data__Templates | xml:MapState__Data__Templates | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:MaterialDataList | xml:MaterialDataList | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Mindset__CMindsetDictionary | xml:Mindset__CMindsetDictionary | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:ModelTagMappings | xml:ModelTagMappings | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:ModelTags | xml:ModelTags | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Modular__SM__AIBehaviour__LockControllerConfig | xml:Modular__SM__AIBehaviour__LockControllerConfig | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Modular__SM__AmbientCompanion__Profile__CBuddyMindsetProfileDictionary | xml:Modular__SM__AmbientCompanion__Profile__CBuddyMindsetProfileDictionary | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:OceanSimPresets | xml:OceanSimPresets | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:OceanWaveCalmingCurves | xml:OceanWaveCalmingCurves | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:PatchConstants | xml:PatchConstants | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:PathingStyleData | xml:PathingStyleData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:PedMotion__PedMotionData | xml:PedMotion__PedMotionData | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:PostFXSpline__Store | xml:PostFXSpline__Store | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:PromptInternal__PromptTunables | xml:PromptInternal__PromptTunables | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:RegionTintMap | xml:RegionTintMap | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Relationships__GroupsData | xml:Relationships__GroupsData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Respawn__MetaData | xml:Respawn__MetaData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:RumbleProfileList | xml:RumbleProfileList | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:SMandatoryPacksData | xml:SMandatoryPacksData | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:STPedMotionPredictionSetContainer | xml:STPedMotionPredictionSetContainer | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:STPedNavigationPredictiontPresetContainer | xml:STPedNavigationPredictiontPresetContainer | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:STS_Config | xml:STS_Config | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:SoftBoundTuningList | xml:SoftBoundTuningList | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:SpecialAbilityTagTargetsSettings | xml:SpecialAbilityTagTargetsSettings | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Sprinklers__RootData | xml:Sprinklers__RootData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:StudioConfigurationData | xml:StudioConfigurationData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Tactical__PointValidation__DataStore | xml:Tactical__PointValidation__DataStore | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:TargetScoring__ProfileDataStore_t_PedAccuracy__ScoringFactor__Enum | xml:TargetScoring__ProfileDataStore_t_PedAccuracy__ScoringFactor__Enum | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:TargetScoring__ProfileDataStore_t_PedTargetScoring__ScoringFactor__Enum | xml:TargetScoring__ProfileDataStore_t_PedTargetScoring__ScoringFactor__Enum | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:TextureGridInfo | xml:TextureGridInfo | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:TyreProfileList | xml:TyreProfileList | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:VehicleFragImpulseFunction | xml:VehicleFragImpulseFunction | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:WalkAndTalkProfileData | xml:WalkAndTalkProfileData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:WaterTessellationSettings__AllAllowancesAndThresholds | xml:WaterTessellationSettings__AllAllowancesAndThresholds | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:WeaponAnimations__ConfigData | xml:WeaponAnimations__ConfigData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:WeaponAnimations__FullbodyControllerData | xml:WeaponAnimations__FullbodyControllerData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Witnesses__Informations | xml:Witnesses__Informations | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:aiNavIMapGroupData | xml:aiNavIMapGroupData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:hrsSimTuneMgr | xml:hrsSimTuneMgr | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:naSpeechEventTypeBatchRequestParams | xml:naSpeechEventTypeBatchRequestParams | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:rage__MediaDecoderSettings | xml:rage__MediaDecoderSettings | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:rage__bgConfig | xml:rage__bgConfig | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:rage__crRetarget__SolversTunables | xml:rage__crRetarget__SolversTunables | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:rage__fragTuneStruct | xml:rage__fragTuneStruct | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:rage__fwRetargetCoordinatorConfig | xml:rage__fwRetargetCoordinatorConfig | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:rage__phMBS_MaterialParamsDatabase_Def | xml:rage__phMBS_MaterialParamsDatabase_Def | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:sCollisionEventScannerTuning | xml:sCollisionEventScannerTuning | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:sPedDamageModifiers | xml:sPedDamageModifiers | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:sPedDistractionModifiers | xml:sPedDistractionModifiers | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:time_data | xml:time_data | chunked-3 | no | decoded | verified | xml | 1 | 1 |
 
 ## By entry type
 
 ### Type 0: 4351 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 0 | format:rpf9 | format:rpf9 | stored | no | decoded | probable | archive | rpf | 4351 | 17 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 0 | format:rpf9 | format:rpf9 | stored | no | decoded | probable | rpf | 4351 | 17 |
 
 Samples of type 0 as `format:rpf9`:
 - `anim.rpf!0`: 6,912 bytes, head `39465052c00200009002000010010000eea950ee299baea7007a040050010000`
@@ -764,10 +735,10 @@ Samples of type 0 as `format:rpf9`:
 
 ### Type 2: 167897 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 2 | resource:segment-5 | resource:s5:ptr:seg5+ptr:seg5 | chunked-2 | no | decoded | unknown | resource | zdr | 164701 | 1532 |
-| 2 | resource:segment-5 | resource:s5:ptr:seg5+ptr:seg5 | chunked-4 | no | decoded | unknown | resource | zdr | 3196 | 3 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 2 | resource:segment-5 | resource:s5:ptr:seg5+ptr:seg5 | chunked-2 | no | decoded | unknown | zdr | 164701 | 1532 |
+| 2 | resource:segment-5 | resource:s5:ptr:seg5+ptr:seg5 | chunked-4 | no | decoded | unknown | zdr | 3196 | 3 |
 
 Samples of type 2 as `resource:s5:ptr:seg5+ptr:seg5`:
 - `data.rpf!26!2`: 7,984 bytes, head `00000000000000005014005000000000d012005000000000800e005000000000`
@@ -805,9 +776,9 @@ Samples of type 2 as `resource:s5:ptr:seg5+ptr:seg5`:
 
 ### Type 3: 55488 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 3 | resource:segment-5 | resource:s5:ptr:seg5+ptr:seg5 | chunked-2 | no | decoded | unknown | resource | zft | 55488 | 320 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 3 | resource:segment-5 | resource:s5:ptr:seg5+ptr:seg5 | chunked-2 | no | decoded | unknown | zft | 55488 | 320 |
 
 Samples of type 3 as `resource:s5:ptr:seg5+ptr:seg5`:
 - `data.rpf!26!0`: 55,712 bytes, head `0000000000000000001400500000000050080050000000005002005000000000`
@@ -832,10 +803,10 @@ Samples of type 3 as `resource:s5:ptr:seg5+ptr:seg5`:
 
 ### Type 4: 48584 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 4 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | resource | zdd | 48328 | 178 |
-| 4 | resource:segment-5 | resource:s5:zero+small | chunked-4 | no | decoded | unknown | resource | zdd | 256 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 4 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | zdd | 48328 | 178 |
+| 4 | resource:segment-5 | resource:s5:zero+small | chunked-4 | no | decoded | unknown | zdd | 256 | 1 |
 
 Samples of type 4 as `resource:s5:zero+small`:
 - `data.rpf!7!0`: 811,456 bytes, head `0000000000000000705f00500000000000000000000000000100000000000000`
@@ -865,9 +836,9 @@ Samples of type 4 as `resource:s5:zero+small`:
 
 ### Type 5: 2612 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 5 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | resource | ztd | 2612 | 33 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 5 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | ztd | 2612 | 33 |
 
 Samples of type 5 as `resource:s5:zero+small`:
 - `data.rpf!1!0`: 95,104 bytes, head `0000000000000000700200500000000000000000000000000100000000000000`
@@ -888,10 +859,10 @@ Samples of type 5 as `resource:s5:zero+small`:
 
 ### Type 6: 92199 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 6 | resource:segment-5 | resource:s5:small+zero | chunked-2 | no | decoded | unknown | resource | zbn | 90545 | 969 |
-| 6 | resource:segment-5 | resource:s5:small+zero | chunked-4 | no | decoded | unknown | resource | zbn | 1654 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 6 | resource:segment-5 | resource:s5:small+zero | chunked-2 | no | decoded | unknown | zbn | 90545 | 969 |
+| 6 | resource:segment-5 | resource:s5:small+zero | chunked-4 | no | decoded | unknown | zbn | 1654 | 1 |
 
 Samples of type 6 as `resource:s5:small+zero`:
 - `levels.rpf!2!1`: 73,872 bytes, head `000000000000000060fa005000000000060100000ea742420000000000000000`
@@ -911,18 +882,18 @@ Samples of type 6 as `resource:s5:small+zero`:
 
 ### Type 11: 48612 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 11 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zmt | 28295 | 202 |
-| 11 | format:psin | format:psin | chunked-3 | no | decoded | verified | structural | zmt | 18294 | 282 |
-| 11 | format:rbf0 | format:rbf0 | chunked-3 | no | decoded | verified | structural | zmt | 1278 | 10 |
-| 11 | format:psin | format:psin | chunked-3 | yes | decoded | verified | structural | zmt | 437 | 10 |
-| 11 | format:rbf0 | format:rbf0 | raw-deflate | no | decoded | verified | structural | zmt | 156 | 1 |
-| 11 | format:rbf0 | format:rbf0 | chunked-3 | yes | decoded | verified | structural | zmt | 59 | 5 |
-| 11 | format:psin | format:psin | chunked-4 | no | decoded | verified | structural | zmt | 55 | 1 |
-| 11 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-4 | no | decoded | unknown | resource | zmt | 33 | 1 |
-| 11 | format:psin | format:psin | raw-deflate | yes | decoded | verified | structural | zmt | 4 | 4 |
-| 11 | format:psin | format:psin | raw-deflate | no | decoded | verified | structural | zmt | 1 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 11 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zmt | 28295 | 202 |
+| 11 | format:psin | format:psin | chunked-3 | no | decoded | verified | zmt | 18294 | 282 |
+| 11 | format:rbf0 | format:rbf0 | chunked-3 | no | decoded | verified | zmt | 1278 | 10 |
+| 11 | format:psin | format:psin | chunked-3 | yes | decoded | verified | zmt | 437 | 10 |
+| 11 | format:rbf0 | format:rbf0 | raw-deflate | no | decoded | verified | zmt | 156 | 1 |
+| 11 | format:rbf0 | format:rbf0 | chunked-3 | yes | decoded | verified | zmt | 59 | 5 |
+| 11 | format:psin | format:psin | chunked-4 | no | decoded | verified | zmt | 55 | 1 |
+| 11 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-4 | no | decoded | unknown | zmt | 33 | 1 |
+| 11 | format:psin | format:psin | raw-deflate | yes | decoded | verified | zmt | 4 | 4 |
+| 11 | format:psin | format:psin | raw-deflate | no | decoded | verified | zmt | 1 | 1 |
 
 Samples of type 11 as `resource:s5:ptr:seg5+zero`:
 - `data.rpf!8!0`: 4,688 bytes, head `0000000000000000a010005000000000304452507a0000000000000000000000`
@@ -1040,10 +1011,10 @@ Samples of type 11 as `format:psin`:
 
 ### Type 14: 2 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 14 | none | binary:30030100 | chunked-3 | no | decoded | unknown | bytes | zdatb | 1 | 1 |
-| 14 | none | binary:58340400 | chunked-3 | yes | decoded | unknown | bytes | zdatb | 1 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 14 | none | binary:30030100 | chunked-3 | no | decoded | unknown | zdatb | 1 | 1 |
+| 14 | none | binary:58340400 | chunked-3 | yes | decoded | unknown | zdatb | 1 | 1 |
 
 Samples of type 14 as `binary:30030100`:
 - `data.rpf!262`: 1,280 bytes, head `30030100000500000100100043003003200300100100100008000000b0030000`
@@ -1053,10 +1024,10 @@ Samples of type 14 as `binary:58340400`:
 
 ### Type 15: 250434 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 15 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | resource | zbdr | 245666 | 1203 |
-| 15 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-4 | no | decoded | unknown | resource | zbdr | 4768 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 15 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | zbdr | 245666 | 1203 |
+| 15 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-4 | no | decoded | unknown | zbdr | 4768 | 1 |
 
 Samples of type 15 as `resource:s5:small+ptr:seg5`:
 - `pack/core_bvh4/core_bvh4.rpf!0!0`: 5,840 bytes, head `000000000000000080000050000000000100000000000000a000005000000000`
@@ -1073,10 +1044,10 @@ Samples of type 15 as `resource:s5:small+ptr:seg5`:
 
 ### Type 16: 22382 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 16 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | resource | zbdd | 22126 | 131 |
-| 16 | resource:segment-5 | resource:s5:zero+small | chunked-4 | no | decoded | unknown | resource | zbdd | 256 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 16 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | zbdd | 22126 | 131 |
+| 16 | resource:segment-5 | resource:s5:zero+small | chunked-4 | no | decoded | unknown | zbdd | 256 | 1 |
 
 Samples of type 16 as `resource:s5:zero+small`:
 - `pack/core_bvh4/core_bvh4.rpf!2!1`: 272 bytes, head `0000000000000000e00000500000000000000000000000000100000000000000`
@@ -1093,9 +1064,9 @@ Samples of type 16 as `resource:s5:zero+small`:
 
 ### Type 17: 22440 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 17 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | resource | zbft | 22440 | 263 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 17 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | zbft | 22440 | 263 |
 
 Samples of type 17 as `resource:s5:small+ptr:seg5`:
 - `pack/core_bvh4/core_bvh4.rpf!11!0`: 1,114,368 bytes, head `0000000000000000b0000050000000000200000000000000d000005000000000`
@@ -1107,9 +1078,9 @@ Samples of type 17 as `resource:s5:small+ptr:seg5`:
 
 ### Type 18: 611 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 18 | resource:segment-5 | resource:s5:other+other | chunked-2 | no | decoded | unknown | resource | zvert | 611 | 4 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 18 | resource:segment-5 | resource:s5:other+other | chunked-2 | no | decoded | unknown | zvert | 611 | 4 |
 
 Samples of type 18 as `resource:s5:other+other`:
 - `levels.rpf!1644!89`: 127,696 bytes, head `0000000000000000000800500000000028080050000000000500050000000000`
@@ -1121,9 +1092,9 @@ Samples of type 18 as `resource:s5:other+other`:
 
 ### Type 64: 443 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 64 | signature:Observed("move") | signature:Observed("move") | chunked-3 | no | decoded | unknown | bytes | mrf | 443 | 2 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 64 | signature:Observed("move") | signature:Observed("move") | chunked-3 | no | decoded | unknown | mrf | 443 | 2 |
 
 Samples of type 64 as `signature:Observed("move")`:
 - `anim.rpf!43!0`: 12,738 bytes, head `4d6f5645130000000000000000000000000000004a8509009431000000000000`
@@ -1135,9 +1106,9 @@ Samples of type 64 as `signature:Observed("move")`:
 
 ### Type 66: 87 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 66 | format:gfx | format:gfx | chunked-3 | no | decoded | verified | structural | gfx | 87 | 7 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 66 | format:gfx | format:gfx | chunked-3 | no | decoded | verified | gfx | 87 | 7 |
 
 Samples of type 66 as `format:gfx`:
 - `data.rpf!1!3`: 21,133 bytes, head `4746582a8d52000070000b540000b540001e01001bfa0104000000000e00000f`
@@ -1146,10 +1117,10 @@ Samples of type 66 as `format:gfx`:
 
 ### Type 67: 62384 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 67 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | resource | zcd | 62375 | 383 |
-| 67 | resource:segment-5 | resource:s5:zero+zero | chunked-4 | no | decoded | unknown | resource | zcd | 9 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 67 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | zcd | 62375 | 383 |
+| 67 | resource:segment-5 | resource:s5:zero+zero | chunked-4 | no | decoded | unknown | zcd | 9 | 1 |
 
 Samples of type 67 as `resource:s5:zero+zero`:
 - `anim.rpf!5!0`: 73,424 bytes, head `0000000000000000f01d01500000000000000000000000000000000000000000`
@@ -1178,18 +1149,18 @@ Samples of type 67 as `resource:s5:zero+zero`:
 
 ### Type 69: 1 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 69 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | resource | zpmd | 1 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 69 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | zpmd | 1 | 1 |
 
 Samples of type 69 as `resource:s5:zero+zero`:
 - `anim.rpf!95!0`: 20,704 bytes, head `0000000000000000404f00500000000000000000000000000000000000000000`
 
 ### Type 70: 8443 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 70 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | resource | zpm | 8443 | 67 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 70 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | zpm | 8443 | 67 |
 
 Samples of type 70 as `resource:s5:zero+zero`:
 - `anim.rpf!0!0`: 16,368 bytes, head `0000000000000000d03800500000000000000000000000000000000000000000`
@@ -1201,9 +1172,9 @@ Samples of type 70 as `resource:s5:zero+zero`:
 
 ### Type 72: 226 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 72 | resource:segment-5 | resource:s5:other+zero | chunked-2 | no | decoded | unknown | resource | zpt | 226 | 13 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 72 | resource:segment-5 | resource:s5:other+zero | chunked-2 | no | decoded | unknown | zpt | 226 | 13 |
 
 Samples of type 72 as `resource:s5:other+zero`:
 - `data.rpf!29!0`: 92,336 bytes, head `000000000000000040f600500000000008fc0050000000000000000000000000`
@@ -1230,10 +1201,10 @@ Samples of type 72 as `resource:s5:other+zero`:
 
 ### Type 73: 166072 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 73 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zmap | 161985 | 312 |
-| 73 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-4 | no | decoded | unknown | resource | zmap | 4087 | 4 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 73 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zmap | 161985 | 312 |
+| 73 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-4 | no | decoded | unknown | zmap | 4087 | 4 |
 
 Samples of type 73 as `resource:s5:ptr:seg5+zero`:
 - `levels.rpf!19!0`: 4,960 bytes, head `00000000000000008005005000000000304452507a0000000000000000000000`
@@ -1253,10 +1224,10 @@ Samples of type 73 as `resource:s5:ptr:seg5+zero`:
 
 ### Type 74: 6308 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 74 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | ztyp | 6135 | 589 |
-| 74 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-4 | no | decoded | unknown | resource | ztyp | 173 | 2 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 74 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | ztyp | 6135 | 589 |
+| 74 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-4 | no | decoded | unknown | ztyp | 173 | 2 |
 
 Samples of type 74 as `resource:s5:ptr:seg5+zero`:
 - `levels.rpf!0!0`: 189,440 bytes, head `00000000000000005085025000000000304452507a0000000000000000000000`
@@ -1279,9 +1250,9 @@ Samples of type 74 as `resource:s5:ptr:seg5+zero`:
 
 ### Type 77: 3 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 77 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | resource | zjd | 3 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 77 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | zjd | 3 | 1 |
 
 Samples of type 77 as `resource:s5:zero+small`:
 - `anim.rpf!200!0`: 5,104 bytes, head `0000000000000000b01300500000000000000000000000000100000000000000`
@@ -1290,9 +1261,9 @@ Samples of type 77 as `resource:s5:zero+small`:
 
 ### Type 78: 25608 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 78 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | resource | zad | 25608 | 131 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 78 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | zad | 25608 | 131 |
 
 Samples of type 78 as `resource:s5:zero+zero`:
 - `pack/story000/story000.rpf!4!0`: 33,488 bytes, head `0000000000000000b08200500000000000000000000000000000000000000000`
@@ -1304,9 +1275,9 @@ Samples of type 78 as `resource:s5:zero+zero`:
 
 ### Type 79: 27644 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 79 | resource:segment-5 | resource:s5:small+zero | chunked-2 | no | decoded | unknown | resource | znv | 27644 | 12 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 79 | resource:segment-5 | resource:s5:small+zero | chunked-2 | no | decoded | unknown | znv | 27644 | 12 |
 
 Samples of type 79 as `resource:s5:small+zero`:
 - `navmeshes.rpf!0!0`: 141,040 bytes, head `0000000000000000702602500000000009000000150001000000000000000000`
@@ -1315,9 +1286,9 @@ Samples of type 79 as `resource:s5:small+zero`:
 
 ### Type 86: 11 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 86 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | resource | zfd | 11 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 86 | resource:segment-5 | resource:s5:zero+small | chunked-2 | no | decoded | unknown | zfd | 11 | 1 |
 
 Samples of type 86 as `resource:s5:zero+small`:
 - `anim.rpf!99!0`: 64,080 bytes, head `000000000000000030fa00500000000000000000000000000100000000000000`
@@ -1326,9 +1297,9 @@ Samples of type 86 as `resource:s5:zero+small`:
 
 ### Type 87: 15067 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 87 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zas | 15067 | 185 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 87 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zas | 15067 | 185 |
 
 Samples of type 87 as `resource:s5:ptr:seg5+zero`:
 - `anim.rpf!1!0`: 255,200 bytes, head `0000000000000000506d035000000000304452507a0000000000000000000000`
@@ -1343,9 +1314,9 @@ Samples of type 87 as `resource:s5:ptr:seg5+zero`:
 
 ### Type 88: 40019 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 88 | resource:segment-5 | resource:s5:zero+other | chunked-2 | no | decoded | unknown | resource | zsm | 40019 | 10 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 88 | resource:segment-5 | resource:s5:zero+other | chunked-2 | no | decoded | unknown | zsm | 40019 | 10 |
 
 Samples of type 88 as `resource:s5:zero+other`:
 - `pack/core_restofworld/core_restofworld.rpf!7!0`: 2,496 bytes, head `0000000000000000e001005000000000000000000000000000000300b33d8f7d`
@@ -1369,9 +1340,9 @@ Samples of type 88 as `resource:s5:zero+other`:
 
 ### Type 89: 746 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 89 | resource:segment-5 | resource:s5:other+small | chunked-2 | yes | decoded | unknown | resource | zscript | 746 | 11 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 89 | resource:segment-5 | resource:s5:other+small | chunked-2 | yes | decoded | unknown | zscript | 746 | 11 |
 
 Samples of type 89 as `resource:s5:other+small`:
 - `pack/story000/story000_script.rpf!1!0`: 66,768 bytes, head `0000000000000000e0ff0050000000008f444300010000006f00000067cedbea`
@@ -1391,9 +1362,9 @@ Samples of type 89 as `resource:s5:other+small`:
 
 ### Type 93: 211 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 93 | format:psin | format:psin | chunked-3 | no | decoded | verified | structural | zfc | 211 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 93 | format:psin | format:psin | chunked-3 | no | decoded | verified | zfc | 211 | 1 |
 
 Samples of type 93 as `format:psin`:
 - `packs.rpf!1!0`: 776 bytes, head `5053494e000000b0176b1c0590000000aaaaaaaaaaaaaaaa7070707070707070`
@@ -1402,9 +1373,9 @@ Samples of type 93 as `format:psin`:
 
 ### Type 94: 80 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 94 | format:psin | format:psin | chunked-3 | no | decoded | verified | structural | zlfc | 80 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 94 | format:psin | format:psin | chunked-3 | no | decoded | verified | zlfc | 80 | 1 |
 
 Samples of type 94 as `format:psin`:
 - `packs.rpf!1!2`: 344 bytes, head `5053494e00000030607b6ed90c000000aaaaaaaaaaaaaaaa7070707070707070`
@@ -1413,9 +1384,9 @@ Samples of type 94 as `format:psin`:
 
 ### Type 95: 518 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 95 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | resource | zcg | 518 | 2 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 95 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | zcg | 518 | 2 |
 
 Samples of type 95 as `resource:s5:small+ptr:seg5`:
 - `packs.rpf!0!0`: 12,160 bytes, head `0000000000000000602f005000000000fc2e0000fc2e00006000005000000000`
@@ -1424,18 +1395,18 @@ Samples of type 95 as `resource:s5:small+ptr:seg5`:
 
 ### Type 96: 1 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 96 | none | zeros | chunked-3 | no | decoded | unknown | bytes | zasd | 1 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 96 | none | zeros | chunked-3 | no | decoded | unknown | zasd | 1 | 1 |
 
 Samples of type 96 as `zeros`:
 - `script.rpf!0!1`: 2,702,384 bytes, head `0000000000000000000000000000000000000000db7700000000000000000000`
 
 ### Type 99: 98 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 99 | resource:segment-5 | resource:s5:other+small | chunked-2 | no | decoded | unknown | resource | zcps | 98 | 4 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 99 | resource:segment-5 | resource:s5:other+small | chunked-2 | no | decoded | unknown | zcps | 98 | 4 |
 
 Samples of type 99 as `resource:s5:other+small`:
 - `packs.rpf!56!0`: 2,208 bytes, head `00000000000000008008005000000000aad07f01aad07f014e0000004e000000`
@@ -1448,9 +1419,9 @@ Samples of type 99 as `resource:s5:other+small`:
 
 ### Type 100: 27482 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 100 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | resource | zsp | 27482 | 11 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 100 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | zsp | 27482 | 11 |
 
 Samples of type 100 as `resource:s5:small+ptr:seg5`:
 - `navmeshes.rpf!1!0`: 196,608 bytes, head `00000000000000009079025000000000000200004c1600006000005000000000`
@@ -1459,9 +1430,9 @@ Samples of type 100 as `resource:s5:small+ptr:seg5`:
 
 ### Type 101: 5 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 101 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | ztsl | 5 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 101 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | ztsl | 5 | 1 |
 
 Samples of type 101 as `resource:s5:ptr:seg5+zero`:
 - `packs.rpf!36!0`: 13,824 bytes, head `0000000000000000800000500000000020000050000000000000000000000000`
@@ -1470,9 +1441,9 @@ Samples of type 101 as `resource:s5:ptr:seg5+zero`:
 
 ### Type 102: 142 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 102 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | resource | zmmd | 142 | 13 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 102 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | zmmd | 142 | 13 |
 
 Samples of type 102 as `resource:s5:zero+zero`:
 - `anim.rpf!3!0`: 29,648 bytes, head `0000000000000000707000500000000000000000000000000000000000000000`
@@ -1481,9 +1452,9 @@ Samples of type 102 as `resource:s5:zero+zero`:
 
 ### Type 103: 6762 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 103 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zfid | 6762 | 17 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 103 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zfid | 6762 | 17 |
 
 Samples of type 103 as `resource:s5:ptr:seg5+zero`:
 - `pack/core_restofworld/core_restofworld.rpf!2!795`: 131,312 bytes, head `0000000000000000d00000500000000070000050000000000000000000000000`
@@ -1495,9 +1466,9 @@ Samples of type 103 as `resource:s5:ptr:seg5+zero`:
 
 ### Type 104: 1476 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 104 | none | binary:01000102 | chunked-3 | no | decoded | unknown | bytes | zmsk | 1476 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 104 | none | binary:01000102 | chunked-3 | no | decoded | unknown | zmsk | 1476 | 1 |
 
 Samples of type 104 as `binary:01000102`:
 - `levels.rpf!69!0`: 32 bytes, head `0100010280008000000000008000800000000000000000000000000000000000`
@@ -1506,9 +1477,9 @@ Samples of type 104 as `binary:01000102`:
 
 ### Type 105: 1476 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 105 | none | binary:50414d48 | chunked-3 | no | decoded | unknown | bytes | zhdat | 1476 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 105 | none | binary:50414d48 | chunked-3 | no | decoded | unknown | zhdat | 1476 | 1 |
 
 Samples of type 105 as `binary:50414d48`:
 - `levels.rpf!1237!0`: 8,748 bytes, head `50414d480132375f313500744000400000000000000020c5000097c300000044`
@@ -1517,9 +1488,9 @@ Samples of type 105 as `binary:50414d48`:
 
 ### Type 108: 32878 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 108 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zascd | 32878 | 4 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 108 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zascd | 32878 | 4 |
 
 Samples of type 108 as `resource:s5:ptr:seg5+zero`:
 - `anim.rpf!26!0`: 1,764,112 bytes, head `0000000000000000d0fc195000000000304452507a0000000000000000000000`
@@ -1534,9 +1505,9 @@ Samples of type 108 as `resource:s5:ptr:seg5+zero`:
 
 ### Type 109: 4 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 109 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | resource | zrd | 4 | 4 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 109 | resource:segment-5 | resource:s5:zero+zero | chunked-2 | no | decoded | unknown | zrd | 4 | 4 |
 
 Samples of type 109 as `resource:s5:zero+zero`:
 - `anim.rpf!12!0`: 95,936 bytes, head `0000000000000000a07601500000000000000000000000000000000000000000`
@@ -1545,9 +1516,9 @@ Samples of type 109 as `resource:s5:zero+zero`:
 
 ### Type 110: 5 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 110 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | resource | zsmam | 5 | 5 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 110 | resource:segment-5 | resource:s5:small+ptr:seg5 | chunked-2 | no | decoded | unknown | zsmam | 5 | 5 |
 
 Samples of type 110 as `resource:s5:small+ptr:seg5`:
 - `pack/core_restofworld/core_restofworld.rpf!3!0`: 1,360 bytes, head `0000000000000000200500500000000002000000060000006000005000000000`
@@ -1558,9 +1529,9 @@ Samples of type 110 as `resource:s5:small+ptr:seg5`:
 
 ### Type 111: 30511 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 111 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zldbmt | 30511 | 39 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 111 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zldbmt | 30511 | 39 |
 
 Samples of type 111 as `resource:s5:ptr:seg5+zero`:
 - `data.rpf!2!0`: 1,840 bytes, head `0000000000000000e005005000000000304452507a0000000000000000000000`
@@ -1575,9 +1546,9 @@ Samples of type 111 as `resource:s5:ptr:seg5+zero`:
 
 ### Type 113: 2715 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 113 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zkit | 2715 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 113 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zkit | 2715 | 1 |
 
 Samples of type 113 as `resource:s5:ptr:seg5+zero`:
 - `packs.rpf!55!0`: 101,952 bytes, head `0000000000000000b03e015000000000304452507a0000000000000000000000`
@@ -1586,9 +1557,9 @@ Samples of type 113 as `resource:s5:ptr:seg5+zero`:
 
 ### Type 114: 518 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 114 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zcgc | 518 | 3 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 114 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zcgc | 518 | 3 |
 
 Samples of type 114 as `resource:s5:ptr:seg5+zero`:
 - `packs.rpf!0!1`: 1,114,288 bytes, head `0000000000000000900000500000000030000050000000000000000000000000`
@@ -1600,9 +1571,9 @@ Samples of type 114 as `resource:s5:ptr:seg5+zero`:
 
 ### Type 115: 8415 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 115 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | resource | zcov | 8415 | 4 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 115 | resource:segment-5 | resource:s5:ptr:seg5+zero | chunked-2 | no | decoded | unknown | zcov | 8415 | 4 |
 
 Samples of type 115 as `resource:s5:ptr:seg5+zero`:
 - `navmeshes.rpf!9!0`: 9,120 bytes, head `00000000000000002019005000000000304452507a0000000000000000000000`
@@ -1611,185 +1582,185 @@ Samples of type 115 as `resource:s5:ptr:seg5+zero`:
 
 ### Type 255: 73068 entries
 
-| Type | Identification | Variant | Storage | Transform | Payload | Structure | Capability | Extension | Entries | Archives |
-| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | ---------- | --------- | ------: | -------: |
-| 255 | format:adat | format:adat | stored | no | decoded | verified | structural | - | 71676 | 122 |
-| 255 | format:kb2 | format:kb2 | stored | no | decoded | verified | structural | - | 797 | 4 |
-| 255 | xml:CDataFileMgr__ContentChangeSetDef | xml:CDataFileMgr__ContentChangeSetDef | chunked-3 | no | decoded | verified | text | xml | 96 | 10 |
-| 255 | none | binary:12000000 | chunked-3 | no | decoded | unknown | bytes | - | 82 | 67 |
-| 255 | xml:timecycle_modifier_data | xml:timecycle_modifier_data | chunked-3 | no | decoded | verified | text | xml | 49 | 1 |
-| 255 | xml:rage__bgCrackType | xml:rage__bgCrackType | chunked-3 | yes | decoded | verified | text | xml | 36 | 1 |
-| 255 | xml:CVehiclePoints | xml:CVehiclePoints | chunked-3 | no | decoded | verified | text | xml | 32 | 1 |
-| 255 | xml:timecycle_keyframe_data | xml:timecycle_keyframe_data | chunked-3 | no | decoded | verified | text | xml | 27 | 1 |
-| 255 | xml:CTuningFile | xml:CTuningFile | chunked-3 | yes | decoded | verified | text | xml | 24 | 1 |
-| 255 | xml:CDataFileMgr__ContentChangeSetDef | xml:CDataFileMgr__ContentChangeSetDef | chunked-3 | yes | decoded | verified | text | xml | 21 | 1 |
-| 255 | xml:CDataFileMgr__ContentDef | xml:CDataFileMgr__ContentDef | chunked-3 | no | decoded | verified | text | xml | 11 | 10 |
-| 255 | xml:CTuningFile | xml:CTuningFile | chunked-3 | no | decoded | verified | text | xml | 10 | 1 |
-| 255 | xml:SSetupData | xml:SSetupData | chunked-3 | no | decoded | verified | text | xml | 10 | 10 |
-| 255 | none | text | chunked-3 | yes | decoded | unknown | bytes | - | 9 | 1 |
-| 255 | xml:WaveData | xml:WaveData | chunked-3 | yes | decoded | verified | text | xml | 6 | 1 |
-| 255 | format:edup | format:edup | chunked-3 | no | decoded | verified | structural | - | 5 | 5 |
-| 255 | xml:CDamageDataManager | xml:CDamageDataManager | chunked-3 | no | decoded | verified | text | xml | 5 | 1 |
-| 255 | xml:GridAtlasInfo | xml:GridAtlasInfo | chunked-3 | no | decoded | verified | text | xml | 4 | 1 |
-| 255 | xml:CCoverProcessorTuning | xml:CCoverProcessorTuning | chunked-3 | no | decoded | verified | text | xml | 3 | 1 |
-| 255 | format:psin | format:psin | chunked-3 | yes | decoded | verified | structural | - | 2 | 1 |
-| 255 | signature:Observed("mhiu") | signature:Observed("mhiu") | chunked-3 | no | decoded | unknown | bytes | - | 2 | 1 |
-| 255 | signature:Observed("sgd5") | signature:Observed("sgd5") | stored | no | decoded | unknown | bytes | - | 2 | 1 |
-| 255 | xml:CVehiclePerformanceMaps | xml:CVehiclePerformanceMaps | chunked-3 | no | decoded | verified | text | xml | 2 | 1 |
-| 255 | xml:ShoreWavePlacementData | xml:ShoreWavePlacementData | chunked-3 | no | decoded | verified | text | xml | 2 | 2 |
-| 255 | xml:VehicleControlsInfo | xml:VehicleControlsInfo | chunked-3 | yes | decoded | verified | text | xml | 2 | 1 |
-| 255 | xml:unvalidated | xml:unvalidated | chunked-3 | no | decoded | tentative | text | - | 2 | 1 |
-| 255 | none | text | chunked-4 | no | decoded | unknown | bytes | - | 1 | 1 |
-| 255 | signature:Observed("sps1") | signature:Observed("sps1") | chunked-3 | no | decoded | unknown | bytes | - | 1 | 1 |
-| 255 | xml:ActionCoordinator__ActionCoordinatorData | xml:ActionCoordinator__ActionCoordinatorData | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:BoatHullBlackList | xml:BoatHullBlackList | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CAimUpperBodyDataBlock | xml:CAimUpperBodyDataBlock | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CAnimSceneAttachSlotSetManager | xml:CAnimSceneAttachSlotSetManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CAnimalAnimationContexts | xml:CAnimalAnimationContexts | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CAnimalAttackBehaviours | xml:CAnimalAttackBehaviours | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CAttachmentSlotData | xml:CAttachmentSlotData | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CBaitingInfo | xml:CBaitingInfo | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CBodyAnimConstraintInfoStateSetManager | xml:CBodyAnimConstraintInfoStateSetManager | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CBreakableVehicleDoorLockManagerData | xml:CBreakableVehicleDoorLockManagerData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CClimbTuneMgr | xml:CClimbTuneMgr | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CCombatInfoMgr | xml:CCombatInfoMgr | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CContentsOfWeatherXmlFile | xml:CContentsOfWeatherXmlFile | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CConversationDictionary | xml:CConversationDictionary | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CConversationList | xml:CConversationList | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CDiscoverableCollection | xml:CDiscoverableCollection | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CDoorInteractionDataList | xml:CDoorInteractionDataList | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CDrivingStyleCollection | xml:CDrivingStyleCollection | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CDynamicScenarioManager | xml:CDynamicScenarioManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CEnergyConfigInfos | xml:CEnergyConfigInfos | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CEntityComponentLodManagerData | xml:CEntityComponentLodManagerData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CFallenSnowData | xml:CFallenSnowData | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CFiringPatternInfoManager | xml:CFiringPatternInfoManager | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CFleeDecisionMakerData | xml:CFleeDecisionMakerData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CFluidVesselManager | xml:CFluidVesselManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CGarageInitDataList | xml:CGarageInitDataList | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CGraphicsDefinitionsData | xml:CGraphicsDefinitionsData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CHazardNodes | xml:CHazardNodes | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CHeadbobConditionManager | xml:CHeadbobConditionManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CHealthConfigInfo | xml:CHealthConfigInfo | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CIdlePreferenceManager | xml:CIdlePreferenceManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CLadderMetadataManager | xml:CLadderMetadataManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CLadderRailsMetadataManager | xml:CLadderRailsMetadataManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CLassoDataManager | xml:CLassoDataManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CMissions | xml:CMissions | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CMoodConditionManager | xml:CMoodConditionManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CMovieQualityVariationMap | xml:CMovieQualityVariationMap | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CObjectComponentSetManager | xml:CObjectComponentSetManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPairedPedDataBlock | xml:CPairedPedDataBlock | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CParkingSplines | xml:CParkingSplines | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedAccuracyManager | xml:CPedAccuracyManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedArmourMetaData | xml:CPedArmourMetaData | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedBreathingTypes | xml:CPedBreathingTypes | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedComponentSetManager | xml:CPedComponentSetManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedDensityScoringConfigMap | xml:CPedDensityScoringConfigMap | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedFormationInfoManager | xml:CPedFormationInfoManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedHeadbobSettingsManager | xml:CPedHeadbobSettingsManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedInventoryLoadOutManager | xml:CPedInventoryLoadOutManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedMoodConditionTreesManager | xml:CPedMoodConditionTreesManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedMoodSettingsManager | xml:CPedMoodSettingsManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedMotivationInfoManager | xml:CPedMotivationInfoManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedScheduleInfoManager | xml:CPedScheduleInfoManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedSpeedDataBlock | xml:CPedSpeedDataBlock | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedTimeWarpSettingsManager | xml:CPedTimeWarpSettingsManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPedVariationBodyTypeManager | xml:CPedVariationBodyTypeManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPersonaEnumValuesMap | xml:CPersonaEnumValuesMap | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CPlayerDiscoverableDataCollection | xml:CPlayerDiscoverableDataCollection | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CProceduralInfo | xml:CProceduralInfo | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CScatteringTransmittance__FogVolumeListData | xml:CScatteringTransmittance__FogVolumeListData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CScenarioPropDataManager | xml:CScenarioPropDataManager | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CSceneTerrainAnalyzerMgrDataInstance | xml:CSceneTerrainAnalyzerMgrDataInstance | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CScenicViewManager | xml:CScenicViewManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CSearchPointOfInterestRuleSet | xml:CSearchPointOfInterestRuleSet | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CSnowTrackData | xml:CSnowTrackData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CStandardPosesManager | xml:CStandardPosesManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CTVPlaylistContainer | xml:CTVPlaylistContainer | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CTacticalAnalysisDistributionStore | xml:CTacticalAnalysisDistributionStore | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CTaskDataInfoManager | xml:CTaskDataInfoManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CTaskMoveLocalMovement__Tunables | xml:CTaskMoveLocalMovement__Tunables | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CTrainConfigs | xml:CTrainConfigs | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CTyreDataSet | xml:CTyreDataSet | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CUpperBodyIdleConditionManager | xml:CUpperBodyIdleConditionManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CUpperBodyIdleSettingsManager | xml:CUpperBodyIdleSettingsManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CVehicleAIHandlingEntry | xml:CVehicleAIHandlingEntry | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CVehicleBaseRatingsAndEstimatesMap | xml:CVehicleBaseRatingsAndEstimatesMap | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CVehicleBoneOffsetsArray | xml:CVehicleBoneOffsetsArray | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CVehicleComponentSetManager | xml:CVehicleComponentSetManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CVehicleDistantLightData | xml:CVehicleDistantLightData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CVehiclePointsMeta | xml:CVehiclePointsMeta | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CWeaponActionHashToIndexMappings | xml:CWeaponActionHashToIndexMappings | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Clock__Filter__Presets | xml:Clock__Filter__Presets | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Combat__GoalData__Store | xml:Combat__GoalData__Store | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Combat__Settings__ActionStore | xml:Combat__Settings__ActionStore | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Confront__StyleCollection | xml:Confront__StyleCollection | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CoverShadowTunables | xml:CoverShadowTunables | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:CustomClouds | xml:CustomClouds | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:DiffractionProfiles | xml:DiffractionProfiles | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:EnvironmentalWaterDisturbManager | xml:EnvironmentalWaterDisturbManager | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:FogVolumeProfileList | xml:FogVolumeProfileList | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:GameShape__Data__LocationNameLoopkup | xml:GameShape__Data__LocationNameLoopkup | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:GameShape__Data__ManagerSettings | xml:GameShape__Data__ManagerSettings | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:GlintsProfiles | xml:GlintsProfiles | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:InteractionFoam_Tunables | xml:InteractionFoam_Tunables | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:InteriorGroups | xml:InteriorGroups | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:LUTColorblindnessVariationMap | xml:LUTColorblindnessVariationMap | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:LandingPageVideos | xml:LandingPageVideos | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:LightAnimationPresets | xml:LightAnimationPresets | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:LostTargetSearch__Tunables | xml:LostTargetSearch__Tunables | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:MainWaterTune | xml:MainWaterTune | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:MapState__Data__Templates | xml:MapState__Data__Templates | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:MaterialDataList | xml:MaterialDataList | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Mindset__CMindsetDictionary | xml:Mindset__CMindsetDictionary | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:ModelTagMappings | xml:ModelTagMappings | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:ModelTags | xml:ModelTags | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Modular__SM__AIBehaviour__LockControllerConfig | xml:Modular__SM__AIBehaviour__LockControllerConfig | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Modular__SM__AmbientCompanion__Profile__CBuddyMindsetProfileDictionary | xml:Modular__SM__AmbientCompanion__Profile__CBuddyMindsetProfileDictionary | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:OceanSimPresets | xml:OceanSimPresets | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:OceanWaveCalmingCurves | xml:OceanWaveCalmingCurves | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:PatchConstants | xml:PatchConstants | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:PathingStyleData | xml:PathingStyleData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:PedMotion__PedMotionData | xml:PedMotion__PedMotionData | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:PostFXSpline__Store | xml:PostFXSpline__Store | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:PromptInternal__PromptTunables | xml:PromptInternal__PromptTunables | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:RegionTintMap | xml:RegionTintMap | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Relationships__GroupsData | xml:Relationships__GroupsData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Respawn__MetaData | xml:Respawn__MetaData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:RumbleProfileList | xml:RumbleProfileList | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:SMandatoryPacksData | xml:SMandatoryPacksData | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:STPedMotionPredictionSetContainer | xml:STPedMotionPredictionSetContainer | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:STPedNavigationPredictiontPresetContainer | xml:STPedNavigationPredictiontPresetContainer | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:STS_Config | xml:STS_Config | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:SoftBoundTuningList | xml:SoftBoundTuningList | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:SpecialAbilityTagTargetsSettings | xml:SpecialAbilityTagTargetsSettings | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Sprinklers__RootData | xml:Sprinklers__RootData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:StudioConfigurationData | xml:StudioConfigurationData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Tactical__PointValidation__DataStore | xml:Tactical__PointValidation__DataStore | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:TargetScoring__ProfileDataStore_t_PedAccuracy__ScoringFactor__Enum | xml:TargetScoring__ProfileDataStore_t_PedAccuracy__ScoringFactor__Enum | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:TargetScoring__ProfileDataStore_t_PedTargetScoring__ScoringFactor__Enum | xml:TargetScoring__ProfileDataStore_t_PedTargetScoring__ScoringFactor__Enum | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:TextureGridInfo | xml:TextureGridInfo | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:TyreProfileList | xml:TyreProfileList | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:VehicleFragImpulseFunction | xml:VehicleFragImpulseFunction | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:WalkAndTalkProfileData | xml:WalkAndTalkProfileData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:WaterTessellationSettings__AllAllowancesAndThresholds | xml:WaterTessellationSettings__AllAllowancesAndThresholds | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:WeaponAnimations__ConfigData | xml:WeaponAnimations__ConfigData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:WeaponAnimations__FullbodyControllerData | xml:WeaponAnimations__FullbodyControllerData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:Witnesses__Informations | xml:Witnesses__Informations | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:aiNavIMapGroupData | xml:aiNavIMapGroupData | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:hrsSimTuneMgr | xml:hrsSimTuneMgr | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:naSpeechEventTypeBatchRequestParams | xml:naSpeechEventTypeBatchRequestParams | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:rage__MediaDecoderSettings | xml:rage__MediaDecoderSettings | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:rage__bgConfig | xml:rage__bgConfig | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:rage__crRetarget__SolversTunables | xml:rage__crRetarget__SolversTunables | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:rage__fragTuneStruct | xml:rage__fragTuneStruct | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:rage__fwRetargetCoordinatorConfig | xml:rage__fwRetargetCoordinatorConfig | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:rage__phMBS_MaterialParamsDatabase_Def | xml:rage__phMBS_MaterialParamsDatabase_Def | chunked-3 | yes | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:sCollisionEventScannerTuning | xml:sCollisionEventScannerTuning | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:sPedDamageModifiers | xml:sPedDamageModifiers | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:sPedDistractionModifiers | xml:sPedDistractionModifiers | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
-| 255 | xml:time_data | xml:time_data | chunked-3 | no | decoded | verified | text | xml | 1 | 1 |
+| Type | Identification | Variant | Storage | Transform | Payload | Structure | Extension | Entries | Archives |
+| ---- | -------------- | ------- | ------- | --------- | ------- | --------- | --------- | ------: | -------: |
+| 255 | format:adat | format:adat | stored | no | decoded | verified | - | 71676 | 122 |
+| 255 | format:kb2 | format:kb2 | stored | no | decoded | verified | - | 797 | 4 |
+| 255 | xml:CDataFileMgr__ContentChangeSetDef | xml:CDataFileMgr__ContentChangeSetDef | chunked-3 | no | decoded | verified | xml | 96 | 10 |
+| 255 | none | binary:12000000 | chunked-3 | no | decoded | unknown | - | 82 | 67 |
+| 255 | xml:timecycle_modifier_data | xml:timecycle_modifier_data | chunked-3 | no | decoded | verified | xml | 49 | 1 |
+| 255 | xml:rage__bgCrackType | xml:rage__bgCrackType | chunked-3 | yes | decoded | verified | xml | 36 | 1 |
+| 255 | xml:CVehiclePoints | xml:CVehiclePoints | chunked-3 | no | decoded | verified | xml | 32 | 1 |
+| 255 | xml:timecycle_keyframe_data | xml:timecycle_keyframe_data | chunked-3 | no | decoded | verified | xml | 27 | 1 |
+| 255 | xml:CTuningFile | xml:CTuningFile | chunked-3 | yes | decoded | verified | xml | 24 | 1 |
+| 255 | xml:CDataFileMgr__ContentChangeSetDef | xml:CDataFileMgr__ContentChangeSetDef | chunked-3 | yes | decoded | verified | xml | 21 | 1 |
+| 255 | xml:CDataFileMgr__ContentDef | xml:CDataFileMgr__ContentDef | chunked-3 | no | decoded | verified | xml | 11 | 10 |
+| 255 | xml:CTuningFile | xml:CTuningFile | chunked-3 | no | decoded | verified | xml | 10 | 1 |
+| 255 | xml:SSetupData | xml:SSetupData | chunked-3 | no | decoded | verified | xml | 10 | 10 |
+| 255 | none | text | chunked-3 | yes | decoded | unknown | - | 9 | 1 |
+| 255 | xml:WaveData | xml:WaveData | chunked-3 | yes | decoded | verified | xml | 6 | 1 |
+| 255 | format:edup | format:edup | chunked-3 | no | decoded | verified | - | 5 | 5 |
+| 255 | xml:CDamageDataManager | xml:CDamageDataManager | chunked-3 | no | decoded | verified | xml | 5 | 1 |
+| 255 | xml:GridAtlasInfo | xml:GridAtlasInfo | chunked-3 | no | decoded | verified | xml | 4 | 1 |
+| 255 | xml:CCoverProcessorTuning | xml:CCoverProcessorTuning | chunked-3 | no | decoded | verified | xml | 3 | 1 |
+| 255 | format:psin | format:psin | chunked-3 | yes | decoded | verified | - | 2 | 1 |
+| 255 | signature:Observed("mhiu") | signature:Observed("mhiu") | chunked-3 | no | decoded | unknown | - | 2 | 1 |
+| 255 | signature:Observed("sgd5") | signature:Observed("sgd5") | stored | no | decoded | unknown | - | 2 | 1 |
+| 255 | xml:CVehiclePerformanceMaps | xml:CVehiclePerformanceMaps | chunked-3 | no | decoded | verified | xml | 2 | 1 |
+| 255 | xml:ShoreWavePlacementData | xml:ShoreWavePlacementData | chunked-3 | no | decoded | verified | xml | 2 | 2 |
+| 255 | xml:VehicleControlsInfo | xml:VehicleControlsInfo | chunked-3 | yes | decoded | verified | xml | 2 | 1 |
+| 255 | xml:unvalidated | xml:unvalidated | chunked-3 | no | decoded | tentative | - | 2 | 1 |
+| 255 | none | text | chunked-4 | no | decoded | unknown | - | 1 | 1 |
+| 255 | signature:Observed("sps1") | signature:Observed("sps1") | chunked-3 | no | decoded | unknown | - | 1 | 1 |
+| 255 | xml:ActionCoordinator__ActionCoordinatorData | xml:ActionCoordinator__ActionCoordinatorData | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:BoatHullBlackList | xml:BoatHullBlackList | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CAimUpperBodyDataBlock | xml:CAimUpperBodyDataBlock | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CAnimSceneAttachSlotSetManager | xml:CAnimSceneAttachSlotSetManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CAnimalAnimationContexts | xml:CAnimalAnimationContexts | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CAnimalAttackBehaviours | xml:CAnimalAttackBehaviours | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CAttachmentSlotData | xml:CAttachmentSlotData | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CBaitingInfo | xml:CBaitingInfo | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CBodyAnimConstraintInfoStateSetManager | xml:CBodyAnimConstraintInfoStateSetManager | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CBreakableVehicleDoorLockManagerData | xml:CBreakableVehicleDoorLockManagerData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CClimbTuneMgr | xml:CClimbTuneMgr | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CCombatInfoMgr | xml:CCombatInfoMgr | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CContentsOfWeatherXmlFile | xml:CContentsOfWeatherXmlFile | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CConversationDictionary | xml:CConversationDictionary | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CConversationList | xml:CConversationList | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CDiscoverableCollection | xml:CDiscoverableCollection | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CDoorInteractionDataList | xml:CDoorInteractionDataList | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CDrivingStyleCollection | xml:CDrivingStyleCollection | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CDynamicScenarioManager | xml:CDynamicScenarioManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CEnergyConfigInfos | xml:CEnergyConfigInfos | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CEntityComponentLodManagerData | xml:CEntityComponentLodManagerData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CFallenSnowData | xml:CFallenSnowData | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CFiringPatternInfoManager | xml:CFiringPatternInfoManager | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CFleeDecisionMakerData | xml:CFleeDecisionMakerData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CFluidVesselManager | xml:CFluidVesselManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CGarageInitDataList | xml:CGarageInitDataList | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CGraphicsDefinitionsData | xml:CGraphicsDefinitionsData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CHazardNodes | xml:CHazardNodes | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CHeadbobConditionManager | xml:CHeadbobConditionManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CHealthConfigInfo | xml:CHealthConfigInfo | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CIdlePreferenceManager | xml:CIdlePreferenceManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CLadderMetadataManager | xml:CLadderMetadataManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CLadderRailsMetadataManager | xml:CLadderRailsMetadataManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CLassoDataManager | xml:CLassoDataManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CMissions | xml:CMissions | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CMoodConditionManager | xml:CMoodConditionManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CMovieQualityVariationMap | xml:CMovieQualityVariationMap | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CObjectComponentSetManager | xml:CObjectComponentSetManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPairedPedDataBlock | xml:CPairedPedDataBlock | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CParkingSplines | xml:CParkingSplines | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedAccuracyManager | xml:CPedAccuracyManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedArmourMetaData | xml:CPedArmourMetaData | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedBreathingTypes | xml:CPedBreathingTypes | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedComponentSetManager | xml:CPedComponentSetManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedDensityScoringConfigMap | xml:CPedDensityScoringConfigMap | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedFormationInfoManager | xml:CPedFormationInfoManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedHeadbobSettingsManager | xml:CPedHeadbobSettingsManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedInventoryLoadOutManager | xml:CPedInventoryLoadOutManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedMoodConditionTreesManager | xml:CPedMoodConditionTreesManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedMoodSettingsManager | xml:CPedMoodSettingsManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedMotivationInfoManager | xml:CPedMotivationInfoManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedScheduleInfoManager | xml:CPedScheduleInfoManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedSpeedDataBlock | xml:CPedSpeedDataBlock | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedTimeWarpSettingsManager | xml:CPedTimeWarpSettingsManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPedVariationBodyTypeManager | xml:CPedVariationBodyTypeManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPersonaEnumValuesMap | xml:CPersonaEnumValuesMap | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CPlayerDiscoverableDataCollection | xml:CPlayerDiscoverableDataCollection | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CProceduralInfo | xml:CProceduralInfo | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CScatteringTransmittance__FogVolumeListData | xml:CScatteringTransmittance__FogVolumeListData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CScenarioPropDataManager | xml:CScenarioPropDataManager | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CSceneTerrainAnalyzerMgrDataInstance | xml:CSceneTerrainAnalyzerMgrDataInstance | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CScenicViewManager | xml:CScenicViewManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CSearchPointOfInterestRuleSet | xml:CSearchPointOfInterestRuleSet | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CSnowTrackData | xml:CSnowTrackData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CStandardPosesManager | xml:CStandardPosesManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CTVPlaylistContainer | xml:CTVPlaylistContainer | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CTacticalAnalysisDistributionStore | xml:CTacticalAnalysisDistributionStore | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CTaskDataInfoManager | xml:CTaskDataInfoManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CTaskMoveLocalMovement__Tunables | xml:CTaskMoveLocalMovement__Tunables | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CTrainConfigs | xml:CTrainConfigs | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CTyreDataSet | xml:CTyreDataSet | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CUpperBodyIdleConditionManager | xml:CUpperBodyIdleConditionManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CUpperBodyIdleSettingsManager | xml:CUpperBodyIdleSettingsManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CVehicleAIHandlingEntry | xml:CVehicleAIHandlingEntry | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CVehicleBaseRatingsAndEstimatesMap | xml:CVehicleBaseRatingsAndEstimatesMap | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CVehicleBoneOffsetsArray | xml:CVehicleBoneOffsetsArray | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CVehicleComponentSetManager | xml:CVehicleComponentSetManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CVehicleDistantLightData | xml:CVehicleDistantLightData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CVehiclePointsMeta | xml:CVehiclePointsMeta | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CWeaponActionHashToIndexMappings | xml:CWeaponActionHashToIndexMappings | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Clock__Filter__Presets | xml:Clock__Filter__Presets | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Combat__GoalData__Store | xml:Combat__GoalData__Store | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Combat__Settings__ActionStore | xml:Combat__Settings__ActionStore | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Confront__StyleCollection | xml:Confront__StyleCollection | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CoverShadowTunables | xml:CoverShadowTunables | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:CustomClouds | xml:CustomClouds | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:DiffractionProfiles | xml:DiffractionProfiles | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:EnvironmentalWaterDisturbManager | xml:EnvironmentalWaterDisturbManager | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:FogVolumeProfileList | xml:FogVolumeProfileList | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:GameShape__Data__LocationNameLoopkup | xml:GameShape__Data__LocationNameLoopkup | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:GameShape__Data__ManagerSettings | xml:GameShape__Data__ManagerSettings | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:GlintsProfiles | xml:GlintsProfiles | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:InteractionFoam_Tunables | xml:InteractionFoam_Tunables | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:InteriorGroups | xml:InteriorGroups | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:LUTColorblindnessVariationMap | xml:LUTColorblindnessVariationMap | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:LandingPageVideos | xml:LandingPageVideos | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:LightAnimationPresets | xml:LightAnimationPresets | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:LostTargetSearch__Tunables | xml:LostTargetSearch__Tunables | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:MainWaterTune | xml:MainWaterTune | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:MapState__Data__Templates | xml:MapState__Data__Templates | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:MaterialDataList | xml:MaterialDataList | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Mindset__CMindsetDictionary | xml:Mindset__CMindsetDictionary | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:ModelTagMappings | xml:ModelTagMappings | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:ModelTags | xml:ModelTags | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Modular__SM__AIBehaviour__LockControllerConfig | xml:Modular__SM__AIBehaviour__LockControllerConfig | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Modular__SM__AmbientCompanion__Profile__CBuddyMindsetProfileDictionary | xml:Modular__SM__AmbientCompanion__Profile__CBuddyMindsetProfileDictionary | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:OceanSimPresets | xml:OceanSimPresets | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:OceanWaveCalmingCurves | xml:OceanWaveCalmingCurves | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:PatchConstants | xml:PatchConstants | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:PathingStyleData | xml:PathingStyleData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:PedMotion__PedMotionData | xml:PedMotion__PedMotionData | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:PostFXSpline__Store | xml:PostFXSpline__Store | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:PromptInternal__PromptTunables | xml:PromptInternal__PromptTunables | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:RegionTintMap | xml:RegionTintMap | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Relationships__GroupsData | xml:Relationships__GroupsData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Respawn__MetaData | xml:Respawn__MetaData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:RumbleProfileList | xml:RumbleProfileList | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:SMandatoryPacksData | xml:SMandatoryPacksData | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:STPedMotionPredictionSetContainer | xml:STPedMotionPredictionSetContainer | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:STPedNavigationPredictiontPresetContainer | xml:STPedNavigationPredictiontPresetContainer | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:STS_Config | xml:STS_Config | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:SoftBoundTuningList | xml:SoftBoundTuningList | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:SpecialAbilityTagTargetsSettings | xml:SpecialAbilityTagTargetsSettings | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Sprinklers__RootData | xml:Sprinklers__RootData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:StudioConfigurationData | xml:StudioConfigurationData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Tactical__PointValidation__DataStore | xml:Tactical__PointValidation__DataStore | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:TargetScoring__ProfileDataStore_t_PedAccuracy__ScoringFactor__Enum | xml:TargetScoring__ProfileDataStore_t_PedAccuracy__ScoringFactor__Enum | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:TargetScoring__ProfileDataStore_t_PedTargetScoring__ScoringFactor__Enum | xml:TargetScoring__ProfileDataStore_t_PedTargetScoring__ScoringFactor__Enum | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:TextureGridInfo | xml:TextureGridInfo | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:TyreProfileList | xml:TyreProfileList | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:VehicleFragImpulseFunction | xml:VehicleFragImpulseFunction | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:WalkAndTalkProfileData | xml:WalkAndTalkProfileData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:WaterTessellationSettings__AllAllowancesAndThresholds | xml:WaterTessellationSettings__AllAllowancesAndThresholds | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:WeaponAnimations__ConfigData | xml:WeaponAnimations__ConfigData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:WeaponAnimations__FullbodyControllerData | xml:WeaponAnimations__FullbodyControllerData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:Witnesses__Informations | xml:Witnesses__Informations | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:aiNavIMapGroupData | xml:aiNavIMapGroupData | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:hrsSimTuneMgr | xml:hrsSimTuneMgr | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:naSpeechEventTypeBatchRequestParams | xml:naSpeechEventTypeBatchRequestParams | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:rage__MediaDecoderSettings | xml:rage__MediaDecoderSettings | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:rage__bgConfig | xml:rage__bgConfig | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:rage__crRetarget__SolversTunables | xml:rage__crRetarget__SolversTunables | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:rage__fragTuneStruct | xml:rage__fragTuneStruct | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:rage__fwRetargetCoordinatorConfig | xml:rage__fwRetargetCoordinatorConfig | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:rage__phMBS_MaterialParamsDatabase_Def | xml:rage__phMBS_MaterialParamsDatabase_Def | chunked-3 | yes | decoded | verified | xml | 1 | 1 |
+| 255 | xml:sCollisionEventScannerTuning | xml:sCollisionEventScannerTuning | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:sPedDamageModifiers | xml:sPedDamageModifiers | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:sPedDistractionModifiers | xml:sPedDistractionModifiers | chunked-3 | no | decoded | verified | xml | 1 | 1 |
+| 255 | xml:time_data | xml:time_data | chunked-3 | no | decoded | verified | xml | 1 | 1 |
 
 Samples of type 255 as `format:adat`:
 - `audio.rpf!0!0`: 315,488 bytes, head `41444154010025ff020000004000000000000300a54329040000000018811d53`

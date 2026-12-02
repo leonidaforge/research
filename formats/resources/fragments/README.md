@@ -5,7 +5,7 @@ census of the installation counts 55,488 type-3 entries in 265 archives. The
 survey read 7,311 of those rows from 28 archives: all 5,553 rows of the 27
 extracted archives of the inventory expansion, plus all 1,758 rows of
 `data.rpf!26`. Every read row holds the root and member form below. The type ID
-is a local CLI assignment, not a format identity.
+is a local row label, not a format identity.
 
 A first iteration decoded 40 rows of one nested archive and built the layout
 table from the 24 of those that hold a member drawable. The wider runs confirm

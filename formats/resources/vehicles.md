@@ -1,119 +1,30 @@
 # Vehicle resources
 
-Vehicle bodies are fragments stored in unresolved top-level rows of `levels.rpf`.
-They are not the entries under `levels/americas/vehicles/vehicle_assets.rpf`,
-which holds add-on parts, and they are not in `packs.rpf`, whose fragment and
-dictionary archives hold characters and clothing.
+Vehicle bodies are fragments. A type-3 fragment in an unresolved top-level row of
+`levels.rpf` holds the body drawable, and its member drawable can carry a
+skeleton. The generic fragment and skeleton layouts, and the transformation rules
+that compose a pose, are in [fragments](fragments/README.md) and
+[skeletons](skeletons/README.md).
 
-All findings below are **Private-evidence supported** against the Scarlett build
-`e95020b2`. No engine code path for vehicle loading was traced.
+The entity mapping — which row holds which model, the entry naming, the wheel
+joint names and hashes, the wheel asset associations and the measured pivots —
+is exporter documentation. See `exporter/docs/VEHICLE-PREVIEWS.md`.
 
-## Discovery
+## Demonstrated transform
 
-A vehicle archive is a type 0 row of `levels.rpf` whose name is unresolved.
-Sampling the first root rows finds terrain and props only; that sampling bias is
-why earlier searches reported no vehicle models.
+On the `akane_hi.#ft` sample the body's skeleton stores the wheel joints and
+their inverse-bind matrices. The pivot of a wheel is the translation row of the
+inverted inverse-bind matrix. This confirms the skeleton transform conventions in
+[skeletons](skeletons/README.md) on a vehicle sample; it adds no vehicle-specific
+encoding.
 
-A content scan of all 73 unresolved top-level rows found vehicle fragments in 46
-of them. Each archive holds one to six vehicles. Examples:
+All findings are **Private-evidence supported** against build `e95020b2`. No
+engine loading path was traced.
 
-| Top-level row | Logical size | Models named by fragment headers                     |
-| ------------- | ------------ | ---------------------------------------------------- |
-| 430           | 28,316,096   | `akane`, `blista2`                                   |
-| 618           | 349,138,304  | `buffalo`, `emperor`, `impaler5`, `intruder`, `sultan` |
-| 620           | 15,808,976   | `raiden`, `schutzen`                                 |
-| 690           | 53,683,584   | `clarion`, `rhode`, `speeder700gt`, `squalo`         |
-| 740           | 73,142,448   | `cheetah2`, `coquette2`                              |
+| Sample         | SHA-256 of the extracted logical bytes                              |
+| -------------- | ------------------------------------------------------------------- |
+| `akane_hi.#ft` | `EACD1125B0A250210B94F84E41FCD4D187D2BA891C9C73A600146679D2A34D91` |
 
-## Archive layout
-
-A vehicle archive contains type 3 fragments.
-
-| Entry                    | Role                                                | Status    |
-| ------------------------ | --------------------------------------------------- | --------- |
-| `<model>_hi.#ft`         | Highest-detail body; carries the wheel skeleton      | Confirmed |
-| `<model>_mid.#ft`        | Medium-detail body                                  | Confirmed |
-| `<model>.#ft`            | Low-detail body                                     | Confirmed |
-| `<model>_<part>_hi.#ft`  | Bumpers, skirts, spoilers, exhausts, roof parts     | Confirmed |
-| type 11                  | Metadata rows                                       | Confirmed |
-
-`akane_hi.#ft` is 8,316,528 logical bytes at `levels.rpf` row 430, inner row 107.
-Its fragment root reports one component, three meshes, and wheel bones in the
-skeleton.
-
-## Wheel skeleton
-
-The drawable header is at system `+0x3F5C0` in the Akane sample. Its `+0x18`
-pointer selects the skeleton header. The header fields below are confirmed on
-that sample.
-
-| Offset from skeleton header | Width | Content                         |
-| --------------------------- | ----- | ------------------------------- |
-| `+0x28`                     | 8     | Pointer to the bone array       |
-| `+0x30`                     | 8     | Pointer to the inverse bind array |
-| `+0x6C`                     | 2     | Joint count                     |
-| `+0x6E`                     | 2     | Joint count, repeated           |
-
-Each bone record is `0x50` bytes. The joint hash is at `+0x1C`, the parent index
-at `+0x46`, and the record index at `+0x48`. Each inverse bind matrix is 64 bytes:
-a 3x4 affine transform stored row-major, with the translation in the last row.
-
-A wheel pivot is the translation row of the inverted inverse bind matrix.
-
-Wheel joint hashes:
-
-| Bone        | Hash         |
-| ----------- | ------------ |
-| `wheel_lf`  | `0xC5632281` |
-| `wheel_rf`  | `0x07F7A965` |
-| `wheel_lr`  | `0x6512E1D6` |
-| `wheel_rr`  | `0x638BE088` |
-| `wheel_lm1` | `0x65A722CD` |
-| `wheel_rm1` | `0xAD5C9421` |
-| `wheel_lm2` | `0x545B8036` |
-| `wheel_rm2` | `0xA9030B6E` |
-| `wheel_lm3` | `0xCA346BE2` |
-| `wheel_rm3` | `0xF73DA7E2` |
-
-Akane carries `wheel_lf`, `wheel_rf`, `wheel_lr`, and `wheel_rr` at skeleton
-indices 246, 280, 305, and 325. Their pivots are `±0.74` on X, `+1.29` front and
-`-1.26` rear on Y, and `-0.48` on Z.
-
-## Wheel assets
-
-Wheels are shared drawables, not part of the body archive. They are all type 2
-rows of `levels.rpf` row 1302.
-
-| Sample                  | Inner row | Logical size | Header                  |
-| ----------------------- | --------- | ------------ | ----------------------- |
-| `rim_street_035_hi`     | 1         | 468,688      | `rim_street_035_hi.#dr` |
-| `tyre_lowpro_001_hi`    | 40        | 141,008      | `tyre_lowpro_001_hi.#dr` |
-
-A low-profile tyre of 21 KB (`tyre_track_001`) has no mesh-blob marker, so its
-system/graphics boundary is not inferable from the payload alone. Larger `_hi`
-tyres carry the marker and split.
-
-## Sample digests
-
-| Sample                    | SHA-256 of the extracted logical bytes              |
-| ------------------------- | --------------------------------------------------- |
-| `akane_hi.#ft`            | `EACD1125B0A250210B94F84E41FCD4D187D2BA891C9C73A600146679D2A34D91` |
-| `rim_street_035_hi.#dr`   | `FBA9AF8F1613CE52771E8917EC4E9DE3FA6E4D35077E0EE99C7FFD624F5CAFF3` |
-| `tyre_lowpro_001_hi.#dr`  | `CD786167750B99E4836526A431471BB6E357FA552D86E320C9A871A3E506709E` |
-
-## Rendering
-
-Rendering and preview generation are exporter documentation and live in the `exporter` repository. The research facts are the body and wheel structure above: a body is a fragment, the wheel skeleton names its joints, and the shared wheel assets are type-2 rows of `levels.rpf` row 1302.
-
-## Open items
-
-- The paint Diffuse key `0x5D7A3A87CC19967D` resolves in no extracted store. It
-  appears only as a shader reference inside type 4 drawables in `packs.rpf`, so
-  the dictionary that holds it is still unlocated.
-- Six canonical vehicles have no body fragment: `catcher`, `cutterpredator`,
-  `metrotrain`, `predator`, `speeder` and `zale`. Four are boats, one is a train.
-- Per-model wheel and tyre selection is not resolved. The shared kits are decoded,
-  but which kit a model uses is not established.
-- ZMT metadata and per-model handling files are not identified.
-- Boats and aircraft have no wheel bones.
+The digests of the wheel drawables and the per-model pivots are recorded with the
+exporter mapping.
 

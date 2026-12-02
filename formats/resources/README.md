@@ -100,7 +100,7 @@ The pointer at `+0x38` leads to a sequence of 16-byte records in the system segm
 - The page slots are zero in every stored resource. Their runtime content and the exact slot width cannot be checked from data.
 - One `textures.rpf` nested row at entry `0x1000` declares one page more than the payload stores; the counterexample is in [pages.md](pages.md#counterexample-a-declared-page-with-no-stored-chunk). Its archive row locator is not retained (Probable).
 - A page of exactly 32 MiB cannot be distinguished from a split page by stream length alone.
-- A stored page can be raw (not a zlib stream). A reader that only finds zlib streams loses that page; the current CLI reports `partial` for such a row although the bytes are present (RES-F24, RES-F25).
+- A stored page can be raw (not a zlib stream). A reader that only finds zlib streams loses that page and reports `partial` although the bytes are present (RES-F24, RES-F25).
 - No packed page, one stream covering two declared pages, was observed. The packing rule is untested (RES-F27).
 - The 0DRP root header and the records behind `+0x38` were read on three resources. The `u16` values, the `+0x20` word and the `+0` and `+4` record values are not established as general semantics (RES-F29, RES-F30, RES-F31).
 - The tiling population is type 73 only. Type 11 and type 74 samples are too few to state a tiling rule.
