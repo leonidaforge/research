@@ -141,7 +141,8 @@ A dictionary archetype uses `assetType` 3 and `drawableDictionary64`. For the
 sampled `n03_e04` terrain table:
 
 1. the table holds 80 dictionary archetypes;
-2. all 80 dictionary hashes match a `zdd` name in the same metadata archive;
+2. all 80 dictionary hashes match a `zdd` name in the group archive
+   `n01_e01_n04_e04.rpf`;
 3. archetype `0x478E2B15` resolves to `n03_e04_001_slod_children.zdd`;
 4. the dictionary member hash `0x478E2B15` equals `joaat("n03_e04_001_lod")`;
 5. the member drawable decodes to 365 vertices and 513 triangles.
