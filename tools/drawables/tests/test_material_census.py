@@ -58,6 +58,19 @@ class MaterialCensusTests(unittest.TestCase):
         with self.assertRaises(material_census.CensusError):
             material_census.census(path)
 
+    def test_counts_every_entry_of_a_manifest_beyond_the_former_cap(self):
+        # A long manifest is not a malformed one: the census counts what the
+        # manifest declares.
+        absent = os.path.join(self.temp.name, "absent.bin")
+        manifest = self.manifest(
+            [
+                {"id": f"entry-{index}", "file": absent, "system_length": 16}
+                for index in range(65_537)
+            ]
+        )
+        entries = material_census.read_manifest(manifest)
+        self.assertEqual(len(entries), 65_537)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -22,8 +22,6 @@ from collections import Counter
 
 from drawable_inspect import Inspector, DrawableError, MAX_INPUT
 
-MAX_ENTRIES = 1 << 16
-
 
 class CensusError(Exception):
     pass
@@ -36,8 +34,6 @@ def read_manifest(path: str):
             line = line.strip()
             if not line:
                 continue
-            if len(entries) >= MAX_ENTRIES:
-                raise CensusError(f"the manifest exceeds the {MAX_ENTRIES}-entry cap")
             try:
                 record = json.loads(line)
             except json.JSONDecodeError as error:

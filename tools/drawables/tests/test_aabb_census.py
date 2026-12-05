@@ -82,6 +82,19 @@ class CensusTests(unittest.TestCase):
         self.assertEqual(len(summary["errors"]), 1)
         self.assertEqual(summary["errors"][0]["id"], "missing")
 
+    def test_counts_every_entry_of_a_manifest_beyond_the_former_cap(self):
+        # A long manifest is not a malformed one: the census counts what the
+        # manifest declares.
+        absent = os.path.join(self.temp.name, "absent.bin")
+        path = self.manifest(
+            [
+                {"id": f"entry-{index}", "file": absent, "system_length": 16}
+                for index in range(65_537)
+            ]
+        )
+        entries = aabb_census.read_manifest(path)
+        self.assertEqual(len(entries), 65_537)
+
 
 if __name__ == "__main__":
     unittest.main()
