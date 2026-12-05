@@ -26,7 +26,6 @@ OFFSET_MASK = 0x0FFF_FFFF
 SYSTEM_BASE = 0x5000_0000
 BONE_LEN = 0x50
 MATRIX_LEN = 0x40
-MAX_BONES = 4096
 ROOT_PARENT = 0xFFFF
 WEIGHT_TOTALS = (255, 127)
 
@@ -113,10 +112,17 @@ def max_delta(a, b):
 
 
 def read_bones(system, base):
-    """Reads bone records until the index sequence breaks or the cap is hit."""
+    """Reads bone records until the index sequence breaks or the segment ends.
+
+    The skeleton says how many bones it holds: the records are consecutive in
+    the system segment and each carries its own index, so the sequence and the
+    segment length are the bounds. A record that runs past the segment end is
+    reported; nothing is dropped for its count.
+    """
     bones = []
     issues = []
-    for index in range(MAX_BONES):
+    index = 0
+    while True:
         at = base + index * BONE_LEN
         if at + BONE_LEN > len(system):
             issues.append({"code": "truncated", "at": at})
@@ -139,6 +145,7 @@ def read_bones(system, base):
                 "flags": [u16(system, at + 0x40 + 2 * n) for n in range(4)],
             }
         )
+        index += 1
     if not bones:
         issues.append({"code": "no_bones"})
     return bones, issues

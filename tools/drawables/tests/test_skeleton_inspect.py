@@ -128,5 +128,54 @@ class InspectTests(unittest.TestCase):
             si.inspect(b"\x00" * 16, 32)
 
 
+def build_large_skeleton(count, truncated=False):
+    """A fragment whose skeleton holds `count` bones, optionally cut short."""
+    bones_at = 0x400
+    parents_at = bones_at + count * si.BONE_LEN
+    system = bytearray(parents_at + count * 2)
+    struct.pack_into("<Q", system, 0x08, system_ptr(0x30))
+    struct.pack_into("<Q", system, 0x18, system_ptr(0x40))
+    struct.pack_into("<Q", system, 0x40 + 0x18, system_ptr(SKELETON))
+    struct.pack_into("<I", system, SKELETON + 0x10, 1)
+    struct.pack_into("<I", system, SKELETON + 0x18, 0x20)
+    struct.pack_into("<I", system, SKELETON + 0x1C, count * 2)
+    struct.pack_into("<Q", system, SKELETON + 0x28, system_ptr(bones_at))
+    struct.pack_into("<Q", system, SKELETON + 0x40, system_ptr(parents_at))
+    for index in range(count):
+        at = bones_at + index * si.BONE_LEN
+        for slot in range(4):
+            struct.pack_into("<f", system, at + 4 * slot, 0.0)
+        for slot in range(3):
+            struct.pack_into("<f", system, at + 0x10 + 4 * slot, float(index))
+            struct.pack_into("<f", system, at + 0x20 + 4 * slot, 1.0)
+        struct.pack_into("<I", system, at + 0x1C, index + 1)
+        parent = si.ROOT_PARENT if index == 0 else index - 1
+        struct.pack_into("<H", system, at + 0x46, parent)
+        struct.pack_into("<H", system, at + 0x48, index)
+        struct.pack_into("<H", system, at + 0x4A, index + 1)
+        struct.pack_into("<H", system, parents_at + index * 2, parent)
+    if truncated:
+        # The segment ends inside the last record.
+        del system[-(si.BONE_LEN // 2) :]
+    return bytes(system), bones_at
+
+
+class BoneCountTests(unittest.TestCase):
+    def test_reads_a_skeleton_larger_than_the_former_bone_cap(self):
+        count = 4096 + 128
+        system, bones_at = build_large_skeleton(count)
+        bones, issues = si.read_bones(system, bones_at)
+        self.assertEqual(len(bones), count)
+        self.assertEqual(issues, [])
+        self.assertEqual(bones[-1]["index"], count - 1)
+        self.assertEqual(bones[-1]["parent"], count - 2)
+
+    def test_a_record_past_the_segment_end_is_reported(self):
+        system, bones_at = build_large_skeleton(8, truncated=True)
+        bones, issues = si.read_bones(system, bones_at)
+        self.assertEqual(len(bones), 7)
+        self.assertEqual([issue["code"] for issue in issues], ["truncated"])
+
+
 if __name__ == "__main__":
     unittest.main()

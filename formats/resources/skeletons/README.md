@@ -81,11 +81,13 @@ same two skeletons are the only ones whose stored transforms are degenerate
 they contributed was not a bone. The parser now stops at the bound and reports
 `BoneArrayOverrun` with both counts, so nothing is dropped silently.
 
-A walk can also stop early. A discontinuity in the index sequence, a record past
-the segment end and the `MAX_BONES` cap each end or bound the walk, and the cap
-is reported when a record continues past it. A truncated array that keeps a
-consistent index sequence is not distinguishable from a shorter skeleton by the
-records alone; the neighbouring arrays are what catches it.
+A walk can stop early. A discontinuity in the index sequence and a record past
+the segment end each end or bound the walk, and a record that runs past the end
+is reported as `truncated`. The records carry their own index and are
+consecutive, so the count is whatever the segment holds: no separate bone-count
+cap applies. A truncated array that keeps a consistent index sequence is not
+distinguishable from a shorter skeleton by the records alone; the neighbouring
+arrays are what catches it.
 
 | Offset | Size | Content                                                    |
 | -----: | ---: | ---------------------------------------------------------- |
