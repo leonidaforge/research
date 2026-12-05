@@ -713,3 +713,53 @@ class PointerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DeclaredCountTests(DrawableCase):
+    """A declared count is bounded by the segment it addresses, not by a parser cap."""
+
+    def report_of(self, fixture, patch):
+        system, graphics = fixture.build()
+        at = patch[0](di.analyze(self.write(system, graphics), SYSTEM_SIZE))
+        patched = self.patched(system, graphics, lambda data: struct.pack_into("<H", data, at + patch[1], patch[2]))
+        return patched
+
+    def test_lod_group_declares_more_models_than_the_former_cap(self):
+        fixture = Fixture()
+        report = self.report_of(
+            fixture,
+            (lambda parsed: parsed["lod_slots"][0]["offset"], 0x08, 2000),
+        )
+        lod = report["lod_slots"][0]
+        codes = self.issue_codes(report)
+        self.assertEqual(lod["model_count"], 2000)
+        self.assertIn("array_outside", codes)
+        self.assertNotIn("lod_count", codes)
+        self.assertLess(lod["model_array_entries"], 2000)
+        self.assertLessEqual(len(lod["models"]), lod["model_array_entries"])
+
+    def test_shader_group_declares_more_shaders_than_the_former_cap(self):
+        fixture = Fixture()
+        report = self.report_of(
+            fixture,
+            (lambda parsed: parsed["header"]["shader_group"]["offset"], 0x18, 300),
+        )
+        group = report["materials"]
+        codes = self.issue_codes(report)
+        self.assertEqual(group["shader_count"], 300)
+        # The former cap refused the group; now the declared count is reported and every pointer that
+        # the segment holds is read, whatever its content.
+        self.assertGreaterEqual(len(group["shaders"]), 2)
+        self.assertNotIn("shader_count", codes)
+
+    def test_parameter_table_declares_more_entries_than_the_former_cap(self):
+        fixture = Fixture()
+        report = self.report_of(
+            fixture,
+            (lambda parsed: parsed["materials"]["shaders"][0]["parameter_table"]["offset"], 0x04, 5000),
+        )
+        parameters = report["materials"]["shaders"][0]["parameters"]
+        self.assertIsNotNone(parameters)
+        self.assertEqual(parameters["total"], 5000)
+        # The pair records run past the system segment, so the read stops there and says so.
+        self.assertIn("parameter_table", self.issue_codes(report))

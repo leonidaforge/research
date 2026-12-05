@@ -53,10 +53,6 @@ PARAMETER_PAIR_LEN = 8
 
 GRAPHICS_MARKER = b"\x42\x40\x00\x00"
 
-MAX_MODELS = 1024
-MAX_GEOMETRIES = 1024
-MAX_SHADERS = 256
-MAX_PARAMETERS = 4096
 MAX_MARKER_HITS = 1 << 20
 MAX_INPUT = 512 << 20
 
@@ -328,9 +324,6 @@ class Inspector:
         except DrawableError as err:
             self.add("lod_group", str(err))
             return None
-        if count > MAX_MODELS:
-            self.add("lod_count", f"{what} declares {count} models, above the {MAX_MODELS} cap")
-            return None
         models = []
         array_count = 0
         if model_array is not None:
@@ -374,9 +367,6 @@ class Inspector:
             flags = self.u64(offset + 0x30, self.system_len, what + " flags")
         except DrawableError as err:
             self.add("model", str(err))
-            return None
-        if count > MAX_GEOMETRIES:
-            self.add("model_count", f"{what} declares {count} geometries, above the {MAX_GEOMETRIES} cap")
             return None
         aabb_report = self.read_model_aabb(aabb, count, what) if aabb is not None else None
         geometries = []
@@ -743,9 +733,6 @@ class Inspector:
         except DrawableError as err:
             self.add("shader_group", str(err))
             return None
-        if count > MAX_SHADERS:
-            self.add("shader_count", f"{what} declares {count} shaders, above the {MAX_SHADERS} cap")
-            return None
         shaders = []
         array_count = 0
         if shader_list is not None:
@@ -821,9 +808,6 @@ class Inspector:
             total = self.u16(offset + 0x04, self.system_len, what + " total")
         except DrawableError as err:
             self.add("parameter_table", str(err))
-            return None
-        if total > MAX_PARAMETERS:
-            self.add("parameter_count", f"{what} declares {total} parameters, above the {MAX_PARAMETERS} cap")
             return None
         if texture_count > total:
             self.add(

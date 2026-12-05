@@ -141,8 +141,8 @@ observation, not a format signature.
 - A nonzero pointer that is not a decodable system or graphics value.
 - A pointer whose upper 32 bits are nonzero, whose selector is not `5` or `6`,
   or whose offset is outside its segment.
-- A model, geometry, shader or parameter count above the built-in cap.
-- A pointer array that overruns the system segment; the report is partial.
+- A pointer array that overruns the system segment; the report is partial and
+  says how many entries fit.
 - A shader whose `+0x04` word is not `0x6D657461`.
 - A vertex-buffer attribute range that does not match the declared buffer
   bytes.
@@ -165,7 +165,9 @@ header, a nonzero header zero word, an out-of-range geometry pointer, an
 out-of-range graphics pointer, a declared buffer-size mismatch, a truncated
 index buffer, a declaration entry that names no layout attribute and an AABB
 union mismatch. Separate tests cover the AABB and material census aggregations
-and manifest validation. They do not use game files.
+and manifest validation. They do not use game files. A model, shader and
+parameter count above the former parser caps is covered too: the declared count
+is reported and the read stops at the segment boundary.
 
 ## Limits
 
