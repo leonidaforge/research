@@ -218,3 +218,23 @@ id was also corrected: the fits cover formats 77, 83, 98 and 99. The control
 sample's dimensions are recorded as Probable because the arrangement inside a
 16-byte block is unknown, and mip selection is not established for its tile
 mode 0.
+
+## Entropy framing of the block-decompression classes
+
+The pass that identified the classes as platform block-decompression modes left
+the stream layout Unknown. This pass tested the framing published for that stream
+against stored bodies. The result is RDS5-F51.
+
+- The framing was taken from the platform patent US11234023B2 and the vendor
+  reference decoder `microsoft/silicon-rans`, as an attributed external
+  comparison. No third-party code or table is used, and the comparison is not
+  evidence about the container.
+- No fragment chain and no deinterleaved lane layout consumes the sampled body.
+  A per-fragment length field is contradicted by a constant second payload byte,
+  and the bodies carry neither a footer nor a length alignment.
+- This is a negative result about a hypothesis, not a description of the payload.
+  The class prefix that does exist stays Unknown. The probability tables of the
+  published model are withheld, so even a framing match would not make these
+  classes decodable from public descriptions alone.
+- The pass reproduced the zlib extent identity on 16,053 class-`0x20` blocks with
+  a stock zlib. It is recorded inside RDS5-F51 and is not a new claim about zlib.

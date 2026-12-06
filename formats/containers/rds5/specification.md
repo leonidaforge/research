@@ -261,7 +261,39 @@ and `0x5F`. In 3,000 sampled class-`0x1C` blocks the first byte is `0x30`, `0x31
 or `0x32` in 2,750 blocks and the second byte is one of the same three values in
 2,809 blocks. A candidate decoder MUST explain these leading bytes; a stream that
 starts at an arbitrary offset would not produce them.
+#### Entropy framing
 
+The platform block-decompression stream has a published framing: a sequence of
+fragments, each a 2- or 3-byte header followed by coded bytes, carrying a
+long-header flag, a state-reset flag, a 4-bit probability-model selector, a 2-bit
+symbol-width narrowing and an 8- or 16-bit fragment length, decoded from a 32-bit
+state that merges one byte whenever it falls below a fixed lower limit. The
+framing is public in the platform patent US11234023B2 and in the vendor reference
+decoder `microsoft/silicon-rans`; the per-(width, model) probability tables are
+not, and the patent states that their values depend on the implementation. This
+description is an attributed external comparison under `RESEARCH-POLICY.md`
+section "External references". It is not evidence about the container and is used
+only as a hypothesis.
+
+Run against the class-`0x04` body of block 6528 of `ttdb_terrain_6_7.ttpf`
+(343,982 bytes after padding), the framing does not reproduce the body
+(RDS5-F51):
+
+| Test | Combinations | Outcome |
+|---|---:|---|
+| Fragment chain, both bit orders, both length readings, headers counted or not, start offsets 0 to 64 | 520 walks | No walk consumes the body; the longest stop after 23 to 42 fragments |
+| Deinterleaved lane streams, 2 to 16 lanes, round sizes 1, 8, 16 and 32 | 224 layouts | One exact hit, on one lane of twelve, which matches the rate of chance |
+
+Two measurements contradict the framing outright. A per-fragment length cannot be
+constant, yet the second payload byte is `0xDE` in every sampled class-`0x04`
+block, and the second byte of class `0x1C` is one of `0x30` to `0x32` in about
+94% of them. Bodies also end without a footer and with uniform length residues
+modulo 8, 12 and 16, which a chain of 2- and 3-byte headers would not produce.
+
+The leading bytes are therefore a class prefix of unknown width, not a first
+fragment header. The entropy layer of these classes is **Unknown**. A reader MUST
+NOT add more start-offset or lane permutations as if they were a layout, and MUST
+NOT adopt a decoder that requires the withheld probability tables.
 #### Class to block unit
 
 For single-level blocks the declared virtual extent fits one block unit per
