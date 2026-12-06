@@ -199,3 +199,9 @@ Tools in `tools/` are original work under the repository license. They read inpu
 ## External references
 
 Third-party projects, such as tools for earlier RAGE formats, are read-only references unless their license permits reuse. Comparing architecture with them is fine. Their source, embedded keys and data are not copied. When a comparison relies on a third-party source, attribute it and treat it as a comparison, not as evidence about GTA VI.
+
+### BCPack constant exception
+
+For the BCPack decoder, the project owner authorizes lawfully usable externally derived format constants, including probability tables, codebooks, endpoint presets, dictionaries, index histories, control tables and similar fixed magic values. Their independent derivation and independent native bit-exact validation may be deferred. Record them as authorized magic values, not as independently established format knowledge. Comparison agreement with another decoder is not native proof.
+
+The exception covers fixed constants only. It does not authorize copying or directly porting external source code, incorporating game data, inventing table entries, accepting unverified algorithmic rules, or ignoring applicable license terms. Algorithmic rules remain subject to independent verification through native data, executable evidence or reproducible tests. Mandatory legal notices belong in the application's notice file and are not research citations.
