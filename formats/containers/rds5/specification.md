@@ -303,14 +303,19 @@ consuming 171,034 of 343,982 bytes and then stalls, so its symbol count is not
 evidence of valid output. Its table checks pass for all 144 model rows and 560
 reciprocal points, which rules out corrupted tables but not a wrong table choice.
 
-The unresolved transition is the state step that precedes each decoded symbol. The
-external reference applies a forward update to the state of the previous symbol
-before it renormalises and decodes the next one, in a two-phase clock, whereas
-this implementation renormalises and decodes in a single pass. A decoder that
-skips that step keeps its state low, emits symbols it cannot support, and stops
-requesting encoded bytes, which is the observed shape of the failure: complete
-symbol arrays with half the input consumed. That reading is a hypothesis about
-the cause; only the divergence points and the consumption figures are measured.
+The unresolved transition is downstream of the per-symbol state step, not at it. A
+candidate cause was tested and rejected: the suspicion that this implementation
+skips the forward update of the previous symbol. Its own control flow shows the
+opposite. It releases each held symbol at the start of the clock, applies the
+forward update there, and only then serves input and renormalises, which is the
+order the reference uses. That hypothesis is falsified, so the difference that
+remains lies in the request and release rules rather than in arithmetic order.
+Which of those rules diverges first is **Unknown**. The one measured asymmetry is
+that this implementation fills every lane's symbol array while consuming 171,034
+of 343,982 bytes, so it solicits input less often than the reference over the same
+symbol count. Instrumenting the reference to compare per-lane byte service was
+attempted and did not build; the failing patch and its compiler errors are kept in
+scratch, not here.
 The leading bytes are therefore not explained. The prefix statistics above remain
 the only established structure, and their field width and semantics are
 **Unknown**. A reader MUST NOT treat any start offset, lane order or header width
