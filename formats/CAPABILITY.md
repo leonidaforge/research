@@ -54,7 +54,7 @@ Findings are indexed per subject under [evidence/](../evidence/README.md); the f
 
 ## Evidence gaps
 
-- RDS5 storage classes `0x04` and `0x1C` are format-correlated transforms with no CPU decoder established; four other classes are undecoded, and no codec or object grammar is established.
+- RDS5 storage classes `0x04`, `0x0C`, `0x10`, `0x14`, `0x18` and `0x1C` each pair with one format family and store a payload smaller than the block extent; no payload codec is established, and no codec or object grammar is established for the class field or the texture payloads.
 - RPF9 payload families are classified from a bounded head; only the metadata, resource and XML documents are read further.
 - No engine allocation or validation path is traced for RAGE resources.
 - Rendering, writing and reconstruction beyond pages were not researched.

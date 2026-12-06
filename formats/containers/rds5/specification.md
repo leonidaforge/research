@@ -194,13 +194,13 @@ document does not name their payload format, does not assert a pixel format for
 them, and does not claim that they are compressed. Their payloads are not
 decoded in this iteration.
 
-### Classes `0x04` and `0x1C`
+### The undecoded classes
 
-The first-block correlation in the next subsection is the only format-level
-fact established for these two classes. `0x04` occurs on BC1 and BC1_SRGB
-descriptors and `0x1C` on BC7 and BC7_SRGB descriptors. Their stored content is
-smaller than the virtual length, so the class does transform the block bytes;
-it is not a second name for the BCn layout. The transform is not zlib, raw
+Six class ids are undecoded: `0x04`, `0x0C`, `0x10`, `0x14`, `0x18` and `0x1C`.
+Class `0x04` occurs on BC1 and BC1_SRGB descriptors and class `0x1C` on BC7 and
+BC7_SRGB descriptors; the other four are correlated the same way. Their stored
+content is smaller than the block extent, so the class does transform the block
+bytes; it is not a second name for the BCn layout. The transform is not zlib, raw
 DEFLATE, gzip, LZ4 or Brotli on the sampled blocks.
 
 A bounded static pass over the Scarlett executable located the RDS5 store
@@ -209,6 +209,73 @@ RVA `0x3BDD4E4`; both parse the header, records, descriptors and keys. The pass
 did not establish a CPU storage-class decode routine, and the class payloads
 remain **Unknown**. A reader MUST report the class and MUST NOT guess a codec
 from the associated BCn format.
+
+#### The class id is four times a family index
+
+On the whole 46-store corpus, every class other than `0x00` and `0x20` occurs
+with one format family only. Counts are block records that fall inside a
+descriptor's virtual range (RDS5-F47):
+
+| Class id | Family index | Formats | Blocks |
+|---|---:|---|---:|
+| `0x00` | 0 | 83, 98, 99 | 5 |
+| `0x04` | 1 | 71, 72 (BC1) | 100,020 |
+| `0x0C` | 3 | 77, 78 (BC3) | 35 |
+| `0x10` | 4 | 80 (BC4) | 77 |
+| `0x14` | 5 | 83 (two-plane BC4) | 325 |
+| `0x18` | 6 | 95, 96 | 268 |
+| `0x1C` | 7 | 98, 99 (BC7) | 5,120 |
+| `0x20` | 8 | every observed format | 908,603 |
+
+Family index 2 is unobserved. The numbering is consistent with a BCn family
+enumeration in which 2 is unused, but no field of the container names the
+enumeration, so this reading is **Probable**, not Confirmed. The correlation
+constrains any codec identification: a candidate that does not distinguish the
+families cannot explain why the class changes with the pixel format.
+
+#### Payload size against the declared extent
+
+For class `0x20` the inflated length equals the block's declared virtual extent.
+Four measured controls gave 12,288, 32,768, 131,072 and 262,144 bytes. For every
+other non-zero class the stored payload is a *data-dependent* fraction of that
+extent and is not aligned to 4, 8 or 16 bytes (RDS5-F47):
+
+| Class id | Blocks sampled | `virtual / payload` min | median | max |
+|---|---:|---:|---:|---:|
+| `0x04` | 3,000 | 1.118 | 1.505 | 3.028 |
+| `0x1C` | 3,000 | 1.010 | 1.105 | 2.052 |
+
+The variation rules out a fixed-size representation such as a nibble or
+half-block packing, and the absence of any container magic rules out the
+container codecs already rejected. On the sampled blocks the payload is a
+byte-granular stream whose length is not derivable from the extent. A reader
+MUST NOT assume that the payload is smaller than the extent; the same relation
+is not established for the other classes.
+
+#### Sampled payload prefixes
+
+Two signatures are reproducible and are recorded as constraints, not as codec
+identities. In 3,000 sampled class-`0x04` blocks the second payload byte is
+`0xDE` in every block; the first byte is one of a few small values between `0x1F`
+and `0x5F`. In 3,000 sampled class-`0x1C` blocks the first byte is `0x30`, `0x31`
+or `0x32` in 2,750 blocks and the second byte is one of the same three values in
+2,809 blocks. A candidate decoder MUST explain these leading bytes; a stream that
+starts at an arbitrary offset would not produce them.
+
+#### Native boundary
+
+The constructor disassembly shows metadata work only: it allocates
+`8 * record_count` bytes, reads `align_up(8 * record_count + 0x101F, 0x1000)`
+bytes, compares the first dword with `RDS5`, takes the payload size from `+0x08`
+with a 40-bit mask, and copies the 0x10-byte store header and the 0x10-byte ETPF
+header. No branch in it reads a record's class field. The sampled executable
+imports `XGCreateTextureComputer` from `xg_xs.dll`, `D3D12XboxCreateDevice` from
+`d3d12_xs.dll` and `DStorageGetFactory` from `XCRDAPI.dll`, so the title has a
+GPU texture-processing and storage path (RDS5-F48).
+
+No evidence ties that path to these payloads. Hardware or driver decoding
+remains a **hypothesis**; a missing CPU routine is not proof of it. The class
+payloads stay **Unknown**.
 
 ### The former 82-block anomaly
 
