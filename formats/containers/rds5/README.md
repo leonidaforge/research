@@ -80,6 +80,10 @@ textures a drawable references:
   bytes are identical. The corrected 4 KiB placement produced complete images
   for multi-level samples where the earlier mip layout returned only partial
   content.
+- Format 65 is the exception to the tile rule on the sampled rows: the
+  descriptors carry tile mode 0 or 2, but the one-byte level is linear. A 4 KiB
+  element reorder fragments the decoded detail images. A reader MUST treat
+  format 65 as linear and MUST NOT apply the tile reorder to it.
 - A full `.ttpf` census over the 46 stores below `data/ttdb` selected 38,542
   simple 2D, supported-format tile-0 descriptors. 38,303 have an encoded range
   equal to the 64 KiB mip-chain total, and all 38,542 fit within it. The corpus
@@ -117,7 +121,7 @@ Not decoded: the six undecoded storage classes, BCPack payloads, cube faces,
 | Key table | Sorted 64-bit keys confirmed in 56 of 56 stores with at least two descriptors. Key values are not published |
 | Descriptor first page | Every locator page is a block start in 357,115 of 357,115 descriptors |
 | Block size accounting | End record equals the 33-bit payload size in 57 of 57 stores |
-| Texture decoding | Level 0 of zlib/stored blocks decoded for BC1, BC3, BC4, BC5 and BC7 and several uncompressed DXGI formats through the tiled native layout. The six other storage classes and BCPack payloads are not decoded. One byte-level chain is also established for one texture |
+| Texture decoding | Level 0 of zlib/stored blocks decoded for BC1, BC3, BC4, BC5 and BC7 and uncompressed DXGI formats through the tiled native layout. Format 65 is `A8_UNORM`: one linear byte per texel on 119 sampled simple-2D descriptors, coherent as an alpha/detail image; the tile-mode field does not change it. The six other storage classes and any hardware block-compressed payloads are not decoded. One byte-level chain is also established for one texture |
 | Reconstruction of undecoded classes | Not supported |
 
 ## Boundaries

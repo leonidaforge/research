@@ -194,6 +194,22 @@ document does not name their payload format, does not assert a pixel format for
 them, and does not claim that they are compressed. Their payloads are not
 decoded in this iteration.
 
+### Classes `0x04` and `0x1C`
+
+The first-block correlation in the next subsection is the only format-level
+fact established for these two classes. `0x04` occurs on BC1 and BC1_SRGB
+descriptors and `0x1C` on BC7 and BC7_SRGB descriptors. Their stored content is
+smaller than the virtual length, so the class does transform the block bytes;
+it is not a second name for the BCn layout. The transform is not zlib, raw
+DEFLATE, gzip, LZ4 or Brotli on the sampled blocks.
+
+A bounded static pass over the Scarlett executable located the RDS5 store
+constructor at RVA `0xF435F0` and the ETPF chunk reader around
+RVA `0x3BDD4E4`; both parse the header, records, descriptors and keys. The pass
+did not establish a CPU storage-class decode routine, and the class payloads
+remain **Unknown**. A reader MUST report the class and MUST NOT guess a codec
+from the associated BCn format.
+
 ### The former 82-block anomaly
 
 The previous text treated 82 blocks that carried the old selector value 0 without

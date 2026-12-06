@@ -74,6 +74,7 @@ have no such consequence in this iteration.
 | Format id | Unit | Bytes | Extent fit | Independent consequence |
 |---|---|---|---|---|
 | 28 | L4 | 4 per texel | single-level rows fit; multi-level tile-0 rows do not all fit and are excluded | **none**; no independent test was run |
+| 65 | L1 | 1 per texel | 119 simple-2D descriptors in the 46-store census, 4 × 4 to 1,024 × 1,024; every first block is class `0x20`; the linear reading is coherent | DXGI 65 (`A8_UNORM`) and the one-byte extent agree; the tile-mode field does not change the reading on the sampled rows |
 | 54 | L2 | 2 per texel | sampled rows fit | **none**; no multi-level sample was tested |
 | 71 | B8 | 8 per 4 x 4 tile | total fits | BC1 candidate mip check passes on a private sample; BC4 single-channel and nibble candidates rejected |
 | 72 | B8 | 8 per 4 x 4 tile | total fits | BC1 candidate mip check passes on a private sample |
@@ -142,6 +143,7 @@ the decoded bytes; it does not identify a codec from engine evidence.
 | Format id | Descriptors | Reading | Observation |
 |---|---:|---|---|
 | 28 | 765 | linear RGBA8, four bytes per texel, row-major | the first `width * height * 4` bytes form one level; terrain, water and foliage surfaces decode to coherent images. Byte order R, G, B, A gives warm ground and blue-green water; reversed byte order does not. The remaining bytes in the page are not part of the first level. |
+| 65 | 119 | linear A8_UNORM, one byte per texel, row-major | every sampled descriptor is simple 2D and starts with a class-`0x20` block. A 1,024 × 1,024 interiors level and a 1,024 × 512 terrain level decode to coherent single-channel detail; the 4 KiB element reorder fragments both, so the sampled rows are **linear** even when the tile-mode field is 2. The reading is one byte per texel from the extent and matches DXGI format 65. |
 | 71, 72 | 46, 10 | BC1, 8-byte 4 x 4 blocks, row-major | a 256 × 256 format-72 descriptor decodes a coherent rock surface; a 1024 × 1024 format-71 descriptor decodes a normal-map-like surface. The F40 mip check already supports a BC1 row-major candidate. |
 | 80 | 41 | BC4, 8-byte 4 x 4 blocks, row-major | single-channel detail masks decode to coherent images. |
 | 83 | 4 | two-plane BC4, 16-byte 4 x 4 blocks, row-major | the sampled descriptors are kind 10 arrays, not simple 2D images; no image was validated. |
@@ -223,3 +225,6 @@ encoding remain speculative.
   class in their range are excluded from every count.
 - The 0x100 minimum slot and the prelude rule are Probable and may differ for
   formats not tested here.
+- Format 65 is read as one linear byte per texel. The tile-mode field is 0 or 2
+  on the sampled rows and does not change that reading; tile modes 1 and 3 were
+  not sampled for this format.
