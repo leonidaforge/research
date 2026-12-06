@@ -54,7 +54,7 @@ Findings are indexed per subject under [evidence/](../evidence/README.md); the f
 
 ## Evidence gaps
 
-- RDS5 storage classes `0x04`, `0x0C`, `0x10`, `0x14`, `0x18` and `0x1C` select platform block-decompression modes for BC1, BC3, BC4, BC5, BC6H and BC7 data. Their stream layout is not established and no software decoder exists, so no codec or object grammar is established for the class field or the texture payloads. The framing published for that platform stream was tested against a stored body and excluded, and its per-model probability tables are withheld, so the entropy layer is unlocated rather than only unimplemented (RDS5-F51).
+- RDS5 storage classes `0x04`, `0x0C`, `0x10`, `0x14`, `0x18` and `0x1C` select platform block-decompression modes for BC1, BC3, BC4, BC5, BC6H and BC7 data. Their stream layout is not established and no software decoder exists, so no codec or object grammar is established for the class field or the texture payloads. The fragment framing published for that class of codec was tested against one stored body and does not describe it; that negative covers only the tested field readings, start offsets and lane arrangements on that body, so the stream layout stays Unknown (RDS5-F51, RDS5-F52). A stored level is also not in raster block order, and the descriptor's tile mode must be applied before blocks are read (RDS5-F54).
 - RPF9 payload families are classified from a bounded head; only the metadata, resource and XML documents are read further.
 - No engine allocation or validation path is traced for RAGE resources.
 - Rendering, writing and reconstruction beyond pages were not researched.

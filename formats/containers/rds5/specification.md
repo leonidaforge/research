@@ -263,20 +263,16 @@ or `0x32` in 2,750 blocks and the second byte is one of the same three values in
 starts at an arbitrary offset would not produce them.
 #### Entropy framing
 
-The platform block-decompression stream has a published framing: a sequence of
+A published description of this class of entropy codec exists: a sequence of
 fragments, each a 2- or 3-byte header followed by coded bytes, carrying a
 long-header flag, a state-reset flag, a 4-bit probability-model selector, a 2-bit
 symbol-width narrowing and an 8- or 16-bit fragment length, decoded from a 32-bit
-state that merges one byte whenever it falls below a fixed lower limit. The
-framing is public in the platform patent US11234023B2 and in the vendor reference
-decoder `microsoft/silicon-rans`; the per-(width, model) probability tables are
-not, and the patent states that their values depend on the implementation. This
-description is an attributed external comparison under `RESEARCH-POLICY.md`
-section "External references". It is not evidence about the container and is used
-only as a hypothesis.
+state that merges one byte whenever it falls below a fixed lower limit. Its
+per-(width, model) probability tables are not published. That description was
+used as a hypothesis only. It is not evidence about this container.
 
-Run against the class-`0x04` body of block 6528 of `ttdb_terrain_6_7.ttpf`
-(343,982 bytes after padding), the framing does not reproduce the body
+Reading the class-`0x04` body of block 6528 of `ttdb_terrain_6_7.ttpf` (343,982
+bytes after padding) as one sequential fragment chain does not reproduce it
 (RDS5-F51):
 
 | Test | Combinations | Outcome |
@@ -284,16 +280,74 @@ Run against the class-`0x04` body of block 6528 of `ttdb_terrain_6_7.ttpf`
 | Fragment chain, both bit orders, both length readings, headers counted or not, start offsets 0 to 64 | 520 walks | No walk consumes the body; the longest stop after 23 to 42 fragments |
 | Deinterleaved lane streams, 2 to 16 lanes, round sizes 1, 8, 16 and 32 | 224 layouts | One exact hit, on one lane of twelve, which matches the rate of chance |
 
-Two measurements contradict the framing outright. A per-fragment length cannot be
-constant, yet the second payload byte is `0xDE` in every sampled class-`0x04`
-block, and the second byte of class `0x1C` is one of `0x30` to `0x32` in about
-94% of them. Bodies also end without a footer and with uniform length residues
-modulo 8, 12 and 16, which a chain of 2- and 3-byte headers would not produce.
+Two measurements contradict reading the body as a fragment chain. A per-fragment
+length cannot be constant, yet the second payload byte is `0xDE` in every sampled
+class-`0x04` block, and the second byte of class `0x1C` is one of `0x30` to `0x32`
+in about 94% of them. Bodies also end without a footer and with uniform length
+residues modulo 8, 12 and 16.
 
-The leading bytes are therefore a class prefix of unknown width, not a first
-fragment header. The entropy layer of these classes is **Unknown**. A reader MUST
-NOT add more start-offset or lane permutations as if they were a layout, and MUST
-NOT adopt a decoder that requires the withheld probability tables.
+The scope of that negative is narrow. It covers one body, start offsets 0 to 64,
+the field readings listed above, and lane arrangements of those shapes. It does
+not exclude fragment framing in general, another lane arrangement, another state
+initialisation or another model mapping. A pass that keeps the stored bytes and
+varies initial state, refill timing and per-lane input assignment is not covered
+by it, and is the case tested next.
+
+An independent implementation of the published transition rules was written from
+scratch and run against the same body (RDS5-F52). It produces 65,536 symbols per
+lane, of which 373,114 of 786,432 agree with an external decode of that body. Six
+of twelve lanes disagree on their very first symbol, one lane agrees for 12,816
+symbols and another for 18,499. Its terminal state is wrong: it consumes 171,034
+of 343,982 bytes and then stalls. The probability tables are not the disputed
+part, because the same implementation checks all 144 model rows and 560
+reciprocal points for internal consistency before decoding. The divergence begins
+in per-lane initialisation and input assignment.
+
+The leading bytes are therefore not explained. The prefix statistics above remain
+the only established structure, and their field width and semantics are
+**Unknown**. A reader MUST NOT treat any start offset, lane order or header width
+as established, and MUST NOT adopt a decoder whose tables are fitted to its own
+output.
+
+#### Level partition inside a descriptor
+
+A BC1 descriptor's stream area is one block or several blocks, and the split is
+deterministic for the sampled descriptors (RDS5-F53). Levels smaller than 16 KiB
+are packed into one tail block stored first, that tail is aligned up to 4 KiB,
+and every larger level is its own block, stored smallest first. Descriptor 2402 of
+`ttdb_terrain_6_7.ttpf` (1024 x 1024, seven levels) is the worked case:
+
+| Offset from descriptor base | Extent | Contents | Class |
+|---:|---:|---|---|
+| 0 | 12,288 | levels 3 to 6 packed (10,880 bytes) and aligned | `0x04` |
+| 12,288 | 32,768 | level 2 | `0x04` |
+| 45,056 | 131,072 | level 1 | `0x04` |
+| 176,128 | 524,288 | level 0 | `0x04` |
+
+The four extents sum to 700,416 bytes, which is
+`align_up(sum(max(level_size, 0x100)), 0x1000)` over the seven levels. The same
+rule reproduced the block extents of 302 of 400 sampled BC1 descriptors. The
+remaining 98 deviate, and every one of them is a small texture (the largest is
+128 x 256); their partition is **Unknown** and is not predicted by this rule.
+
+#### Block order inside a level
+
+A decoded level is not in raster order. The blocks follow the tiled placement of
+the platform, so reading a level as consecutive 4 x 4 blocks produces an
+unrelated image (RDS5-F54). Two controls establish this without involving any
+block-decompression decoder:
+
+- A class-`0x20` level of the same descriptor family, inflated by zlib and read
+  as raster BC1, renders as unstructured noise.
+- The same bytes, reordered by the sampled descriptor's tile mode, render a
+  legible glyph atlas.
+
+The control proves the block permutation, because the zlib bytes are correct by
+construction, and it proves that the shared 1024 x 1024 BC1 reader is correct. It
+does not prove anything about class `0x04` content beyond the ordering rule. A
+reader that displays a class-`0x04` level MUST apply the descriptor's tile mode
+before interpreting blocks.
+
 #### Class to block unit
 
 For single-level blocks the declared virtual extent fits one block unit per
