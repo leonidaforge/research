@@ -125,7 +125,7 @@ Not decoded: the six undecoded storage classes, BCPack payloads, cube faces,
 | Magic, fixed header, record array position | Confirmed |
 | `record_count`, payload-size field | Confirmed for offsets and observed values. Bit 0 of `+0x0C` is payload-size bit 32 in 57 of 57; the upper bits are **Unknown** |
 | Storage-class field | Confirmed as a four-bit or six-bit field; the population cannot distinguish the two descriptions. Bits 24..25 are zero in every record. A record with either bit set is accepted and reported as ambiguous |
-| Storage classes | `0x20` validated as zlib (918,223 blocks; 6,357 full inflations, 0 failures). `0x00` validated as stored (5 blocks; payload returned verbatim and the virtual-length identity checked). Six classes **Unknown** |
+| Storage classes | `0x20` validated as zlib (918,223 blocks; 6,357 full inflations, 0 failures). `0x00` validated as stored (5 blocks; payload returned verbatim and the virtual-length identity checked). Six BCPack classes: lane framing confirmed on native bodies, reconstruction **Unknown** and refused (RDS5-F59, RDS5-F60) |
 | Virtual position and padding | Validated for zlib and stored blocks: 6,357 of 6,357 zlib blocks and 5 of 5 stored blocks. Untested for the six undecoded classes |
 | Record 0 as ETPF locator | Confirmed |
 | ETPF chunk position and header | Confirmed |

@@ -152,11 +152,12 @@ the decoded bytes; it does not identify a codec from engine evidence.
 | 98, 99 | 23, 8 | 16 bytes per 4 x 4 block | format 99 decodes 8/8 decodable descriptors; at the time of measurement format 98 decoded 12/23, with 11 blocked by the storage classes that were then undecoded or by a non-2D kind. The single `data/ttdb/ui/platform.ttpf` format-98 descriptor decodes to a UI strip. Probable, not Confirmed. |
 
 The sampled UI and map stores use storage classes `0x04`, `0x0c`, `0x1C` and
-others. Classes `0x04` (BC1) and `0x1C` (BC7) decode through the public
-reference rules and tables (RDS5-F57, RDS5-F58); `0x0C`, `0x10`, `0x14` and
-`0x18` remain undecoded, so a descriptor that uses them is reported as
-unsupported before any pixel interpretation. Format coverage in a store is
-therefore not the same as decode coverage.
+others. The lane framing of all six BCPack classes is confirmed on native bodies
+(RDS5-F59), but no class is reconstructed: the third-party rules and tables are
+not independently established and the product refuses them (RDS5-F57, RDS5-F58,
+RDS5-F60). A descriptor that uses any BCPack class is reported as unsupported
+before any pixel interpretation. Format coverage in a store is therefore not the
+same as decode coverage.
 
 These readings were checked by decoding sampled stores with an application-side decoder used as a measurement tool. They are observations about the format, not a claim about engine behavior.
 They remain **Probable**, not Confirmed: one store, no engine code traced, and

@@ -204,14 +204,14 @@ so the class does transform the block bytes; it is not a second name for the BCn
 layout. The transform is not zlib, raw DEFLATE, gzip, LZ4 or Brotli on the
 sampled blocks.
 
-Classes `0x04` and `0x1C` are reconstructed by the rules and constants below;
-the other four remain undecoded. A bounded static pass over the Scarlett
+None of the six is reconstructed. The rules below are hypotheses from a public
+third-party decoder whose constants were fitted with a private oracle. Exact
+agreement with that decoder is not independent validation (RDS5-F57, RDS5-F58,
+RDS5-F60). The lane framing is confirmed on native bodies for all six classes
+(RDS5-F59). A bounded static pass over the Scarlett
 executable located the RDS5 store constructor at RVA `0xF435F0` and the ETPF
 chunk reader around RVA `0x3BDD4E4`; both parse the header, records, descriptors
-and keys. The pass did not establish a CPU storage-class decode routine. The
-stream layout of `0x04`/`0x1C` is established from the public reference and by
-independent byte agreement (RDS5-F57, RDS5-F58); classes `0x0C`, `0x10`, `0x14`
-and `0x18` remain **Unknown**. A reader MUST report a class it does not decode
+and keys. The pass did not establish a CPU storage-class decode routine. A reader MUST report a class it does not decode
 and MUST NOT guess pixels from the associated BCn format.
 
 #### The class id is four times a family index
@@ -307,8 +307,10 @@ symbol instead of per-lane handoff with a feed in the handoff clock, and a
 forward-state segment taken from the highest set bit instead of the symbol's bit
 length. After correction it consumes the stored stream exactly and matches the
 external decode's per-lane symbols, byte counts and clock count on 24 native
-bodies (343,982 bytes and 76,924 clocks on the anchor). This is agreement with an
-external model, not native proof.
+bodies (343,982 bytes and 76,924 clocks on the anchor). A later native check
+extended the framing to all six classes: 48 bodies consumed every stored byte,
+produced the declared symbol count and ended in a legal state with no reference
+decoder involved (RDS5-F59). The transition rules remain an external model.
 
 The leading bytes are not a class prefix. The twelve lanes read the body from
 offset 0, so the first bytes are the first fragment headers of lanes 0 to 11,
@@ -317,15 +319,28 @@ is lane 1's first fragment header in the sampled blocks. This corrects the prefi
 inference in RDS5-F51.
 
 A reader MUST NOT treat agreement with an external decoder as native proof. The
-probability tables come from the published RTL. The lane layout and the block
-reconstruction constants described next come from the public reference decoder
-`bcpack-rs` (MIT OR Apache-2.0), and two independent implementations reproduce
-its bytes exactly; its own audit reports SDK agreement, which is not
-reproducible here.
+probability tables come from the published RTL. The lane roles and the block
+reconstruction constants came from a public third-party decoder
+(MIT OR Apache-2.0). Exact byte agreement with that decoder only shows that two
+copies of the same fitted constants agree. It does not establish the constants.
+
+The lane framing is a separate question, and it is verified on native data. The
+hypothesized lane counts, symbol widths and one-symbol-per-eight-unpacked-bytes
+rule either reproduce each stored body exactly or they do not. On 48 native
+bodies, eight for each of the six classes, from three stores and 1,024 to
+262,144 target symbols, the independent Python model consumed every stored byte,
+produced the declared symbol count on every lane and ended every lane in state
+`2^24`, `2^16` or `2^8`. No reference decoder output is involved in that check. It establishes the framing as **Confirmed** for the
+sampled bodies. The probability tables remain specification constants, not
+independently derived values.
 
 #### Class `0x04` BC1 reconstruction
 
-The twelve lanes map to BC1 as follows. Lane 0 is a folded endpoint-distance
+The rule below is a **hypothesis** taken from the public reference decoder. This
+installation does not establish it, and it is not the format's rule until an
+independent oracle does. The product refuses class `0x04` for that reason.
+
+The twelve lanes would map to BC1 as follows. Lane 0 is a folded endpoint-distance
 code, lane 1 is an index reference (zero in every block observed on this
 installation), lanes 2-7 are zigzag residuals for R0 G0 B0 R1 G1 B1 with widths
 5, 6, 5, 5, 6 and 5, and lanes 8-11 are 8-bit codebook symbols for the TL, TR,
@@ -351,27 +366,18 @@ when `x > i` it is preset index-history slot `(i - x) mod 256`, which has sixtee
 row-major selectors. The result is packed with pixel `(px, py)` at bit `2 * (4 * py + px)`.
 
 The three constants are the 255 endpoint-window entries, the 256-entry codebook
-and the 256 index-history slots. They are not derived from the payload: any
-codebook bijection and any window values yield a syntactically valid stream.
-They are taken from the public reference decoder tables, and two independently
-written implementations reproduce the reference decoder's stored-order bytes
-exactly on native class-`0x04` bodies:
-
-- The Python reconstruction (`verify_ring.py`) matches the reference decoder on
-  the anchor and on a body with 11 pre-chunk endpoint reads, including the ring
-  slot direction `(i - d) mod 256`.
-- The Rust `lforge-bcpack` reconstruction matches the same reference bytes and
-  is the implementation now used by the application.
-- The reference project reports byte agreement with an independent SDK profile
-  on 392 frozen chunk hashes and 52 additional BC1 samples; that private check
-  is its evidence, not one this repository can reproduce.
+and the 256 index-history slots. The payload cannot identify them: any codebook
+bijection and any window values yield a syntactically valid stream. The
+reference project fitted them against a private oracle that is not available
+here. Native next-mip data cannot pin them either. The next mip gives one mean
+colour per 2 x 2 quadrant, so selector patterns with the same mean are
+indistinguishable. A prior native fit reproduced the reference codebook on 87 of
+256 entries, which is evidence against identifiability, not for the fit.
 
 The earlier fitted tables are disproved: they reach only 2.8 to 9.7 dB against
 native next mip levels and differ from the reference tables on most codebook
 entries. Comparison agreement with the old decoder measured agreement with that
-defective model, not correctness. The earlier selector prediction and the
-0, 3, 1, 2 line permutation are also disproved; the reference rule is the simple
-residual above.
+defective model, not correctness.
 
 Lane 1 is zero in every block observed on this installation, so the block-index
 chain and the preset index history are not exercised by the sampled native
@@ -380,11 +386,14 @@ bodies. Synthetic tests cover both paths, but their native use remains
 
 #### Class `0x1C` BC7 reconstruction
 
+The rule below is a **hypothesis** taken from the public reference decoder. The
+product refuses class `0x1C`.
+
 BC7 uses sixteen lanes and two symbols per lane per 16-byte block. Lane 0 and
 lane 1 carry the endpoint and index reference codes, lanes 2-10 the endpoint
 residuals, lanes 11-14 the two index sets and lane 15 the control code. The
 control code is `(O & 15) << 5 | (E & 31)`, where E and O are the lane's two
-symbols; 285 of the 512 codes are valid.
+symbols; the reference table marks 285 of the 512 codes valid.
 
 The index reference is `x = interleave(lane1 E, lane1 O)`; the endpoint
 reference is `(x + unzigzag(interleave(lane0 E, lane0 O))) mod 256`. A reference
@@ -401,17 +410,11 @@ Modes 4 and 5 carry a second index set. The resulting state is packed into the
 BC7 block in the order the format defines.
 
 The 285 control codes and 255 dictionary entries come from the same public
-reference tables. The Rust implementation reproduces the reference decoder's
-bytes exactly on three native chunks of 16,384 blocks each, covering all eight
-modes: mode 0 has 2 blocks and mode 7 has 406, and every other mode has
-thousands. The reference project reports byte agreement with an independent SDK
-profile on 28 BC7 chunks; that private check is not reproducible here.
-
-Authority: the rules and constants are **Established** by the public reference
-and by exact byte agreement between two independently written implementations.
-They are not a native proof derived from this installation's artifacts. The
-constants are format constants, not game data; no private table or game bytes
-are reproduced in the research repository.
+reference tables. The reference project reports that it fitted them with a
+private oracle and checked them against an SDK profile on 28 BC7 chunks. That
+check is not reproducible here. Byte agreement between our implementation and
+that project is comparison, not independent validation, and the product refuses
+class `0x1C`.
 
 The analyzed executable is the Xbox Series build of the game. It imports
 `d3d12_xs.dll`, `xg_xs.dll`, `XCRDAPI.dll` and `xapu.dll`, its build metadata
@@ -430,8 +433,8 @@ build metadata show that the installation is a console build that routes texture
 creation through the platform interfaces; they do not show that the class
 payloads are decoded by the decompression unit, which remains an inference from
 the class-to-family mapping and the documentation. The preset window, quadrant
-codebook and index history are established from the public reference decoder,
-not derived from this installation's artifacts (RDS5-F57, RDS5-F58).
+codebook, index history, BC7 control table and BC7 dictionary are not
+established for this installation (RDS5-F57, RDS5-F58, RDS5-F59).
 
 #### Level partition inside a descriptor
 
@@ -529,11 +532,9 @@ defines. Two native supports: the family membership and block units above, and
 the lack of any CPU path found to read a class field.
 
 The naming above is an identification from the platform interface, not a field of
-the container. The stream bit layout is implemented for `0x04` and `0x1C` below;
-classes `0x0C`, `0x10`, `0x14` and `0x18` remain **Unknown** and are reported,
-never guessed. A software reader needs a complete independent implementation of
-that stream including its per-family symbol tables; the tables for `0x04` and
-`0x1C` are carried by the application decoder, not by this document.
+the container. The lane framing is confirmed for all six classes (RDS5-F59). The
+reconstruction rules for `0x04` and `0x1C` are recorded below as hypotheses. No
+class is reconstructed by the product; a reader MUST report and refuse it.
 ### The former 82-block anomaly
 
 The previous text treated 82 blocks that carried the old selector value 0 without

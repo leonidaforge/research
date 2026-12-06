@@ -226,7 +226,7 @@ the stream layout Unknown. This pass tested the framing published for that strea
 against stored bodies. The result is RDS5-F51.
 
 - The framing was taken from the platform patent US11234023B2 and the vendor
-  reference decoder `microsoft/silicon-rans`, as an attributed external
+  reference RTL, as an attributed external
   comparison. No third-party code or table is used, and the comparison is not
   evidence about the container.
 - No fragment chain and no deinterleaved lane layout consumes the sampled body.
@@ -238,3 +238,22 @@ against stored bodies. The result is RDS5-F51.
   classes decodable from public descriptions alone.
 - The pass reproduced the zlib extent identity on 16,053 class-`0x20` blocks with
   a stock zlib. It is recorded inside RDS5-F51 and is not a new claim about zlib.
+
+## 2026-12-06: BCPack provenance review and withdrawal
+
+A review of the class-`0x04` and `0x1C` implementation found that the shipped BC1
+and BC7 constants came from a third-party decoder whose tables were fitted
+against a private oracle. That is not independent validation, and the project
+rules do not allow importing external data tables. The BC1 and BC7
+reconstruction was removed from the product, and the six BCPack classes are
+refused again.
+
+The lane framing was checked separately on native data. Forty bodies across the
+five classes other than BC1, eight each, consumed every stored byte, produced the
+declared symbol count and ended every lane in a legal state. That is RDS5-F59,
+and it uses no reference decoder output.
+
+RDS5-F57 and RDS5-F58 keep their comparison facts but no longer claim the
+constants are the format's. RDS5-F60 records the removal and the fixture effect.
+The reconstruction gate stays open because no independent oracle is available
+on this host.
