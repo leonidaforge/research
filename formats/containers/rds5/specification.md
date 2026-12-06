@@ -294,15 +294,23 @@ varies initial state, refill timing and per-lane input assignment is not covered
 by it, and is the case tested next.
 
 An independent implementation of the published transition rules was written from
-scratch and run against the same body (RDS5-F52). It produces 65,536 symbols per
-lane, of which 373,114 of 786,432 agree with an external decode of that body. Six
-of twelve lanes disagree on their very first symbol, one lane agrees for 12,816
-symbols and another for 18,499. Its terminal state is wrong: it consumes 171,034
-of 343,982 bytes and then stalls. The probability tables are not the disputed
-part, because the same implementation checks all 144 model rows and 560
-reciprocal points for internal consistency before decoding. The divergence begins
-in per-lane initialisation and input assignment.
+scratch and run against the same body (RDS5-F52). It disagrees with an external
+decode of that body at the first symbols of five of twelve lanes and, on two
+lanes, only after 12,816 and 18,499 symbols. Position-wise agreement over the full
+arrays is 373,114 of 786,432 slots, but that number compares arrays whose validity
+is not established. The implementation fills every lane's 65,536 slots while
+consuming 171,034 of 343,982 bytes and then stalls, so its symbol count is not
+evidence of valid output. Its table checks pass for all 144 model rows and 560
+reciprocal points, which rules out corrupted tables but not a wrong table choice.
 
+The unresolved transition is the state step that precedes each decoded symbol. The
+external reference applies a forward update to the state of the previous symbol
+before it renormalises and decodes the next one, in a two-phase clock, whereas
+this implementation renormalises and decodes in a single pass. A decoder that
+skips that step keeps its state low, emits symbols it cannot support, and stops
+requesting encoded bytes, which is the observed shape of the failure: complete
+symbol arrays with half the input consumed. That reading is a hypothesis about
+the cause; only the divergence points and the consumption figures are measured.
 The leading bytes are therefore not explained. The prefix statistics above remain
 the only established structure, and their field width and semantics are
 **Unknown**. A reader MUST NOT treat any start offset, lane order or header width
