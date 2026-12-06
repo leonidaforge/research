@@ -194,21 +194,25 @@ document does not name their payload format, does not assert a pixel format for
 them, and does not claim that they are compressed. Their payloads are not
 decoded in this iteration.
 
-### The undecoded classes
+### The block-decompression classes
 
-Six class ids are undecoded: `0x04`, `0x0C`, `0x10`, `0x14`, `0x18` and `0x1C`.
-Class `0x04` occurs on BC1 and BC1_SRGB descriptors and class `0x1C` on BC7 and
-BC7_SRGB descriptors; the other four are correlated the same way. Their stored
-content is smaller than the block extent, so the class does transform the block
-bytes; it is not a second name for the BCn layout. The transform is not zlib, raw
-DEFLATE, gzip, LZ4 or Brotli on the sampled blocks.
+Six class ids select a platform block-decompression stream: `0x04`, `0x0C`,
+`0x10`, `0x14`, `0x18` and `0x1C`. Class `0x04` occurs on BC1 and BC1_SRGB
+descriptors and class `0x1C` on BC7 and BC7_SRGB descriptors; the other four are
+correlated the same way. Their stored content is smaller than the block extent,
+so the class does transform the block bytes; it is not a second name for the BCn
+layout. The transform is not zlib, raw DEFLATE, gzip, LZ4 or Brotli on the
+sampled blocks.
 
-A bounded static pass over the Scarlett executable located the RDS5 store
-constructor at RVA `0xF435F0` and the ETPF chunk reader around
-RVA `0x3BDD4E4`; both parse the header, records, descriptors and keys. The pass
-did not establish a CPU storage-class decode routine, and the class payloads
-remain **Unknown**. A reader MUST report the class and MUST NOT guess a codec
-from the associated BCn format.
+Classes `0x04` and `0x1C` are reconstructed by the rules and constants below;
+the other four remain undecoded. A bounded static pass over the Scarlett
+executable located the RDS5 store constructor at RVA `0xF435F0` and the ETPF
+chunk reader around RVA `0x3BDD4E4`; both parse the header, records, descriptors
+and keys. The pass did not establish a CPU storage-class decode routine. The
+stream layout of `0x04`/`0x1C` is established from the public reference and by
+independent byte agreement (RDS5-F57, RDS5-F58); classes `0x0C`, `0x10`, `0x14`
+and `0x18` remain **Unknown**. A reader MUST report a class it does not decode
+and MUST NOT guess pixels from the associated BCn format.
 
 #### The class id is four times a family index
 
@@ -312,59 +316,102 @@ followed by each lane's length or payload bytes. The constant `0xDE` second byte
 is lane 1's first fragment header in the sampled blocks. This corrects the prefix
 inference in RDS5-F51.
 
-A reader MUST NOT adopt this model as native proof. The probability tables come
-from the published RTL, the lane layout is an external derivation, and the block
-reconstruction constants described next are external fits.
+A reader MUST NOT treat agreement with an external decoder as native proof. The
+probability tables come from the published RTL. The lane layout and the block
+reconstruction constants described next come from the public reference decoder
+`bcpack-rs` (MIT OR Apache-2.0), and two independent implementations reproduce
+its bytes exactly; its own audit reports SDK agreement, which is not
+reproducible here.
 
 #### Class `0x04` BC1 reconstruction
 
-The twelve lanes map to BC1 as follows (external model, not native proof): lane 0
-is a zigzag endpoint-delta code, lane 1 an 8-bit index back-reference, lanes 2-7
-are zigzag residuals for R0 G0 B0 R1 G1 B1 with widths 5, 6, 5, 5, 6 and 5, and
-lanes 8-11 are eight-bit codebook symbols for the TL, TR, BL and BR 2 x 2
-quadrants. Nominal symbol widths are 8 bits for lanes 0, 1 and 8-11 and 5, 6,
-5, 5, 6 and 5 bits for lanes 2-7. The entropy model reports `alphabet_bits` as
-one less than the nominal width, and each fragment header can select a smaller
-alphabet for its own fragment. The nominal width is therefore not the decoded
-symbol range: on the sampled corpus lane 0 reaches 255, lanes 2-7 stay inside
-their nominal ranges, and lanes 8-11 reach 255.
+The twelve lanes map to BC1 as follows. Lane 0 is a folded endpoint-distance
+code, lane 1 is an index reference (zero in every block observed on this
+installation), lanes 2-7 are zigzag residuals for R0 G0 B0 R1 G1 B1 with widths
+5, 6, 5, 5, 6 and 5, and lanes 8-11 are 8-bit codebook symbols for the TL, TR,
+BL and BR 2 x 2 quadrants. Nominal symbol widths are 8 bits for lanes 0, 1 and
+8-11 and the listed widths for lanes 2-7. The entropy model reports
+`alphabet_bits` as one less than the nominal width, and each fragment header can
+select a smaller alphabet for its own fragment.
 
-For block `i`, the index distance is `x` from lane 1 and the endpoint distance is
-`d = (x + unzigzag(lane 0)) mod 256`. `d = 0` predicts zero endpoint fields;
-`d <= i` predicts block `i - d`; `d > i` reads preset slot `(i - d) mod 256`.
-Endpoint fields are predicted per field, add the zigzag residual modulo `2^width`
-and pack as RGB565 `c0` and `c1`. The index reference predicts sixteen
-endpoint-line positions. Each quadrant symbol maps through a 256-entry codebook
-to four BC1 codes, which convert to line positions 0, 3, 1 and 2, add modulo 4 per
-pixel, and convert back to a BC1 index word at bit `2 * (4y + x)`. A 256-slot
-ring serves block and pre-chunk references. Slot 0 is unreachable for a
-pre-chunk reference: the read requires `d > i` with `d <= 255`, so
-`(i - d) mod 256` is 1 to 255; for `i >= 256`, `d <= 255 < i`, so no pre-chunk
-read occurs. The preset dictionary therefore has 255 entries, for blocks -1 to
--255, and slot 0 is reserved and unused.
+For block `i`, let `x` be the lane-1 symbol and `u` the lane-0 symbol. The index
+reference is `x`; the endpoint reference is `d = (x + unzigzag(u)) mod 256`,
+where `unzigzag` maps 0, 1, 2, 3 to 0, -1, 1, -2. `d = 0` predicts zero endpoint
+fields; `d <= i` predicts block `i - d`; `d > i` reads preset window slot
+`(i - d) mod 256`. Slot 0 is unreachable (the read requires `d > i` and
+`d <= 255`), so the window has 255 entries for virtual blocks -1 to -255. Each
+field adds its zigzag residual modulo 32 for R and B and 64 for G and packs as
+RGB565 `c0` and `c1`.
 
-An independent implementation of this arithmetic, with the three external
-constants supplied, reproduces the external decoder's stored-order bytes on the
-anchor (65,536 blocks, 524,288 bytes) and on 72 distinct native class-`0x04`
-bodies (48 existing and 24 frozen stratified: 1,679,360 blocks, 13,434,880
-output bytes). Lane 1 is 0 in all 1,679,360 blocks, so no index history slot is
-read and all 72 bodies reconstruct under the strict path with no history
-supplied. The endpoint chain performs 510 preset-slot reads, covering 144 of the
-255 entries. Every body reads the codebook: 43 read all 256 entries and the
-smallest per-body set is 220 entries. Eighteen synthetic known-answer tests cover
-reference resolution, field modulo, endpoint packing, code/line permutation,
-quadrant placement, ring wrap, prestart indexing, malformed-input rejection and
-non-strict taint propagation through back-reference chains.
+The selector layer is a residual layer. Each index lane symbol selects one entry
+of a 256-entry codebook, four 2-bit selectors in the order TL, TR, BL, BR of its
+2 x 2 quadrant. Each pixel selector is the selector of the same pixel of block
+`i - x`, plus the codebook selector modulo 4. The base is zero when `x = 0`;
+when `x > i` it is preset index-history slot `(i - x) mod 256`, which has sixteen
+row-major selectors. The result is packed with pixel `(px, py)` at bit `2 * (4 * py + px)`.
 
-The three constants are not established. The codebook is a bijection from 256
-symbols to the 256 possible 2 x 2 code patterns, and any bijection yields a
-syntactically valid BC1 stream, so the entropy-coded symbols do not select one
-table over another. A preset endpoint value only shifts a prediction chain, and
-the residuals are relative, so the payload alone does not determine the table.
-No same-level cross-codec native pair was found: 44 duplicate descriptor keys
-exist, every duplicate uses the same storage class, and 15 corresponding
-class-`0x04` bodies are byte-identical. A hypothesis that the codebook is the
-frequency order of plain BC1 2 x 2 patterns matched only 7 of 256 positions.
+The three constants are the 255 endpoint-window entries, the 256-entry codebook
+and the 256 index-history slots. They are not derived from the payload: any
+codebook bijection and any window values yield a syntactically valid stream.
+They are taken from the public reference decoder tables, and two independently
+written implementations reproduce the reference decoder's stored-order bytes
+exactly on native class-`0x04` bodies:
+
+- The Python reconstruction (`verify_ring.py`) matches the reference decoder on
+  the anchor and on a body with 11 pre-chunk endpoint reads, including the ring
+  slot direction `(i - d) mod 256`.
+- The Rust `lforge-bcpack` reconstruction matches the same reference bytes and
+  is the implementation now used by the application.
+- The reference project reports byte agreement with an independent SDK profile
+  on 392 frozen chunk hashes and 52 additional BC1 samples; that private check
+  is its evidence, not one this repository can reproduce.
+
+The earlier fitted tables are disproved: they reach only 2.8 to 9.7 dB against
+native next mip levels and differ from the reference tables on most codebook
+entries. Comparison agreement with the old decoder measured agreement with that
+defective model, not correctness. The earlier selector prediction and the
+0, 3, 1, 2 line permutation are also disproved; the reference rule is the simple
+residual above.
+
+Lane 1 is zero in every block observed on this installation, so the block-index
+chain and the preset index history are not exercised by the sampled native
+bodies. Synthetic tests cover both paths, but their native use remains
+**Unknown**.
+
+#### Class `0x1C` BC7 reconstruction
+
+BC7 uses sixteen lanes and two symbols per lane per 16-byte block. Lane 0 and
+lane 1 carry the endpoint and index reference codes, lanes 2-10 the endpoint
+residuals, lanes 11-14 the two index sets and lane 15 the control code. The
+control code is `(O & 15) << 5 | (E & 31)`, where E and O are the lane's two
+symbols; 285 of the 512 codes are valid.
+
+The index reference is `x = interleave(lane1 E, lane1 O)`; the endpoint
+reference is `(x + unzigzag(interleave(lane0 E, lane0 O))) mod 256`. A reference
+0 is the zero state, a reference at most the block index is block
+`i - reference`, and a larger reference is dictionary entry
+`reference - block - 1` (255 entries).
+
+The control selects the mode, partition, rotation and index selection. Endpoint
+fields use the mode's precision; modes 0, 1, 3, 6 and 7 carry p-bits, mode 1
+shares one p-bit per subset, and a rotation swaps alpha's precision and channel
+order with the rotated channel. Index residuals are added to the referenced
+block's index set modulo `2^index_bits`, with anchor pixels one bit narrower.
+Modes 4 and 5 carry a second index set. The resulting state is packed into the
+BC7 block in the order the format defines.
+
+The 285 control codes and 255 dictionary entries come from the same public
+reference tables. The Rust implementation reproduces the reference decoder's
+bytes exactly on three native chunks of 16,384 blocks each, covering all eight
+modes: mode 0 has 2 blocks and mode 7 has 406, and every other mode has
+thousands. The reference project reports byte agreement with an independent SDK
+profile on 28 BC7 chunks; that private check is not reproducible here.
+
+Authority: the rules and constants are **Established** by the public reference
+and by exact byte agreement between two independently written implementations.
+They are not a native proof derived from this installation's artifacts. The
+constants are format constants, not game data; no private table or game bytes
+are reproduced in the research repository.
 
 The analyzed executable is the Xbox Series build of the game. It imports
 `d3d12_xs.dll`, `xg_xs.dll`, `XCRDAPI.dll` and `xapu.dll`, its build metadata
@@ -378,10 +425,13 @@ continue. The imported platform modules are not installed beside the game. The
 local GDKX documentation places BCPack decoding in the Memory Decompression Unit
 and documents `XBTCDecompressStream` and `XBTCDecompressTexture` as Xbox One and
 Xbox Series APIs; no implementation is installed on this host. These are bounded
-negative results, not proof of absence from hardware or firmware. The preset
-window, quadrant codebook and index history therefore remain external fitted
-data, and native correctness of the decoded blocks and the table contents are
-**Unknown** (RDS5-F55, RDS5-F56).
+negative results, not proof of absence from hardware or firmware. Imports and
+build metadata show that the installation is a console build that routes texture
+creation through the platform interfaces; they do not show that the class
+payloads are decoded by the decompression unit, which remains an inference from
+the class-to-family mapping and the documentation. The preset window, quadrant
+codebook and index history are established from the public reference decoder,
+not derived from this installation's artifacts (RDS5-F57, RDS5-F58).
 
 #### Level partition inside a descriptor
 
@@ -479,11 +529,11 @@ defines. Two native supports: the family membership and block units above, and
 the lack of any CPU path found to read a class field.
 
 The naming above is an identification from the platform interface, not a field of
-the container. The stream bit layout is **Unknown** and is not implemented. A
-reader MUST report the class and MUST NOT guess pixels. Decompression is
-performed by the platform, so a software reader needs a complete independent
-implementation of that stream including its per-family symbol tables; those
-tables are not part of this document.
+the container. The stream bit layout is implemented for `0x04` and `0x1C` below;
+classes `0x0C`, `0x10`, `0x14` and `0x18` remain **Unknown** and are reported,
+never guessed. A software reader needs a complete independent implementation of
+that stream including its per-family symbol tables; the tables for `0x04` and
+`0x1C` are carried by the application decoder, not by this document.
 ### The former 82-block anomaly
 
 The previous text treated 82 blocks that carried the old selector value 0 without

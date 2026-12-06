@@ -149,10 +149,12 @@ the decoded bytes; it does not identify a codec from engine evidence.
 | 83 | 4 | two-plane BC4, 16-byte 4 x 4 blocks, row-major | the sampled descriptors are kind 10 arrays, not simple 2D images; no image was validated. |
 | 54 | 1 | two bytes per texel | neither RGB565 nor RGBA4444 produced a coherent image in the single sampled descriptor, which is kind 6. R16_FLOAT is a candidate reading with no simple-2D sample. Unsupported/candidate. |
 | 77 | 2 | 16 bytes per 4 x 4 block | one of the two descriptors is a simple 2D 32 x 64 texture; decoding it as BC3 gives a white glyph on a transparent alpha background. The other is not simple 2D. Probable, not Confirmed. |
-| 98, 99 | 23, 8 | 16 bytes per 4 x 4 block | format 99 decodes 8/8 decodable descriptors; format 98 decodes 12/23, with 11 blocked by undecoded storage classes or a non-2D kind. The single `data/ttdb/ui/platform.ttpf` format-98 descriptor decodes to a UI strip. Probable, not Confirmed. |
+| 98, 99 | 23, 8 | 16 bytes per 4 x 4 block | format 99 decodes 8/8 decodable descriptors; at the time of measurement format 98 decoded 12/23, with 11 blocked by the storage classes that were then undecoded or by a non-2D kind. The single `data/ttdb/ui/platform.ttpf` format-98 descriptor decodes to a UI strip. Probable, not Confirmed. |
 
-The sampled UI and map stores use storage classes `0x04`, `0x0c` and others
-that this decoder does not inflate; their descriptors are reported as
+The sampled UI and map stores use storage classes `0x04`, `0x0c`, `0x1C` and
+others. Classes `0x04` (BC1) and `0x1C` (BC7) decode through the public
+reference rules and tables (RDS5-F57, RDS5-F58); `0x0C`, `0x10`, `0x14` and
+`0x18` remain undecoded, so a descriptor that uses them is reported as
 unsupported before any pixel interpretation. Format coverage in a store is
 therefore not the same as decode coverage.
 
