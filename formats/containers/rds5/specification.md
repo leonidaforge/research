@@ -293,34 +293,68 @@ initialisation or another model mapping. A pass that keeps the stored bytes and
 varies initial state, refill timing and per-lane input assignment is not covered
 by it, and is the case tested next.
 
-An independent implementation of the published transition rules was written from
-scratch and run against the same body (RDS5-F52). It disagrees with an external
-decode of that body at the first symbols of five of twelve lanes and, on two
-lanes, only after 12,816 and 18,499 symbols. Position-wise agreement over the full
-arrays is 373,114 of 786,432 slots, but that number compares arrays whose validity
-is not established. The implementation fills every lane's 65,536 slots while
-consuming 171,034 of 343,982 bytes and then stalls, so its symbol count is not
-evidence of valid output. Its table checks pass for all 144 model rows and 560
-reciprocal points, which rules out corrupted tables but not a wrong table choice.
+An independent implementation of the published transition rules now reproduces
+an external decode of class-`0x04` bodies (RDS5-F52). It runs one clock as two
+phases: phase 0 advances the held symbol, feeds at most eight requesting lanes in
+lane order and hands symbols to a per-lane vector; phase 1 runs the fragment state
+machine for every lane that did not stall. Three implementation defects caused the
+earlier divergence: one phase per clock instead of both, a lockstep hold of every
+symbol instead of per-lane handoff with a feed in the handoff clock, and a
+forward-state segment taken from the highest set bit instead of the symbol's bit
+length. After correction it consumes the stored stream exactly and matches the
+external decode's per-lane symbols, byte counts and clock count on 24 native
+bodies (343,982 bytes and 76,924 clocks on the anchor). This is agreement with an
+external model, not native proof.
 
-The unresolved transition is downstream of the per-symbol state step, not at it. A
-candidate cause was tested and rejected: the suspicion that this implementation
-skips the forward update of the previous symbol. Its own control flow shows the
-opposite. It releases each held symbol at the start of the clock, applies the
-forward update there, and only then serves input and renormalises, which is the
-order the reference uses. That hypothesis is falsified, so the difference that
-remains lies in the request and release rules rather than in arithmetic order.
-Which of those rules diverges first is **Unknown**. The one measured asymmetry is
-that this implementation fills every lane's symbol array while consuming 171,034
-of 343,982 bytes, so it solicits input less often than the reference over the same
-symbol count. Instrumenting the reference to compare per-lane byte service was
-attempted and did not build; the failing patch and its compiler errors are kept in
-scratch, not here.
-The leading bytes are therefore not explained. The prefix statistics above remain
-the only established structure, and their field width and semantics are
-**Unknown**. A reader MUST NOT treat any start offset, lane order or header width
-as established, and MUST NOT adopt a decoder whose tables are fitted to its own
-output.
+The leading bytes are not a class prefix. The twelve lanes read the body from
+offset 0, so the first bytes are the first fragment headers of lanes 0 to 11,
+followed by each lane's length or payload bytes. The constant `0xDE` second byte
+is lane 1's first fragment header in the sampled blocks. This corrects the prefix
+inference in RDS5-F51.
+
+A reader MUST NOT adopt this model as native proof. The probability tables come
+from the published RTL, the lane layout is an external derivation, and the block
+reconstruction constants described next are external fits.
+
+#### Class `0x04` BC1 reconstruction
+
+The twelve lanes map to BC1 as follows (external model, not native proof): lane 0
+is a zigzag endpoint-delta code, lane 1 an 8-bit index back-reference, lanes 2-7
+are zigzag residuals for R0 G0 B0 R1 G1 B1 with widths 5, 6, 5, 5, 6 and 5, and
+lanes 8-11 are eight-bit codebook symbols for the TL, TR, BL and BR 2 x 2
+quadrants.
+
+For block `i`, the index distance is `x` from lane 1 and the endpoint distance is
+`d = (x + unzigzag(lane 0)) mod 256`. `d = 0` predicts zero endpoint fields;
+`d <= i` predicts block `i - d`; `d > i` reads preset slot `(i - d) mod 256`.
+Endpoint fields are predicted per field, add the zigzag residual modulo `2^width`
+and pack as RGB565 `c0` and `c1`. The index reference predicts sixteen
+endpoint-line positions. Each quadrant symbol maps through a 256-entry codebook
+to four BC1 codes, which convert to line positions 0, 3, 1 and 2, add modulo 4 per
+pixel, and convert back to a BC1 index word at bit `2 * (4y + x)`. A 256-slot ring
+serves block and pre-chunk references.
+
+An independent implementation of this arithmetic, with the three external
+constants supplied, reproduces the external decoder's stored-order bytes on the
+anchor (65,536 blocks, 524,288 bytes) and on 48 distinct native class-`0x04`
+bodies (24 entropy-validated, 12 reconstruction derivation and 12 frozen
+held-out). The anchor needs one pre-chunk endpoint preset (slot 101 at block 0),
+no index pre-chunk reference, and uses all 256 index symbols. Lane 1 is 0 in all
+1,363,968 blocks of the 48 bodies, so the index history is not exercised there.
+Eighteen synthetic known-answer tests cover reference resolution, field modulo,
+endpoint packing, code/line permutation, quadrant placement, ring wrap, prestart
+indexing, malformed-input rejection and non-strict taint propagation through
+back-reference chains.
+
+The three constants are not established. No same-level cross-codec native pair
+was found: 44 duplicate descriptor keys exist, every duplicate uses the same
+storage class, and 15 corresponding class-`0x04` bodies are byte-identical. XBTC
+is not installed; the local documentation describes it as a texture encoder, not
+a decoder of an existing BCPack stream. A hypothesis that the quadrant codebook
+is the frequency order of plain BC1 2 x 2 patterns matched only 7 of 256
+positions. The preset window, quadrant codebook and index history therefore
+remain external fitted data. Native correctness of the decoded blocks and the
+table contents are **Unknown** (RDS5-F55).
 
 #### Level partition inside a descriptor
 
