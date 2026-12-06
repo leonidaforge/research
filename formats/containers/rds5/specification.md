@@ -262,21 +262,68 @@ or `0x32` in 2,750 blocks and the second byte is one of the same three values in
 2,809 blocks. A candidate decoder MUST explain these leading bytes; a stream that
 starts at an arbitrary offset would not produce them.
 
+#### Class to block unit
+
+For single-level blocks the declared virtual extent fits one block unit per
+family (RDS5-F49):
+
+| Class | Blocks at 8 bytes per tile (BC1/BC4 unit) | Blocks at 16 bytes per tile (BC3/BC5/BC6H/BC7 unit) |
+|---|---:|---:|
+| `0x04` | 33,293 | 6 |
+| `0x0C` | 0 | 17 |
+| `0x10` | 40 | 0 |
+| `0x14` | 0 | 184 |
+| `0x18` | 0 | 98 |
+| `0x1C` | 0 | 1,857 |
+
+Blocks that are partial levels or cover several levels are excluded from these
+counts. The class therefore selects a block layout, not a pixel interpretation
+of its own.
+
+#### Mixed classes inside one descriptor
+
+24,525 descriptors use more than one storage class, and in every measured case
+the per-block virtual extents sum exactly to the descriptor's declared extent
+(RDS5-F49). For example `ttdb_graphics.ttpf` descriptor 425 is format 71 with
+`0x20:8192 0x04:16384` across 24,576 declared bytes. Because the zlib blocks in
+the same descriptor inflate to their extents, the layout proves that the declared
+extent of a block is its decompressed size for every class, including the
+undecoded ones.
+
 #### Native boundary
 
 The constructor disassembly shows metadata work only: it allocates
 `8 * record_count` bytes, reads `align_up(8 * record_count + 0x101F, 0x1000)`
 bytes, compares the first dword with `RDS5`, takes the payload size from `+0x08`
 with a 40-bit mask, and copies the 0x10-byte store header and the 0x10-byte ETPF
-header. No branch in it reads a record's class field. The sampled executable
-imports `XGCreateTextureComputer` from `xg_xs.dll`, `D3D12XboxCreateDevice` from
-`d3d12_xs.dll` and `DStorageGetFactory` from `XCRDAPI.dll`, so the title has a
-GPU texture-processing and storage path (RDS5-F48).
+header. No branch in it reads a record's class field. The executable holds
+exactly one parser for each magic: two `ETPF` comparisons and one `RDS5`
+comparison (RDS5-F48).
 
-No evidence ties that path to these payloads. Hardware or driver decoding
-remains a **hypothesis**; a missing CPU routine is not proof of it. The class
-payloads stay **Unknown**.
+The sampled executable imports `DStorageGetFactory` from `XCRDAPI.dll` through a
+single import thunk with one caller at RVA `0x1D8E4F0`, and
+`XGCreateTextureComputer` from `xg_xs.dll` with four callers (RVA `0x344235`,
+`0x979C75`, `0x16F7141`, `0x5121A5E`). No rip-relative reference to either thunk
+exists outside the thunks themselves. The title therefore has a storage and a GPU
+texture path, but this pass did not trace a request structure from a block record
+into it.
 
+#### Identification
+
+The class value is four times a small index: `1, 3, 4, 5, 6, 7` for the six
+compressed classes and `8` for zlib. The observed families and block units match
+the platform's hardware block-decompression mode enumeration in that order —
+BC1, BC2, BC3, BC4, BC5, BC6H, BC7 — with index 2 (BC2) unobserved. The payload
+is therefore a platform block-decompression stream, not a codec the container
+defines. Two native supports: the family membership and block units above, and
+the lack of any CPU path found to read a class field.
+
+The naming above is an identification from the platform interface, not a field of
+the container. The stream bit layout is **Unknown** and is not implemented. A
+reader MUST report the class and MUST NOT guess pixels. Decompression is
+performed by the platform, so a software reader needs a complete independent
+implementation of that stream including its per-family symbol tables; those
+tables are not part of this document.
 ### The former 82-block anomaly
 
 The previous text treated 82 blocks that carried the old selector value 0 without

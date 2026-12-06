@@ -54,7 +54,7 @@ Findings are indexed per subject under [evidence/](../evidence/README.md); the f
 
 ## Evidence gaps
 
-- RDS5 storage classes `0x04`, `0x0C`, `0x10`, `0x14`, `0x18` and `0x1C` each pair with one format family and store a payload smaller than the block extent; no payload codec is established, and no codec or object grammar is established for the class field or the texture payloads.
+- RDS5 storage classes `0x04`, `0x0C`, `0x10`, `0x14`, `0x18` and `0x1C` select platform block-decompression modes for BC1, BC3, BC4, BC5, BC6H and BC7 data. Their stream layout is not established and no software decoder exists, so no codec or object grammar is established for the class field or the texture payloads.
 - RPF9 payload families are classified from a bounded head; only the metadata, resource and XML documents are read further.
 - No engine allocation or validation path is traced for RAGE resources.
 - Rendering, writing and reconstruction beyond pages were not researched.

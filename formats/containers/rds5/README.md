@@ -31,15 +31,16 @@ format is **Unknown** and this container does not name it. The
 [specification](specification.md) maps each six-bit id to its four-bit reading.
 
 Each of those six ids occurs with one format family only, and the id is four
-times a family index: `0x04` with 71/72, `0x0C` with 77/78, `0x10` with 80,
-`0x14` with 83, `0x18` with 95/96 and `0x1C` with 98/99. Index 2 is unobserved,
-and the numbering is an inference from the observed membership, not a field of
-the container (RDS5-F47). The stored payload is a data-dependent fraction of the
-block extent: `virtual / payload` spans 1.118 to 3.028 over 3,000 class-`0x04`
-blocks and 1.010 to 2.052 over 3,000 class-`0x1C` blocks, while class `0x20`
-inflates to its extent exactly. A reader MUST report the class and MUST NOT
-substitute an inferred BCn-family codec for it. The payload format stays
-**Unknown**.
+times a family index: `0x04` with 71/72 (BC1), `0x0C` with 77/78 (BC3), `0x10`
+with 80 (BC4), `0x14` with 83 (BC5), `0x18` with 95/96 (BC6H) and `0x1C` with
+98/99 (BC7). Index 2 is unobserved. The order matches the platform's hardware
+block-decompression mode enumeration, so the class selects a block-decompression
+mode rather than a codec the container defines (RDS5-F50). The stored payload is
+a data-dependent fraction of the block extent: `virtual / payload` spans 1.118 to
+3.028 over 3,000 class-`0x04` blocks and 1.010 to 2.052 over 3,000 class-`0x1C`
+blocks, while class `0x20` inflates to its extent exactly. A reader MUST report
+the class and MUST NOT substitute an inferred BCn-family codec for it. The
+stream layout stays **Unknown** and is not decoded.
 
 Bits 24 and 25 are zero in every sampled record. A record with either bit set is
 accepted: the class is taken from bits 26..29 and the six-bit reading is reported
