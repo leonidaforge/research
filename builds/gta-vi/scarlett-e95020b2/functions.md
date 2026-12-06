@@ -257,6 +257,13 @@ Decoding and chunks:
 | `0x13307E0`              | Submits a chunk run with its disk address to the decompression service through `0x28CFA70`                                                                          | Confirmed                                      | F36      |
 | `0x28CFA70`              | Calls the decompression service through slot `+0x230` of its inner object. Target not resolved                                                                      | Confirmed (call)                               | F36      |
 
+Texture stores:
+
+| RVA                      | Role                                                                                                                                                                                                                                                                 | Confidence | Finding  |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | -------- |
+| `0xF435F0`               | RDS5 store constructor. Reads a `0x10`-byte head, compares the first word with `RDS5`, takes `record_count` from `+0x04`, the payload size from `+0x08` with a 40-bit mask, allocates `8 * record_count` bytes, reads `8 * record_count + 0x101F` bytes aligned down to `0x1000`, and copies the header. It does not decode a data block | Confirmed  | RDS5-F01, RDS5-F46 |
+| `0x3BDD4E4`              | ETPF chunk read. Reads a `0x10`-byte head, compares the first word with `ETPF`, tests bit 1 of the type word, takes the descriptor count from `+0x08`, reads `count * 16` descriptor bytes, then `count * 8` key bytes. No storage-class dispatch follows in this function | Confirmed  | RDS5-F09, RDS5-F31, RDS5-F46 |
+
 Data:
 
 | RVA                      | Content                                                                                            | Confidence      | Finding  |
