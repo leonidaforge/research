@@ -322,7 +322,12 @@ The twelve lanes map to BC1 as follows (external model, not native proof): lane 
 is a zigzag endpoint-delta code, lane 1 an 8-bit index back-reference, lanes 2-7
 are zigzag residuals for R0 G0 B0 R1 G1 B1 with widths 5, 6, 5, 5, 6 and 5, and
 lanes 8-11 are eight-bit codebook symbols for the TL, TR, BL and BR 2 x 2
-quadrants.
+quadrants. Nominal symbol widths are 8 bits for lanes 0, 1 and 8-11 and 5, 6,
+5, 5, 6 and 5 bits for lanes 2-7. The entropy model reports `alphabet_bits` as
+one less than the nominal width, and each fragment header can select a smaller
+alphabet for its own fragment. The nominal width is therefore not the decoded
+symbol range: on the sampled corpus lane 0 reaches 255, lanes 2-7 stay inside
+their nominal ranges, and lanes 8-11 reach 255.
 
 For block `i`, the index distance is `x` from lane 1 and the endpoint distance is
 `d = (x + unzigzag(lane 0)) mod 256`. `d = 0` predicts zero endpoint fields;
@@ -331,30 +336,52 @@ Endpoint fields are predicted per field, add the zigzag residual modulo `2^width
 and pack as RGB565 `c0` and `c1`. The index reference predicts sixteen
 endpoint-line positions. Each quadrant symbol maps through a 256-entry codebook
 to four BC1 codes, which convert to line positions 0, 3, 1 and 2, add modulo 4 per
-pixel, and convert back to a BC1 index word at bit `2 * (4y + x)`. A 256-slot ring
-serves block and pre-chunk references.
+pixel, and convert back to a BC1 index word at bit `2 * (4y + x)`. A 256-slot
+ring serves block and pre-chunk references. Slot 0 is unreachable for a
+pre-chunk reference: the read requires `d > i` with `d <= 255`, so
+`(i - d) mod 256` is 1 to 255; for `i >= 256`, `d <= 255 < i`, so no pre-chunk
+read occurs. The preset dictionary therefore has 255 entries, for blocks -1 to
+-255, and slot 0 is reserved and unused.
 
 An independent implementation of this arithmetic, with the three external
 constants supplied, reproduces the external decoder's stored-order bytes on the
-anchor (65,536 blocks, 524,288 bytes) and on 48 distinct native class-`0x04`
-bodies (24 entropy-validated, 12 reconstruction derivation and 12 frozen
-held-out). The anchor needs one pre-chunk endpoint preset (slot 101 at block 0),
-no index pre-chunk reference, and uses all 256 index symbols. Lane 1 is 0 in all
-1,363,968 blocks of the 48 bodies, so the index history is not exercised there.
-Eighteen synthetic known-answer tests cover reference resolution, field modulo,
-endpoint packing, code/line permutation, quadrant placement, ring wrap, prestart
-indexing, malformed-input rejection and non-strict taint propagation through
-back-reference chains.
+anchor (65,536 blocks, 524,288 bytes) and on 72 distinct native class-`0x04`
+bodies (48 existing and 24 frozen stratified: 1,679,360 blocks, 13,434,880
+output bytes). Lane 1 is 0 in all 1,679,360 blocks, so no index history slot is
+read and all 72 bodies reconstruct under the strict path with no history
+supplied. The endpoint chain performs 510 preset-slot reads, covering 144 of the
+255 entries. Every body reads the codebook: 43 read all 256 entries and the
+smallest per-body set is 220 entries. Eighteen synthetic known-answer tests cover
+reference resolution, field modulo, endpoint packing, code/line permutation,
+quadrant placement, ring wrap, prestart indexing, malformed-input rejection and
+non-strict taint propagation through back-reference chains.
 
-The three constants are not established. No same-level cross-codec native pair
-was found: 44 duplicate descriptor keys exist, every duplicate uses the same
-storage class, and 15 corresponding class-`0x04` bodies are byte-identical. XBTC
-is not installed; the local documentation describes it as a texture encoder, not
-a decoder of an existing BCPack stream. A hypothesis that the quadrant codebook
-is the frequency order of plain BC1 2 x 2 patterns matched only 7 of 256
-positions. The preset window, quadrant codebook and index history therefore
-remain external fitted data. Native correctness of the decoded blocks and the
-table contents are **Unknown** (RDS5-F55).
+The three constants are not established. The codebook is a bijection from 256
+symbols to the 256 possible 2 x 2 code patterns, and any bijection yields a
+syntactically valid BC1 stream, so the entropy-coded symbols do not select one
+table over another. A preset endpoint value only shifts a prediction chain, and
+the residuals are relative, so the payload alone does not determine the table.
+No same-level cross-codec native pair was found: 44 duplicate descriptor keys
+exist, every duplicate uses the same storage class, and 15 corresponding
+class-`0x04` bodies are byte-identical. A hypothesis that the codebook is the
+frequency order of plain BC1 2 x 2 patterns matched only 7 of 256 positions.
+
+The analyzed executable is the Xbox Series build of the game. It imports
+`d3d12_xs.dll`, `xg_xs.dll`, `XCRDAPI.dll` and `xapu.dll`, its build metadata
+records GRDK/GXDK April 2025 Update 2, and its CodeView path records the
+`Gaming.Xbox.Scarlett.x64` target. It imports `DStorageGetFactory`,
+`XGCreateTextureComputer` and `XGSuggestSwizzleMode` and contains no `BCPack` or
+`XBTC` string. A bounded search of exact candidate encodings (packed 2-bit
+codes, expanded code bytes, 32-bit and 64-bit index words, packed endpoint
+fields and history lines) found no table; the only 4-byte packed hit did not
+continue. The imported platform modules are not installed beside the game. The
+local GDKX documentation places BCPack decoding in the Memory Decompression Unit
+and documents `XBTCDecompressStream` and `XBTCDecompressTexture` as Xbox One and
+Xbox Series APIs; no implementation is installed on this host. These are bounded
+negative results, not proof of absence from hardware or firmware. The preset
+window, quadrant codebook and index history therefore remain external fitted
+data, and native correctness of the decoded blocks and the table contents are
+**Unknown** (RDS5-F55, RDS5-F56).
 
 #### Level partition inside a descriptor
 
