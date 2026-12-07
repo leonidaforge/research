@@ -153,11 +153,10 @@ the decoded bytes; it does not identify a codec from engine evidence.
 
 The sampled UI and map stores use storage classes `0x04`, `0x0c`, `0x1C` and
 others. The lane framing of all six BCPack classes is confirmed on native bodies
-(RDS5-F59), but no class is reconstructed: the third-party rules and tables are
-not independently established and the product refuses them (RDS5-F57, RDS5-F58,
-RDS5-F60). A descriptor that uses any BCPack class is reported as unsupported
-before any pixel interpretation. Format coverage in a store is therefore not the
-same as decode coverage.
+(RDS5-F59), and the application reconstructs all six in stored order under the
+authorized constants exception (RDS5-F57, RDS5-F58, RDS5-F61). The constants are
+not independently derived. Format coverage in a store is not the same as decode
+coverage.
 
 These readings were checked by decoding sampled stores with an application-side decoder used as a measurement tool. They are observations about the format, not a claim about engine behavior.
 They remain **Probable**, not Confirmed: one store, no engine code traced, and

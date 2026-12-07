@@ -39,8 +39,9 @@ mode rather than a codec the container defines (RDS5-F50). The stored payload is
 a data-dependent fraction of the block extent: `virtual / payload` spans 1.118 to
 3.028 over 3,000 class-`0x04` blocks and 1.010 to 2.052 over 3,000 class-`0x1C`
 blocks, while class `0x20` inflates to its extent exactly. A reader MUST report
-the class and MUST NOT substitute an inferred BCn-family codec for it. The
-stream layout stays **Unknown** and is not decoded.
+the class and MUST NOT substitute an inferred BCn-family codec for it. The six
+classes are reconstructed by the application under the authorized constants
+exception (RDS5-F61).
 
 Bits 24 and 25 are zero in every sampled record. A record with either bit set is
 accepted: the class is taken from bits 26..29 and the six-bit reading is reported
@@ -115,8 +116,7 @@ textures a drawable references:
   reconstruct at level 0; the remaining levels use an undecoded storage class
   or an unsupported kind.
 
-Not decoded: the six undecoded storage classes, BCPack payloads, cube faces,
-3D textures and array layers.
+Not decoded: cube faces, 3D textures and array layers at the container level.
 
 ## Status
 
@@ -125,7 +125,7 @@ Not decoded: the six undecoded storage classes, BCPack payloads, cube faces,
 | Magic, fixed header, record array position | Confirmed |
 | `record_count`, payload-size field | Confirmed for offsets and observed values. Bit 0 of `+0x0C` is payload-size bit 32 in 57 of 57; the upper bits are **Unknown** |
 | Storage-class field | Confirmed as a four-bit or six-bit field; the population cannot distinguish the two descriptions. Bits 24..25 are zero in every record. A record with either bit set is accepted and reported as ambiguous |
-| Storage classes | `0x20` validated as zlib (918,223 blocks; 6,357 full inflations, 0 failures). `0x00` validated as stored (5 blocks; payload returned verbatim and the virtual-length identity checked). Six BCPack classes: lane framing confirmed on native bodies, reconstruction **Unknown** and refused (RDS5-F59, RDS5-F60) |
+| Storage classes | `0x20` validated as zlib (918,223 blocks; 6,357 full inflations, 0 failures). `0x00` validated as stored (5 blocks; payload returned verbatim and the virtual-length identity checked). Six BCPack classes: lane framing confirmed natively; all six reconstruct in the application with authorized constants (RDS5-F59, RDS5-F61) |
 | Virtual position and padding | Validated for zlib and stored blocks: 6,357 of 6,357 zlib blocks and 5 of 5 stored blocks. Untested for the six undecoded classes |
 | Record 0 as ETPF locator | Confirmed |
 | ETPF chunk position and header | Confirmed |
@@ -133,7 +133,7 @@ Not decoded: the six undecoded storage classes, BCPack payloads, cube faces,
 | Key table | Sorted 64-bit keys confirmed in 56 of 56 stores with at least two descriptors. Key values are not published |
 | Descriptor first page | Every locator page is a block start in 357,115 of 357,115 descriptors |
 | Block size accounting | End record equals the 33-bit payload size in 57 of 57 stores |
-| Texture decoding | Level 0 of zlib/stored blocks decoded for BC1, BC3, BC4, BC5 and BC7 and uncompressed DXGI formats through the tiled native layout. Format 65 is `A8_UNORM`: one linear byte per texel on 119 sampled simple-2D descriptors, coherent as an alpha/detail image; the tile-mode field does not change it. The six other storage classes and any hardware block-compressed payloads are not decoded. One byte-level chain is also established for one texture |
+| Texture decoding | Level 0 of zlib/stored blocks decoded for BC1, BC3, BC4, BC5 and BC7 and uncompressed DXGI formats through the tiled native layout. Format 65 is `A8_UNORM`: one linear byte per texel on 119 sampled simple-2D descriptors, coherent as an alpha/detail image; the tile-mode field does not change it. BCPack blocks of all six classes reconstruct in stored order; cube faces, 3D textures and array layers are not assembled. One byte-level chain is also established for one texture |
 | Reconstruction of undecoded classes | Not supported |
 
 ## Boundaries
@@ -149,12 +149,12 @@ These layers are separate and MUST NOT be conflated:
    formats and tile modes. The pixel mapping is image-consistency evidence, not
    an engine codec trace.
 4. **Reconstruction** maps a descriptor to a virtual block range with the
-   locator page. This is established for zlib and stored blocks across the
+   locator page. This is established for every observed storage class across the
    sampled stores.
 
 The storage class is not a codec identity. Class `0x20` is zlib and class `0x00`
-is stored bytes; the other six classes are storage classes whose payloads are not
-decoded.
+is stored bytes; the other six classes are platform block-decompression streams
+that the application reconstructs with authorized constants.
 
 ## Not to be assumed
 

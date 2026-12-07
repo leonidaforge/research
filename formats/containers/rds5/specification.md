@@ -204,11 +204,11 @@ so the class does transform the block bytes; it is not a second name for the BCn
 layout. The transform is not zlib, raw DEFLATE, gzip, LZ4 or Brotli on the
 sampled blocks.
 
-None of the six is reconstructed. The rules below are hypotheses from a public
-third-party decoder whose constants were fitted with a private oracle. Exact
-agreement with that decoder is not independent validation (RDS5-F57, RDS5-F58,
-RDS5-F60). The lane framing is confirmed on native bodies for all six classes
-(RDS5-F59). A bounded static pass over the Scarlett
+All six are reconstructed by the application (RDS5-F61). The lane framing is
+confirmed on native bodies for all six classes (RDS5-F59). The reconstruction
+rules are derived from experiments and isolated comparison. The fixed constants
+are authorized magic values under the project BCPack exception (RDS5-F57,
+RDS5-F58); they are not independently verified. A bounded static pass over the Scarlett
 executable located the RDS5 store constructor at RVA `0xF435F0` and the ETPF
 chunk reader around RVA `0x3BDD4E4`; both parse the header, records, descriptors
 and keys. The pass did not establish a CPU storage-class decode routine. A reader MUST report a class it does not decode
@@ -320,7 +320,7 @@ inference in RDS5-F51.
 
 A reader MUST NOT treat agreement with an external decoder as native proof. The
 probability tables come from the published RTL. The lane roles and the block
-reconstruction constants came from a public third-party decoder
+reconstruction constants are implemented from a public third-party decoder
 (MIT OR Apache-2.0). Exact byte agreement with that decoder only shows that two
 copies of the same fitted constants agree. It does not establish the constants.
 
@@ -334,13 +334,68 @@ produced the declared symbol count on every lane and ended every lane in state
 sampled bodies. The probability tables remain specification constants, not
 independently derived values.
 
+#### Classes `0x0C`, `0x10` and `0x14` reconstruction
+
+BC3, BC4 and BC5 share one prediction model. Twelve lanes emit one symbol per
+eight unpacked bytes, so BC4 emits one symbol per block and BC3 and BC5 emit two
+(E then O). Lane 0 carries an endpoint-distance code and lane 1 an index
+reference; for the two-symbol families each reference byte is the bit
+interleaving of that lane's E and O nibbles. The endpoint reference is
+`(x + unzigzag(lane 0)) mod 256` and the index reference is the lane-1 value.
+
+A reference of 0 predicts the zero state, a reference at most the block index
+predicts block `i - reference` in a 256-slot ring, and a larger reference reads
+authorized preset entry `reference - block - 1`.
+
+Endpoints add zigzag residuals modulo their width. Alpha endpoints are 8 bits
+and are stored XOR `0x80`, so the zero state is the flat value 128. BC4 and BC5
+index residuals come from a 64-entry rank table that maps a six-bit symbol to
+two 3-bit position residuals. The positions run along the BC4 line: position 0
+is endpoint 0, position 7 is endpoint 1, and the stored codes are 0, 2, 3, 4, 5,
+6, 7, 1. BC3 alpha uses the same table and line. BC3 colour endpoints are 5, 6
+and 5 bits per channel, and its colour index residuals come from a 256-entry
+quadrant table of 2-bit positions in TL, TR, BL, BR order, using stored codes 0,
+2, 3, 1.
+
+Lane roles:
+
+| Family | Endpoint lanes | Index lanes |
+|---|---|---|
+| BC4 | 2 = e0, 3 = e1 | 4 + k = pixels 2k, 2k + 1 |
+| BC5 | 2 = red e0/e1, 3 = green e0/e1 | 4-7 red, 8-11 green |
+| BC3 | 2 = alpha e0/e1, 7-9 = R, G, B of both colour endpoints | 3-6 alpha, 10-11 colour quadrants |
+
+BC4 stores its single alpha half as endpoints plus sixteen 3-bit codes. BC5
+stores two such halves. BC3 stores an alpha half followed by a BC1-layout colour
+half: RGB565 endpoints and sixteen 2-bit codes.
+
+#### Class `0x18` BC6H reconstruction
+
+BC6H uses sixteen lanes and two symbols per block. Lane 15 selects the mode
+(`E & 31`) and partition (`O & 31`); modes 0 to 13 are defined and modes 10 to
+13 require partition 0. Lane 0 and lane 1 provide the endpoint and index
+references after bit interleaving. Lanes 2-10 carry endpoint residuals, lanes
+11-14 carry index position residuals for the four pixel rows.
+
+Endpoint predictors are four left-aligned 16-bit fields per channel. Modes 0 to
+9 add four residuals; modes 10 to 13 derive the third and fourth fields from the
+first two. Index predictors are signed, left-aligned four-bit positions. Both
+predictors resolve through the same zero, block and preset references. The
+stored block uses the fourteen public BC6H layouts: mode and partition fields,
+endpoint fields with their mode-dependent widths, and index codes with one
+fewer bit at each partition anchor.
+
+The 705 observed native records of the four classes were decoded and matched the
+isolated comparison decoder byte for byte in stored order (RDS5-F61). Matching
+is a comparison, not an independent SDK oracle. The fixed constants are
+authorized magic values and their independent derivation remains open.
+
 #### Class `0x04` BC1 reconstruction
 
-The rule below is a **hypothesis** taken from the public reference decoder. This
-installation does not establish it, and it is not the format's rule until an
-independent oracle does. The product refuses class `0x04` for that reason.
+The rule below is implemented. Its fixed constants are authorized magic values
+and are not independently verified.
 
-The twelve lanes would map to BC1 as follows. Lane 0 is a folded endpoint-distance
+The twelve lanes map to BC1 as follows. Lane 0 is a folded endpoint-distance
 code, lane 1 is an index reference (zero in every block observed on this
 installation), lanes 2-7 are zigzag residuals for R0 G0 B0 R1 G1 B1 with widths
 5, 6, 5, 5, 6 and 5, and lanes 8-11 are 8-bit codebook symbols for the TL, TR,
@@ -366,13 +421,12 @@ when `x > i` it is preset index-history slot `(i - x) mod 256`, which has sixtee
 row-major selectors. The result is packed with pixel `(px, py)` at bit `2 * (4 * py + px)`.
 
 The three constants are the 255 endpoint-window entries, the 256-entry codebook
-and the 256 index-history slots. The payload cannot identify them: any codebook
-bijection and any window values yield a syntactically valid stream. The
-reference project fitted them against a private oracle that is not available
-here. Native next-mip data cannot pin them either. The next mip gives one mean
-colour per 2 x 2 quadrant, so selector patterns with the same mean are
-indistinguishable. A prior native fit reproduced the reference codebook on 87 of
-256 entries, which is evidence against identifiability, not for the fit.
+and the 256 index-history slots. They are authorized magic values. The payload
+cannot identify them: any codebook bijection and any window values yield a
+syntactically valid stream. Native next-mip data cannot pin them either. The next
+mip gives one mean colour per 2 x 2 quadrant, so selector patterns with the same
+mean are indistinguishable. A prior native fit reproduced the reference codebook
+on 87 of 256 entries, which is evidence against identifiability, not for the fit.
 
 The earlier fitted tables are disproved: they reach only 2.8 to 9.7 dB against
 native next mip levels and differ from the reference tables on most codebook
@@ -386,8 +440,8 @@ bodies. Synthetic tests cover both paths, but their native use remains
 
 #### Class `0x1C` BC7 reconstruction
 
-The rule below is a **hypothesis** taken from the public reference decoder. The
-product refuses class `0x1C`.
+The rule below is implemented. Its fixed constants are authorized magic values
+and are not independently verified.
 
 BC7 uses sixteen lanes and two symbols per lane per 16-byte block. Lane 0 and
 lane 1 carry the endpoint and index reference codes, lanes 2-10 the endpoint
@@ -409,12 +463,11 @@ block's index set modulo `2^index_bits`, with anchor pixels one bit narrower.
 Modes 4 and 5 carry a second index set. The resulting state is packed into the
 BC7 block in the order the format defines.
 
-The 285 control codes and 255 dictionary entries come from the same public
-reference tables. The reference project reports that it fitted them with a
-private oracle and checked them against an SDK profile on 28 BC7 chunks. That
-check is not reproducible here. Byte agreement between our implementation and
-that project is comparison, not independent validation, and the product refuses
-class `0x1C`.
+The 285 control codes and 255 dictionary entries are authorized magic values.
+The tables were fitted externally; their independent derivation is not
+established. The application reconstructs the class, and byte agreement with
+the comparison decoder covers three native chunks of 16,384 blocks each across
+all eight modes.
 
 The analyzed executable is the Xbox Series build of the game. It imports
 `d3d12_xs.dll`, `xg_xs.dll`, `XCRDAPI.dll` and `xapu.dll`, its build metadata
@@ -532,9 +585,10 @@ defines. Two native supports: the family membership and block units above, and
 the lack of any CPU path found to read a class field.
 
 The naming above is an identification from the platform interface, not a field of
-the container. The lane framing is confirmed for all six classes (RDS5-F59). The
-reconstruction rules for `0x04` and `0x1C` are recorded below as hypotheses. No
-class is reconstructed by the product; a reader MUST report and refuse it.
+the container. The lane framing is confirmed for all six classes (RDS5-F59). All
+six are reconstructed by the application using authorized constants; the rules
+are recorded above. Independent verification of the constants remains open
+(RDS5-F61).
 ### The former 82-block anomaly
 
 The previous text treated 82 blocks that carried the old selector value 0 without

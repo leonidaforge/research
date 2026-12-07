@@ -257,3 +257,19 @@ RDS5-F57 and RDS5-F58 keep their comparison facts but no longer claim the
 constants are the format's. RDS5-F60 records the removal and the fixture effect.
 The reconstruction gate stays open because no independent oracle is available
 on this host.
+## 2026-12-07: authorized constants, restoration and the four remaining families
+
+The project owner approved a narrow exception for externally derived BCPack
+format constants. The application policy and this repository's external-reference
+policy now record it. The constants are authorized magic values; independent
+derivation and native bit-exact validation remain open.
+
+BC1 and BC7 were restored, and BC3, BC4, BC5 and BC6H were implemented from the
+same independently written entropy and prediction machinery. The complete native
+sweep of 705 records decoded every record and matched the isolated comparison
+decoder in stored order. The preserved BC1 corpus of 72 bodies and the three BC7
+chunks match as well. The cafe fixture reports 908 resolved and 0 failed.
+
+RDS5-F60 stays as the historical removal record. RDS5-F61 records the restored
+support and the comparison coverage. Matching the comparison decoder is not an
+SDK oracle and is not presented as one.
