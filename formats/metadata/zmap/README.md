@@ -269,9 +269,14 @@ The clean and damaged families have the same streaming box
 variants occupy the same sidewalk cell. Different variants store different set
 names, so the data names each load unit but does not state that two sets are
 alternatives of one slot, nor which set is active. That reading is Probable
-(ZMAP-F20). Activation is script-driven: no default set name exists in any
-sample, and `flags` bit 1 (value 2) does not separate tiers or set membership
-in this build.
+(ZMAP-F20). A set name is not the name hash of any decoded placement map:
+`joaat` of all 3,132 map names matches none of the 31 set names, so a set name
+belongs to another namespace. No default set name, activation condition or
+map-state template exists in the installation (ZMAP-F23), and none of the 31
+set-name hashes appears as a 32-bit value anywhere in the executable. The
+activation input is therefore absent from the sampled installation; scripts
+ship as `.zscript` payloads whose code and constant layout is not established,
+so the script-driven reading stays Unknown rather than established.
 
 A viewer MUST NOT silently present the conditional maps as unconditional
 content. A base preview that omits them is the streamed content; a caller may
@@ -288,17 +293,26 @@ The `entitySets` array holds 24-byte records:
 | 4 | `u32` | Zero |
 | 8 | array | Member references |
 
-Four `sb1` maps declare 54 sets and 123 member references. Every member
-reference names a `CEntityDef` record the map stores outside its `entities`
-array, in the prop-instance lists; none names an entity in the array. One map
-(`sb1_metadata_hd_0_0_0`) declares 27 names with no members, and the other
-maps attach members to some of those names, so a set name is area-scoped
-metadata rather than a per-entity flag.
+Four `sb1` maps declare 54 set records over 27 distinct names and 123 member
+references. The declaration is split: `sb1_metadata_hd_0_0_0` lists all 27
+names with no members, and three `sb_05_hd_*` tile maps attach the members to
+subsets of those names (1, 87 and 35 members). A set name is therefore
+area-scoped metadata, not a per-entity flag.
+
+Every member reference names a `CEntityDef` record the map stores outside its
+`entities` array. All 123 records decode as placements: each yields an
+archetype hash, a position, a rotation and a scale, and none of those positions
+matches a placement of the map's own entity array. No member record is shared
+between two sets. Membership is thus established for every sampled member;
+how a set is activated, and whether activation adds the members to the array
+or replaces part of it, is not encoded in the map.
 
 `defaultEntitySets` is empty on every sampled map and on every map of the
-additional 500 metadata archives. No native default activates a set in this
-build. The selection is script-driven and its conditions are not stored with
-the map. A consumer MUST NOT hide set members: their activation is unknown.
+additional 500 metadata archives. `data/mapstatetemplates.meta` exists but its
+`MapState__Data__Templates` body is empty, and no other map-state or set-name
+document exists in the installation. No native default activates a set in this
+build. A consumer MUST NOT hide set members: their activation is unknown.
+Applying a set would be an explicit selection, not a game state.
 
 ### Parent and light-map fields
 
@@ -307,24 +321,44 @@ and three `sb1_metadata_lodlights_*` maps. The three unnamed hashes at offsets
 108-116 resolve to `sb1_metadata_distlodlights_small`, `_medium` and `_large`.
 `parent`/`parent64` are zero on the café map and on the sampled `sb1` maps.
 The direction is child to parent: the array names the LOD and light maps the
-map belongs to. Loading a parent adds LOD geometry or lights; no entity
-override, replace or transform composition was observed. A parent hash is a
-reference, not evidence that the child is active.
+map belongs to.
+
+On all 3,132 maps of the sample the stored references resolve, and each
+reference is a map-name hash in the map's own namespace: the 32-bit values are
+`joaat` of the target map name and the entries of `parents64`/`parent64` are
+the 64-bit path hash (`hash64`) of the same name. 5,156 parent references all
+name a decoded map; no map names itself, no parent cycle exists, and no two
+decoded maps share a name hash. The 1,344 light-map references also all name a
+decoded map. Loading a parent adds LOD geometry or lights; no entity override,
+replace or transform composition was observed, and the stored entity
+transforms are already absolute (ZMAP-F12). A parent hash is a reference, not
+evidence that the child is active.
 
 ### Changesets
 
 The installation stores 98 XML documents of object type
-`CDataFileMgr__ContentChangeSetDef`: 29 in `common.rpf` and 69 across eight
-pack archives. The element set is `id`, `registrationGroup`, `fileList`
-(`Item` with `filename`, `fileType` and `flags`), optional
-`executionConditions`/`genericConditions`, `contents`, `associatedMap`,
-`mapAddAtPhase` and `mapRemoveAtPhase`.
+`CDataFileMgr__ContentChangeSetDef`: 29 in `common.rpf` and 69 across the pack
+archives. The root elements are `id`, `registrationGroup`, `associatedMap`,
+`fileList` (items with `filename`, `fileType`, `flags` and `contents`),
+`flags`, `executionConditions`, `changesetIncludeFlags`, `mapAddAtPhase` and
+`mapRemoveAtPhase`.
 
-Every sampled document has an empty `associatedMap` and both phases 0. The
-conditions select build variants and content flags; the file list mounts
-resource files such as terrain, animation and texture packs. No document adds,
-removes, replaces or overrides a map or an entity, and no map in the 3,132-map
-sample stores a non-zero `override`. In this build a content change set is a
+Across all 98 documents `associatedMap` and `registrationGroup` are empty or
+absent, `changesetIncludeFlags` is empty, and both `mapAddAtPhase` and
+`mapRemoveAtPhase` are 0. The root `flags` value is `Default` on 86 documents
+and `MapChange` on 11; one document omits it. The 72 documents that carry
+`executionConditions` hold only build-time expressions over `$buildvariant`,
+`$script` and configuration values such as `%NoScriptSplitRPFs`; every
+`activeChangesetConditions` element is empty. The file lists hold 1 to 536
+items of types such as `RPF_FILE`, `BINK_FILE`, `METAPED_ASSETS` and
+`TILED_TEXTURE_FILE`, with `Persistent` and `NoFileReplacement` flags.
+
+The `MapChange` sets mount level content archives: environment, terrain,
+props and gameshape RPFs for a level or mini-game. No document adds, removes,
+replaces or overrides a map or an entity, no document selects a content set or
+an entity set, and no runtime world-state condition appears. Mounting a level
+archive makes its maps available to the streaming system; selection among
+those maps is not expressed here. In this build a content change set is a
 file-mount definition, not an entity-level world-state operation.
 
 A viewer may load a named set of maps and present the result as a **sample
@@ -335,7 +369,8 @@ world state**. It MUST NOT call that set the game's active world.
 - grass instance quantization, packed orientation or scale;
 - parent/child transform composition;
 - which content set a save game has active, and the conditions that select it;
-- entity-set activation and member visibility;
+- whether entity-set activation adds members, replaces array entries, or both;
+- the name strings behind content-set and entity-set names;
 - the engine's LOD switch rule;
 - lighting, shader or material semantics of an entity;
 - timecycle binding to a map or position;
@@ -382,5 +417,8 @@ the research history.
 | ZMAP-F18 | `flags` bit 0 is set exactly when `setName` is non-zero | Confirmed (sample) | 3,132 maps, one archive |
 | ZMAP-F19 | 114 conditional maps form 31 named sets; a set groups one variant's HD, LOD, SLOD, instance and light maps | Confirmed (sample) | One archive |
 | ZMAP-F20 | Distinct content sets at one place are alternative variants; the active set is not encoded | Probable | Exclusivity inferred from bounds and content |
-| ZMAP-F21 | Entity-set records are 24 bytes; 54 sets hold 123 members, all outside the entity array; `defaultEntitySets` is empty | Confirmed (sample) | Activation Unknown |
-| ZMAP-F22 | Parent hashes resolve to LOD and light maps; `parent` is zero in the sample | Confirmed (sample) | Transform composition not observed |
+| ZMAP-F21 | Entity-set records are 24 bytes; 54 records cover 27 names and 123 members, all outside the entity array; every member decodes as a placement; `defaultEntitySets` is empty | Confirmed (sample) | Activation and add-or-replace semantics Unknown |
+| ZMAP-F22 | Parent and light-map hashes are map-name hashes: 5,156 parent and 1,344 light references all resolve to decoded maps; `parents64` holds the same names as 64-bit path hashes; no self-reference or cycle | Confirmed (sample) | 3,132 maps; entity transforms stay absolute |
+| ZMAP-F23 | Content-set names are not map names, and no default set, activation condition or non-empty map-state template exists in the installation | Confirmed (negative) | `joaat` of all map names, 98 change sets, `mapstatetemplates.meta` |
+| ZMAP-F24 | A set's declaration and its members come from different maps: the area map lists the names, tile maps attach the members | Confirmed (sample) | Four `sb1` maps |
+| ZMAP-F25 | Content change sets carry build-variant conditions and a `MapChange` flag for level-content mounts; no runtime world-state condition or map operation is encoded | Confirmed (sample) | 98 documents |
