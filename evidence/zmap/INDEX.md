@@ -20,6 +20,10 @@ for the private installation directory.
 | `n05_w09` HD terrain | `levels.rpf!levels/americas/map/terrain/n05_w09_n08_w12/n05_w09_n08_w12_metadata.rpf` row 27 | 116 entities | 64 HD tiles plus 52 `_waterveg` |
 | `n05` instance map | `levels.rpf!levels/americas/map/terrain/n05_w09_n08_w12/n05_w09_n08_w12_instance_placement.rpf` row 2 | 4 entities, 64 batches | Full entities and grass batches |
 | `lo_spl` instance map | `levels.rpf!levels/americas/map/environment/island_01/lo_lowlands/lo_spl/lo_spl_metadata.rpf` row 0 | 2 entities | Zero rotation and scale |
+| `sb1` map corpus | `levels.rpf!levels/americas/map/environment/island_01/city/sb1/sb1_metadata.rpf` | 3,132 maps | Flags, content-set names, parent hashes, entity sets |
+| Ayoka variants | same archive, rows 2225 (`clean`) and 3057 (`damaged`) | 1 entity each | Clean and damaged content sets |
+| Entity-set maps | same archive, rows 931, 1668, 2491, 2907 | 54 sets, 123 members | Entity-set layout; members outside the entity array |
+| Content change sets | `common.rpf` and eight pack archives | 98 documents | File-mount fields; empty `associatedMap` and phases |
 
 The sample population for the cross-record comparison is 263 entities: 129
 café, 4 `n05`, 64 `n03` HD, 64 `n03` LOD and 2 `lo_spl`.
@@ -42,8 +46,14 @@ café, 4 `n05`, 64 `n03` HD, 64 `n03` LOD and 2 `lo_spl`.
 | ZMAP-F12 | Entity positions are absolute; terrain geometry is local to the tile | Position and local-bound comparison | Confirmed (sample) | Three cells |
 | ZMAP-F13 | `n05_w09` holds 64 HD tiles plus 52 `_waterveg` placements | Entity enumeration | Confirmed (sample) | One cell |
 | ZMAP-F14 | LOD binding is carried by the ztyp archetype, not the zmap | See ZTYP-F08 to ZTYP-F10 | Confirmed (sample) | One cell |
-| ZMAP-F15 | Changeset and update-graph composition is not decoded | No decoded changeset | Unknown | Not investigated |
+| ZMAP-F15 | Content change sets are file-mount definitions in this build | 98 `CDataFileMgr__ContentChangeSetDef` documents; empty `associatedMap`, phases 0 | Confirmed (sample) | No map/entity add, remove or replace observed |
 | ZMAP-F16 | Placement maps live inside nested metadata archives | `levels.rpf` → row 79 → row 5 | Confirmed (sample) | Bounded discovery only |
+| ZMAP-F17 | Root composition fields: `flags` at 128, `contentFlags` at 132, `setName` at 124 and 72, `parents` at 88 and 24, `parent` at 104 and 40, three light hashes at 108-116 and 48-64, `override` at 120 | Field table and values on 3,132 maps | Confirmed (layout); Probable (names) | Field names are candidate hashes |
+| ZMAP-F18 | `flags` bit 0 is set exactly when `setName` is non-zero | 3,132-map comparison | Confirmed (sample) | One archive |
+| ZMAP-F19 | 114 conditional maps form 31 named sets; each set groups the HD, LOD, SLOD, instance and light maps of one variant | Set-name grouping | Confirmed (sample) | One archive; flags were not surveyed in the other archives |
+| ZMAP-F20 | Clean, damaged and crime-scene variants are alternative content sets; the data does not encode which set is active | Identical bounds and content; distinct set names; no default names | Probable | Exclusivity inferred, not encoded |
+| ZMAP-F21 | Entity-set records are 24 bytes; 54 sets hold 123 members, all outside the entity array; `defaultEntitySets` is empty | Four maps; 500-archive scan | Confirmed (sample) | Activation Unknown |
+| ZMAP-F22 | Parent hashes resolve to LOD and light maps; `parent` is zero in the sample | Hash resolution of seven café parents and three light fields | Confirmed (sample) | Transform composition not observed |
 
 ## Method notes
 
@@ -58,10 +68,36 @@ café, 4 `n05`, 64 `n03` HD, 64 `n03` LOD and 2 `lo_spl`.
 - No unbounded archive scan was run. The nested rows above were reached by
   following known archive entries with a depth cap.
 
+## World-state methods
+
+- The content-set corpus is every type-73 map of `sb1_metadata.rpf`, decoded
+  read-only through the composition fields. `flags` and `setName` were
+  cross-tabulated on all 3,132 maps; the values are 114/3,018.
+- The seven café parent hashes were resolved with the application's built-in
+  name table (1,123,788 entries, joaat namespace). Each resolved to exactly one
+  map name. The three hashes at offsets 108-116 resolved to the three
+  `sb1_metadata_distlodlights_*` maps.
+- Entity sets were searched in 500 further metadata archives reached in bounded
+  nested traversal of `levels.rpf`; none declares an entity set and none stores
+  a default set name.
+- The 98 content-change-set documents were found by a name search over 22 root
+  and pack archives with complete traversal, then extracted read-only. Every
+  `associatedMap` is empty and every phase is 0.
+- The composition comparison used one probe at `1655,1341,5` with radius 30 in
+  `sb1_metadata.rpf`: the streamed scope selects 359 placements, the set
+  `0x1F4A8613` adds 7 and the set `0xA13709B7` adds 10. The two additions are
+  disjoint and every added placement belongs to a map carrying the requested
+  set name. `--content all` selects 377, the union of the three scopes.
+- Rejected: `flags` bit 1 as a tier marker. `_lod` maps occur with flags 0, 2
+  and 3, so bit 1 is not a tier predicate in this build. Rejected: content
+  change sets as entity-level composition; no document carries a map or entity
+  operation.
+
 ## Open questions
 
-- parent and entity-set composition;
+- which content set a running game has active, and the script conditions that
+  select it;
+- entity-set activation and member visibility;
 - grass instance quantization and packed orientation;
-- changeset selection and runtime world state;
 - the engine LOD switch rule;
 - lighting and material semantics of an entity.
