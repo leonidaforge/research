@@ -280,9 +280,10 @@ The 64-bit key is not a dictionary hash, but it is the key the `.ttpf` stores
 use. A store index built from `<GAME_ROOT>/data/ttdb` matched the distinct keys
 of the two named drawable rows exactly: 12 keys matched one ETPF descriptor each
 and the remaining key was a texture embedded in the drawable. A key found in
-more than one store or descriptor is reported as ambiguous. The 32-bit hash at
-record `+0x18` remains a dictionary-namespace value and is not used to select a
-store.
+more than one store or descriptor is reported as ambiguous unless the candidates
+hold the same payload; see [How a reference key resolves](#how-a-reference-key-resolves).
+The 32-bit hash at record `+0x18` remains a dictionary-namespace value and is not
+used to select a store.
 
 The sample is the 92 type-2 drawables of the nested archive at
 `<GAME_ROOT>/levels.rpf` row 5 (SHA-256
@@ -321,6 +322,26 @@ parameter words produce no accepted slot reference.
 The `tools/resources/dictionary_census.py` script produces every count in this
 section from caller-supplied archives and `lforge archive ls` listings. The
 selection rule is the type ID in those listings.
+
+## How a reference key resolves
+
+A drawable's 64-bit texture key is not always a key that a store indexes. One
+world area bound six keys that no store indexes; each is a first field of the
+duplicate table in `textures.rpf` row 20, and each second field is a stored key
+that exactly one store indexes ([EDUP](../unknown/edup/README.md),
+EDUP-F07). A reader MUST therefore try the store set first, then the duplicate
+table, and only then treat the key as absent.
+
+Two reference keys can reach the same stored key. That is one texture: it is
+counted and budgeted once, and the second reference MUST NOT be reported as a
+missing texture or as a separate decode.
+
+A key can be indexed by more than one store. Six keys of the textured lowlands
+sample are indexed by a `ttdb_maps_*` store and by the `ttdb_terrain_*` store of
+the same suffix. For all six the level-0 payloads are byte-identical across the
+candidates, so the stores hold one texture and the reference resolves
+(DRAW-F32). A reader MUST NOT choose between candidates whose payloads differ:
+such a key stays ambiguous, as do keys with more than one dictionary hit.
 
 ## Pixel observations
 

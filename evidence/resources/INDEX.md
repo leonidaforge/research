@@ -41,6 +41,25 @@ Each sample is identified by the top-level archive, the row index, the inner row
 | raw last system page, row 45   | `<GAME_ROOT>/levels.rpf`   | 1406 | 45        | 6    | 46,848      | `A033A23A85122A7C1D5AFF270B375589F070F92F54F752972B2237239F94ABDE` |
 | raw last system page, row 82   | `<GAME_ROOT>/levels.rpf`   | 1361 | 82        | 6    | 46,304      | `F3AEDF5CBBAC8563BD22C9B3935ED871BCE8D8F03F58D0FCBA57882BB04E64EF` |
 
+### Resource without mesh markers (RES-F42)
+
+The row is inner row 47 of the nested archive
+`levels/americas/map/environment/island_01/city/sb1/sb1_merged.rpf` under
+`<GAME_ROOT>/levels.rpf`. Its stored bytes are chunked, so the archived bytes
+cannot be extracted directly; the digest is of the decoded payload.
+
+| Property             | Value                                                              |
+| -------------------- | ------------------------------------------------------------------ |
+| Inner row            | 47, type ID 2                                                      |
+| Stored size          | 2,544 bytes, 2 chunks                                              |
+| Decoded size         | 10,064 bytes                                                       |
+| Decoded SHA-256      | `DBCC7207D196DD15D746B321424E5391C1A9ADF6C0794021E0A3375BA808BF76` |
+| Page map             | system `0x19B0`, header `00000000000000000101000000000000`, slots zero |
+| Declared pages       | 1 system, 1 graphics                                               |
+| Chunk lengths        | system 7,728, graphics 2,336, sum 10,064                           |
+| `42 40 00 00` count  | 0                                                                  |
+
+
 ### Tiling sample
 
 The tiling sample is every type 73 row with a declared graphics page and at least one record whose `+8` pointer selects graphics, in the 12 nested archives below. The archives are type 0 rows of `<GAME_ROOT>/levels.rpf`.
@@ -146,6 +165,7 @@ Types follow [RESEARCH-POLICY.md](../../RESEARCH-POLICY.md#evidence-types). Each
 | RES-F39 | Each stored 32-bit name hash equals the one-at-a-time (`joaat`) hash of the ASCII text reached from the record's `+0x30` pointer with the text at pointer `+8`; 5,484 of 5,484 records match. The implementation folds `A`–`Z` and `\` as the engine does (HSH-F04). The check reads at most 64 bytes and skips a text without a terminator in that window. The text and the hashes are payload data and are not published | Payload bytes (`BINARY`, `CROSS_SAMPLE`); hash comparison (`CROSS_SAMPLE`) | Confirmed (sample) | One build. The relation is a key namespace, not a recovered filename. A 32-bit match is weaker than a 64-bit one. Text longer than 64 bytes is not checked |
 | RES-F40 | The sample holds 1,440 type-5 dictionaries and 5,484 records: 1 to 1,198 records per non-empty dictionary and 9 empty dictionaries, 94 distinct dimension pairs from 4×4 to 4,096×1,024, 22 format ids and 1 to 12 mip levels. The empty dictionaries are 96 bytes with page-map counts `1/0`. The 2,852 distinct name hashes occur in one record (2,842), two records (8) or 1,313 records (2), so a hash is not unique to one dictionary. The record table is dense in 1,430 of the 1,431 non-empty dictionaries. One 1,198-record dictionary has one gap: starts `0x1ff70` and `0x20000`, delta `0x90`, leaving `0x20` bytes between records. The value order, compared by recorded address rather than a fixed stride, differs from the index order in 107 of the 1,422 multi-record dictionaries and matches in 1,315. The 0x70 record width holds | Payload bytes (`BINARY`, `CROSS_SAMPLE`) | Confirmed (sample counts) | A census of the type-5 rows in the 25 nested archives, not of the game. Other archives and builds were not scanned |
 | RES-F41 | In the 92 type-2 drawables of the nested archive at `levels.rpf` row 5 (164 shaders, 969 texture parameters), each texture parameter's `u32` at entry `+0x04` selects a slot: low two bits are the class, class 0 means a texture entry and bits 2..31 are the slot index. All 969 texture entries select an index below the texture count; 0 of 7,920 non-texture entries pass. 770 slots hold a system texture record (4 to 29 per drawable, every drawable has at least 4), 199 are null and 0 are invalid. Of the 678 name records with the `u64` at `+0x10` equal to `6`, the `u32` at `+0x18` takes 254 distinct values; 264 references to 4 of those values match a name hash in the 1,440 sampled dictionaries (86 of 92 drawables; per-drawable match counts 1:15, 2:11, 3:43, 4:6, 5:3, 6:1, 7:5, 8:1, 10:1) and 414 references to the other 250 values do not. Of the 4 matched values, 2 occur in two dictionary records and 2 in one record. None of the 4 equals a DRAW-F18 constant. The other 92 name records have a system pointer at `+0x10` and no such value; 0 have no valid name record. The 64-bit key at `+0x08` was read for all 770 bound slots; neither 32-bit half matches a dictionary hash (0 of 770 lower, 0 of 770 upper). A control of 10,000 random `u32` values yields no accepted slot reference and no dictionary-hash match | Payload bytes (`BINARY`, `CROSS_SAMPLE`); arithmetic and random control (`CROSS_SAMPLE`) | Confirmed (sample counts, namespace overlap, controls); Probable (slot bit split and the `+0x18` reading) | A namespace match is not a resolution to one resource: a matched hash can occur in more than one dictionary. The 414 unmatched references are not shown to be absent from every dictionary; the containing dictionaries were not selected or were not available. The slot index equals the parameter position in all 969 cases, so an independent cross-reference is not demonstrated. No engine code was traced; names and hashes are not published |
+| RES-F42 | A drawable resource need not carry a mesh-blob marker. Inner row 47 of `sb1_merged.rpf` decodes to 10,064 bytes with 0 occurrences of `42 40 00 00`, and its page map at system `0x19B0` declares 1 system page and 1 graphics page with every slot zero. The chunk lengths give system 7,728 and graphics 2,336, which sum to the logical size, and the byte at offset 7,728 is the `0x3063` float-position vertex-buffer marker, so the declared boundary is where the graphics segment starts. A marker scan reports no boundary for this row | Payload bytes (`BINARY`); chunk lengths from the archive chunk table (`CROSS_SAMPLE`) | Confirmed (one row) | One row and one build; the chunk lengths were read through the CLI chunk table, not from the payload; the marker scan is the only comparison, so rows whose declared boundary disagrees with a marker-bearing scan were not searched |
 
 ### Not carried
 
@@ -192,7 +212,10 @@ python tools/resources/pool_reference.py --file <WORK>/draw5.rpf --offset 0x3300
 lforge archive ls <WORK>/txd18.rpf --executable <EXECUTABLE> --json > <WORK>/ls18.json
 python tools/resources/dictionary_census.py --dictionary <WORK>/txd18.rpf <WORK>/ls18.json --drawable <WORK>/draw5.rpf <WORK>/ls5.json --negative <WORK>/draw5.rpf <WORK>/ls5.json 3 --json
 python -m unittest discover -s tools/resources -p "test_*.py"
+lforge archive extract "levels.rpf!levels/americas/map/environment/island_01/city/sb1/sb1_merged.rpf!0x0432653945C36229.zdr" --root <GAME_ROOT> --exe <EXECUTABLE> --output <WORK>/sb1row47 --overwrite
 ```
+
+The last command writes the decoded payload of the RES-F42 row; the marker count and the page-map header are byte reads of that file. The row's chunk lengths require the parent nested archive, which `lforge archive resource <WORK>/sb1_merged.rpf --row 47` reports after an extraction of that archive.
 
 `dictionary_census.py` selects rows by the listing's `type_id` (5 for dictionaries, 2 for drawables). The aggregates in RES-F36–RES-F41 use one `--dictionary` pair for each of the 25 rows in the [Texture dictionary sample](#texture-dictionary-sample), one `--drawable` pair for `levels.rpf` row 5, and the negative pairs listed in [textures.md](../../formats/resources/textures.md#sample). The listing is the JSON object printed by `lforge archive ls`.
 
@@ -211,6 +234,7 @@ The byte-level results come from the published parser and `page_reconstruct`, wh
 - The 0DRP root header and the records behind `+0x38` were read on three resources. The tiling population is type 73 only.
 - The texture dictionary sample is a census of the type-5 rows in 25 nested archives of two top-level archives; the negative sample is 469 rows of four other type IDs. The name text and hashes are payload data and are not published. Width, height, format id and mip count are exposed at confirmed positions; their meanings are not independently established and no pixel format is claimed. The allocation size is an extent upper bound; the byte scale of the unit count is **Unknown**.
 - The drawable reference sample is one nested archive (`levels.rpf` row 5) and one build. The 264 namespace matches cover 4 distinct values; the 414 unmatched references are not shown to be absent from every dictionary.
+- RES-F42 rests on one type 2 row. The zero marker count is a byte count of that payload, not a claim that markers are absent from every graphics segment.
 - Archives other than `textures.rpf`, `data.rpf` and `levels.rpf` were not scanned for resources. `common.rpf` and `script.rpf` reported none; `shaders.rpf` was not scanned for resources.
 
 ## Next experiments

@@ -55,9 +55,15 @@ The second field was tested against the 64-bit key tables of the local RDS5/ETPF
 | `core_restofworld` 15 |      33 |             33 |              21 |                   0 |                    0 |
 | `shared_minigame000` 53 |     4 |              4 |               4 |                   0 |                    0 |
 
-In the 17,431-entry table every first-field key is absent from every store key table and every second-field key is present. The second field is therefore the stored texture key in that table. The mapping direction is first-field key to stored key, not stored key to first-field key. The first field is a separate key space that no sampled store indexes; the table does not show where that key is referenced.
+In the 17,431-entry table every first-field key is absent from every store key table and every second-field key is present. The second field is therefore the stored texture key in that table. The mapping direction is first-field key to stored key, not stored key to first-field key. The first field is a separate key space that no sampled store indexes.
 
 The match uses the little-endian reading. The big-endian reading of the same 16 bytes matches 0 of 17,431 second-field keys, which confirms the entry-field endianness for this table. The first field's byte order is not independently confirmed; its counts and disjointness do not depend on it.
+
+## Where the first field is referenced
+
+The first field is a texture reference key. Drawable texture name records carry a 64-bit key at `+0x08` ([textures](../../resources/textures.md)), and that key can be a first-field value instead of a store key. Six such keys occurred in one world area: each was absent from all 46 store key tables, each resolved through this table to a second-field value that exactly one store indexes, and the six covered eight references in the area's material bindings.
+
+That closes the direction: a reader MUST look the reference key up in this table before concluding the store set is missing a texture, and it MUST NOT treat the stored key it finds as a second independent reference. Two reference keys that reach the same stored key are one texture.
 
 The table maps 17,431 first-field keys to 6,845 distinct stored keys; 1,176 of those stored keys have more than one first-field key, and the largest group is 723.
 

@@ -57,6 +57,19 @@ A reader MUST reconstruct every page the page map declares. A readable page map 
 - A raw page is not a stream. It is one chunk whose stored and reconstructed lengths are equal (RES-F24).
 - No packed page was observed. The statement "a stream is one page" is therefore tested for zlib pages up to the split length and for raw pages, but not for a stream that covers two declared pages (RES-F27).
 
+## Declared split without mesh markers
+
+A reader MUST take the segment boundary from the chunk table and page map, not
+from a content scan. The scanned drawables in [drawables](drawables/README.md)
+and [fragments](fragments/README.md) carry a mesh-blob marker at the first
+graphics pointer, which is what makes a marker scan possible. A drawable need
+not carry one: in the type 2 row sampled for RES-F42 the decoded payload is
+10,064 bytes with zero `42 40 00 00` markers, and the page map at system
+`0x19B0` declares one system page and one graphics page. The chunk lengths give
+system 7,728 and graphics 2,336, which sum to the logical size. The marker scan
+reports no boundary for that row, so a marker-only reader rejects a resource the
+archive describes completely.
+
 ## Raw stored page
 
 The representative type 6 resource has these properties (RES-F24):
