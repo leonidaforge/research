@@ -86,3 +86,18 @@ prefix whose first four bytes are `42 40 00 00`. The attribute offsets, sizes an
 format codes are in the layout reached from the vertex buffer's `+0x40` pointer,
 as separate 52-entry arrays (DRAW-F12, DRAW-F21). The first 16 words were not
 parsed as descriptors and the packed descriptor form was not observed.
+
+## The sRGB tag was read as identifying the diffuse slot
+
+**Candidate.** In the shader family whose materials bind no regular diffuse, the
+texture whose resource format is an sRGB variant was read as the diffuse input.
+The reasoning was that the engine tags colour data as sRGB and the auxiliary
+maps as linear.
+
+**Correction.** Three slots of that family are tagged sRGB: `0x7485DAFB`
+(`dirtdiffusetex`, 54 of 93 bindings above 64 pixels), `0x346394EA` (92 of 93)
+and `0x7D4F12E2` (92 of 93). All 227 `diffusetex` bindings in the same census
+are sRGB, so the tag separates colour data from auxiliary maps, but it does not
+select one colour slot among three (DRAW-F31). `dirtdiffusetex` is used as a
+preview colour source because its candidate preimage names a diffuse; the other
+two slots stay unnamed and unused.

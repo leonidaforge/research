@@ -531,6 +531,79 @@ hash match proves a preimage; it does not prove that the engine's author chose
 that spelling. The names are candidate labels and the unknown hashes MUST stay
 hashes.
 
+### Texture parameter identities from a material census
+
+A wider census over resolved world materials extends the table above. Each
+candidate spelling was hashed with folded `joaat` and compared to an observed
+parameter hash; the bindings column counts resolved bindings in the cafe fixture
+described below, not the eight-drawable census.
+
+| Hash         | Candidate `joaat` preimage | Bindings |
+| ------------ | -------------------------- | -------: |
+| `0xC8E8C282` | `diffusetex`               |      227 |
+| `0x0DF47048` | `diffusetex2`              |       47 |
+| `0x1E77BF4C` | `bumptex`                  |      225 |
+| `0xC6F46E79` | `speculartex`              |      228 |
+| `0x739E3D0D` | `speculartex2`             |      228 |
+| `0x7485DAFB` | `dirtdiffusetex`           |       93 |
+| `0x2C8D7182` | `tintpalettetex`           |      260 |
+
+The observed spellings are concatenated lowercase words without separators.
+`0x2C8D7182` was listed as unknown in the census table above and now has a
+candidate preimage; `0x0CD27763` stays unknown. Twenty-five further observed
+parameter hashes have no candidate preimage.
+
+The install carries no parameter-name table, so a hash match remains the only
+available identity evidence. The candidate strings are not present in
+`game_scarlett_master.exe`, not in the three entries of `shaders.rpf`
+(`sga_xbsx_final_init.fxdb`, `sga_xbsx_final.fxdb` and the D3D12 pipeline
+cache), and none of the 241,268 names in the published name tables (`joaat.lut`,
+`joaat-case-sensitive.lut`) produces one of the observed hashes. A search over
+the name-table vocabulary, the census vocabulary in word combinations of up to
+three terms plus `tex`, `map`, `mask` or `sampler`, and a curated RAGE term list
+found only the seven spellings above. The remaining hashes are therefore
+reported as hashes; any spelling for them would be a guess.
+
+### Material binding observations
+
+The cafe fixture resolves 916 texture references over 330 materials into 2,271
+resolved bindings. Four observations constrain any preview policy:
+
+- 103 materials bind no regular diffuse. Of those, 93 bind `dirtdiffusetex`,
+  eight use a shader whose sixteen texture slots are all unnamed, and two use
+  shaders that bind only a bump and a specular slot.
+- No material binds both `diffusetex` and `dirtdiffusetex` (0 of 93).
+- All 227 `diffusetex` bindings are sRGB. Of the 93 `dirtdiffusetex` bindings,
+  54 are sRGB and 39 are a 4x4 BC3 texture whose colour block repeats
+  `0xFFFF/0xFFFF`, a flat white placeholder rather than image content. Two
+  unnamed slots of the same shader family, `0x346394EA` and `0x7D4F12E2`, are
+  sRGB in 92 of their 93 bindings each, at 1024 pixels and above. Colour-space
+  tagging therefore marks three or more slots of that family as colour data and
+  does not select among them.
+- In a second area (the `lo_spl` metadata scope at the lowlands coordinates),
+  325 materials yield 79 `dirtdiffusetex` bindings over twelve shader hashes.
+  Two materials of shader `0xCD8CEB5E` bind no `dirtdiffusetex` although other
+  materials of that shader do, so the observation is per binding, not per
+  shader.
+
+### Preview selection and its limits
+
+The preview can only approximate the native shading. The application classifies
+`dirtdiffusetex` as a distinct dirt-diffuse role, keeps every original slot,
+parameter hash and texture index, and samples a regular diffuse in preference to
+it. A material with no colour slot of either kind still draws the missing-texture
+checker.
+
+The native shader composes the clean and dirty layers; that composition is not
+established. Two of the family's colour-tagged slots are unnamed, so
+`dirtdiffusetex` is used as a preview colour source, not as a claim about the
+primary albedo input. Terrain, decals and other shader families are untouched.
+
+The two further families remain unmapped. Shader `0x360E396B` has sixteen
+texture slots, five of them BC1 sRGB at 1024x1024, and none identified; shaders
+`0x70746DF0` and `0xD41DDCC3` bind a bump and a specular slot only. Neither case
+is guessed at, and neither is given a substitute material.
+
 The shader hash at `+0x00` is stable for a parameter schema. In the sample A
 shader 0 and several recovered drawables, `0xBCF03FC1` always carries 6 texture
 parameters and 55 total parameters; `0x512937B5` always carries 7 and 68;

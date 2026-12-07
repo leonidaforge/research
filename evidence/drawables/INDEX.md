@@ -121,6 +121,7 @@ the rest.
 | DRAW-F28 | Manual `joaat` comparison over candidate names; `material_census.py` occurrence counts; synthetic control vector | No |
 | DRAW-F29 | `material_census.py` over eight drawables | Yes |
 | DRAW-F30 | Recovery export and inspector comparison with the named rows | Partly |
+| DRAW-F31 | Folded `joaat` comparison of candidate spellings; world-runtime console over the cafe and lowlands fixtures; absence search over the executable, `shaders.rpf` and the published name tables | No |
 
 ## Counters and negative results
 
@@ -206,6 +207,14 @@ field.
   (DRAW-F26).
 - Five texture parameter hashes resolve to `joaat` preimages; the rest stay
   hashes. The material section is not a resolved material graph.
+- Seven texture parameter hashes resolve to candidate `joaat` preimages across
+  the material census; twenty-five observed hashes in the same material
+  population do not. No parameter-name table exists in the inspected
+  executable, `shaders.rpf` or published name tables, so the spellings are
+  candidate labels and the remaining hashes stay hashes (DRAW-F31).
+- The dirt-diffuse preview mapping is a preview policy. The native composition
+  of the clean and dirty layers was not observed, and two further colour-tagged
+  slots of the same shader family are unnamed (DRAW-F31).
 - The inspector's synthetic tests are `SYNTHETIC` and support no native claim.
 - Findings DRAW-F08, DRAW-F09, DRAW-F28 and DRAW-F19 are not reproduced by a
   single inspector run.
