@@ -63,7 +63,9 @@ The match uses the little-endian reading. The big-endian reading of the same 16 
 
 The first field is a texture reference key. Drawable texture name records carry a 64-bit key at `+0x08` ([textures](../../resources/textures.md)), and that key can be a first-field value instead of a store key. Six such keys occurred in one world area: each was absent from all 46 store key tables, each resolved through this table to a second-field value that exactly one store indexes, and the six covered eight references in the area's material bindings.
 
-That closes the direction: a reader MUST look the reference key up in this table before concluding the store set is missing a texture, and it MUST NOT treat the stored key it finds as a second independent reference. Two reference keys that reach the same stored key are one texture.
+That closes the direction: a reader MUST look the reference key up in this table before concluding the store set is missing a texture, and it MUST NOT treat the stored key it finds as a second independent reference. Two reference keys that reach the same stored key are one texture. The table is not followed transitively: the stored key is an answer, not another question, and no shipped table needs a chain because the two key sets are disjoint (EDUP-F02).
+
+The first field is unique in every observed table, so two entries that name one key with different targets are damage. A reader MUST NOT translate such a key: a stored key picked from a conflicting pair would be an arbitrary choice between two textures.
 
 The table maps 17,431 first-field keys to 6,845 distinct stored keys; 1,176 of those stored keys have more than one first-field key, and the largest group is 723.
 

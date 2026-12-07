@@ -122,7 +122,7 @@ the rest.
 | DRAW-F29 | `material_census.py` over eight drawables | Yes |
 | DRAW-F30 | Recovery export and inspector comparison with the named rows | Partly |
 | DRAW-F31 | Folded `joaat` comparison of candidate spellings; world-runtime console over the cafe and lowlands fixtures; absence search over the executable, `shaders.rpf` and the published name tables | No |
-| DRAW-F32 | Store-key lookup over 46 `.ttpf` stores with level-0 payload comparison; world-runtime console over the textured lowlands fixture | No |
+| DRAW-F32 | Store-key lookup over 46 `.ttpf` stores with descriptor and every-level payload comparison; world-runtime console over the textured lowlands fixture | No |
 
 ## Counters and negative results
 
@@ -216,9 +216,10 @@ field.
 - The dirt-diffuse preview mapping is a preview policy. The native composition
   of the clean and dirty layers was not observed, and two further colour-tagged
   slots of the same shader family are unnamed (DRAW-F31).
-- The cross-store duplicate check compares level-0 payloads of the six keys that
-  one area binds; a key repeated across stores with differing payloads was not
-  observed, and no descriptor field is compared (DRAW-F32).
+- The cross-store duplicate check compares the interpretation fields and every
+  decoded level of the six keys that one area binds; a key repeated across stores
+  with differing fields or with further array slices was not observed, and no
+  descriptor field outside interpretation is compared (DRAW-F32).
 - The inspector's synthetic tests are `SYNTHETIC` and support no native claim.
 - Findings DRAW-F08, DRAW-F09, DRAW-F28 and DRAW-F19 are not reproduced by a
   single inspector run.

@@ -338,10 +338,16 @@ missing texture or as a separate decode.
 
 A key can be indexed by more than one store. Six keys of the textured lowlands
 sample are indexed by a `ttdb_maps_*` store and by the `ttdb_terrain_*` store of
-the same suffix. For all six the level-0 payloads are byte-identical across the
-candidates, so the stores hold one texture and the reference resolves
-(DRAW-F32). A reader MUST NOT choose between candidates whose payloads differ:
-such a key stays ambiguous, as do keys with more than one dictionary hit.
+the same suffix. For all six every interpretation field agrees across the
+candidates — dimensions, format id (including the sRGB bit), texture kind, array
+size and the shape of every level the range holds — and the bytes of every level
+the descriptor exposes are equal, so the stores hold one texture and the
+reference resolves (DRAW-F32). Level 0 alone is not enough for that claim: a
+candidate can agree on the largest level and differ in the mip tail or in the
+interpretation fields. A reader MUST NOT choose between candidates whose fields
+or levels differ, and MUST NOT resolve a key whose further array slices it
+cannot read, so such a key stays ambiguous, as do keys with more than one
+dictionary hit.
 
 ## Pixel observations
 
