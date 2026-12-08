@@ -135,6 +135,12 @@ a content-set hash is consistent with the script naming that set and with it
 naming an unrelated string with the same hash. The sample does not separate
 those readings.
 
+The search sees stored bytes only. A reference the payload encodes, compresses
+or derives would not appear as a name hash, so the absence of an entity-set
+hash is an absence of **stored** references in this sample, not proof that no
+script touches an entity set. The framing result stands on its own; the
+reference counts do not extend past the bytes that were read.
+
 ## What this page does not establish
 
 - the instruction encoding, the opcode table or any operand layout;
@@ -155,4 +161,4 @@ those readings.
 | ZSCR-F04 | The word at 0x10 is `joaat` of the script name: it equals the file stem's hash on all 603 named payloads and on none of the 139 unnamed ones | Confirmed | 603/603 match, 0 mismatch |
 | ZSCR-F05 | The payload after the header is not compressed and is not decoded; 159.2 MB of instructions and constants stay unread | Confirmed (negative) | 0 zstd, lz4, xpress, oodle frames over 159.2 MB; 332 zlib candidates in 12 payloads, 0 streams |
 | ZSCR-F06 | 90 payloads carry sorted 32-bit word tables; the members resolve in no published name table, while a control of the same size resolves one | Confirmed (sample) | 3,116 runs, 1.4% of payload bytes; 0/2,568 resolved, control 1 |
-| ZSCR-F07 | Scripts name placement maps directly and name no entity set; two content-set name hashes occur once each inside sorted tables | Confirmed (sample) | 24 control occurrences on 10 payloads; 2 content-set, 0 entity-set |
+| ZSCR-F07 | Scripts store placement map names directly and store no entity-set name hash; two content-set name hashes occur once each inside sorted tables | Confirmed (sample) | 24 control occurrences on 10 payloads; 2 content-set, 0 entity-set; stored bytes only |

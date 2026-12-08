@@ -28,7 +28,7 @@ for the private installation directory.
 | ZSCR-F04 | The header word at 0x10 is `joaat` of the script name; it equals the stem's hash on all 603 named payloads and on none of the 139 unnamed ones | Hash comparison against the file stem | Confirmed | 139 names stay unknown |
 | ZSCR-F05 | The payload after the header carries no compressed stream and is not decoded; 159.2 MB of content stays unread | Four- and five-byte magic counts over 159 MB; 332 zlib-header candidates in the frozen sample, 0 streams | Confirmed (negative) | A custom encoding is not excluded |
 | ZSCR-F06 | 90 payloads carry sorted 32-bit word tables; the 2,568 members of the table holding the content-set hashes resolve in no published name table while a random control of the same size resolves one | Strictly increasing 4-byte-stride run scan; name-table intersection | Confirmed (sample) | The table's purpose is Unknown |
-| ZSCR-F07 | Scripts name placement maps directly and name no entity set; two content-set name hashes occur once each, inside sorted tables | Any-alignment search for 31 content-set, 27 entity-set and 7 control map hashes over 742 payloads | Confirmed (sample) | A hash does not identify a name; activation Unknown |
+| ZSCR-F07 | Scripts store placement map names directly and store no entity-set name hash; two content-set name hashes occur once each, inside sorted tables | Any-alignment search for 31 content-set, 27 entity-set and 7 control map hashes over 742 payloads | Confirmed (sample) | Stored bytes only: an encoded, compressed or derived reference is invisible to the search; a hash does not identify a name; activation Unknown |
 
 ## Method notes
 

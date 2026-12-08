@@ -277,12 +277,15 @@ set-name hashes appears as a 32-bit value anywhere in the executable.
 
 The script corpus does not supply the missing input either. Placement maps are
 named by scripts directly — seven map-name hashes occur 24 times across ten
-payloads — while no script names an entity set, and two content-set name hashes
-occur once each, inside the sorted word tables of one payload and nowhere near
-an identifiable operand ([ZSCR-F07](../../containers/zscript/README.md#world-state-references)).
-No script can therefore be shown to select, mount or stream a content set in
-this build, so the script-driven reading stays Unknown rather than established
-(ZMAP-F26). The activation input is absent from every source the sample
+payloads — while no script payload stores an entity-set name hash, and two
+content-set name hashes occur once each, inside the sorted word tables of one
+payload and nowhere near an identifiable operand
+([ZSCR-F07](../../containers/zscript/README.md#world-state-references)). No
+script can therefore be shown to select, mount or stream a content set in this
+build, so the script-driven reading stays Unknown rather than established
+(ZMAP-F26). These are absences of stored bytes: a reference the payload
+encodes or compresses would not have appeared, and the instruction stream is
+not decoded. The activation input is absent from every source the sample
 decodes.
 
 A viewer MUST NOT silently present the conditional maps as unconditional
