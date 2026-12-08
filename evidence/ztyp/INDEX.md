@@ -12,6 +12,8 @@ Build `e95020b2`. Paths are relative to the game root.
 | Chair table | `levels.rpf!levels/americas/props/furniture/am_chairs_metadata.rpf` row 0 | 558 | Chair record 413, fragment chain, bounds |
 | Table table | `levels.rpf!levels/americas/props/furniture/am_tables_metadata.rpf` row 0 | 429 | Table record 40, fragment chain, bounds |
 | `n03_e04` table | `levels.rpf!levels/americas/map/terrain/n01_e01_n04_e04/n01_e01_n04_e04_metadata.rpf` row 87 | 80 | Dictionary and LOD binding |
+| `lo_spl` placements | `levels.rpf!levels/americas/map/environment/island_01/lo_lowlands/lo_spl/lo_spl_metadata.rpf`, `-1631.57, 3979.15, 37.97`, radius 200 | 12 dictionary entities | Member selection by archetype name hash |
+| `sb1` placement | `levels.rpf!levels/americas/map/environment/island_01/city/sb1/sb1_metadata.rpf`, `1890, 1160, 4.8`, radius 40 | 1 dictionary entity | Member selection, declared page split |
 
 ## Findings
 
@@ -28,6 +30,7 @@ Build `e95020b2`. Paths are relative to the game root.
 | ZTYP-F09 | A dictionary member hash equals `joaat` of the member name | `n03_e04_001` member | Confirmed (sample) | One member |
 | ZTYP-F10 | `n03_e04` binds 80 of 80 dictionaries to `zdd` names | Archetype enumeration | Confirmed (sample) | One cell |
 | ZTYP-F11 | LOD binding is carried by the archetype, not by the zmap entity | Pair with ZMAP-F14 | Confirmed (sample) | One cell |
+| ZTYP-F12 | A dictionary archetype's 32-bit name hash is the member key its dictionary stores; 13 placements over nine dictionaries each selected exactly one member | Dictionary key-table lookup per placement; two dictionaries serve 2 and 4 archetypes | Confirmed (sample) | Two scopes; one build |
 
 ## Resolution audit
 
@@ -43,4 +46,5 @@ so the earlier conclusion is not carried forward.
   `hdTextureDist`, `guid`, `id` and `mapEntityFactoryType`;
 - texture dictionary composition;
 - dependency loading;
-- dictionary member rules outside the sampled cell.
+- what the engine does when an archetype names a member key its dictionary does
+  not store.

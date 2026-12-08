@@ -60,6 +60,8 @@ café, 4 `n05`, 64 `n03` HD, 64 `n03` LOD and 2 `lo_spl`.
 | ZMAP-F24 | A set's names and its members come from different maps: the area map lists all names, tile maps attach the members | Four `sb1` maps: 27 names / 0 members, then 1, 87 and 35 members | Confirmed (sample) | One area |
 | ZMAP-F25 | Content change sets carry build-variant conditions and a `MapChange` flag for level-content mounts; no runtime world-state condition or map operation is encoded | 98 documents: `flags` 86 Default / 11 MapChange; `activeChangesetConditions` empty | Confirmed (sample) | Build-time conditions only |
 | ZMAP-F26 | Scripts name placement maps directly and name no entity set; two of the 31 content-set name hashes occur once each inside sorted word tables and no operand ties them to an action, so no script is shown to select a set | Any-alignment search of 742 payloads for 31 content-set, 27 entity-set and 7 control map hashes; sorted-table membership test | Confirmed (sample) | A hash does not identify a name; activation Unknown (ZSCR-F07) |
+| ZMAP-F27 | A terrain metadata archive groups cells, so a bounded area that crosses a group boundary needs the neighbouring archive; the two archives' tiles meet exactly at the boundary | Two terrain scopes at `2040, 1160, 4.8` radius 200; world-space mesh extents of the loaded scene | Confirmed (sample) | One boundary, east/west; one build |
+| ZMAP-F28 | One city metadata archive holds thousands of placement maps (`sb1` 3,132, `sb2` 1,963, `dn` 3,457, `ds` 4,323, `nb` 4,549, `ss` 5,761); selection is per entity, so a map whose bounds reach far outside the requested area still contributes | Archive row counts by type 73; entity enumeration at one query | Confirmed (sample) | Six archives; one build |
 
 ## Method notes
 
