@@ -25,7 +25,7 @@ for the private installation directory.
 | Entity-set maps | same archive, rows 931, 1668, 2491, 2907 | 54 set records, 27 names, 123 members | Entity-set layout; split declaration; every member decodes |
 | Content change sets | `common.rpf` and the pack archives | 98 documents | File-mount fields; empty `associatedMap`, phases 0, build-variant conditions |
 | Map-state templates | `common.rpf!data/mapstatetemplates.meta` | 131 bytes | `MapState__Data__Templates` body is empty |
-| Script containers | `pack/story000/story000_script.rpf!levels/americas/script/script_story000_master.rpf` | 745 entries, 151.9 MB | `.zscript` payloads exist; their code and constant layout is not established |
+| Script containers | `pack/story000/story000_script.rpf!levels/americas/script/script_story000_master.rpf` | 745 rows, 151.9 MB inflated | `.zscript` framing and name hash; which set and map hashes the corpus names (see [evidence/zscript](../zscript/INDEX.md)) |
 
 The sample population for the cross-record comparison is 263 entities: 129
 café, 4 `n05`, 64 `n03` HD, 64 `n03` LOD and 2 `lo_spl`.
@@ -59,6 +59,7 @@ café, 4 `n05`, 64 `n03` HD, 64 `n03` LOD and 2 `lo_spl`.
 | ZMAP-F23 | Content-set names are not map names, and no default set, activation condition or non-empty map-state template exists in the installation | `joaat` of 3,132 names vs 31 set names; 98 change sets; `mapstatetemplates.meta` | Confirmed (negative) | Scripts are not decodable here |
 | ZMAP-F24 | A set's names and its members come from different maps: the area map lists all names, tile maps attach the members | Four `sb1` maps: 27 names / 0 members, then 1, 87 and 35 members | Confirmed (sample) | One area |
 | ZMAP-F25 | Content change sets carry build-variant conditions and a `MapChange` flag for level-content mounts; no runtime world-state condition or map operation is encoded | 98 documents: `flags` 86 Default / 11 MapChange; `activeChangesetConditions` empty | Confirmed (sample) | Build-time conditions only |
+| ZMAP-F26 | Scripts name placement maps directly and name no entity set; two of the 31 content-set name hashes occur once each inside sorted word tables and no operand ties them to an action, so no script is shown to select a set | Any-alignment search of 742 payloads for 31 content-set, 27 entity-set and 7 control map hashes; sorted-table membership test | Confirmed (sample) | A hash does not identify a name; activation Unknown (ZSCR-F07) |
 
 ## Method notes
 
@@ -115,6 +116,12 @@ café, 4 `n05`, 64 `n03` HD, 64 `n03` LOD and 2 `lo_spl`.
   and 3, so bit 1 is not a tier predicate in this build. Rejected: content
   change sets as entity-level composition; no document carries a map or entity
   operation.
+- The script search used every byte alignment, not 4-byte alignment only, over
+  the 742 extracted payloads. Seven map-name hashes serve as the positive
+  control: 24 occurrences on ten payloads. Two content-set name hashes occur,
+  both in `0xE8BBB61C255327B4.zscript` and both as members of sorted 32-bit
+  tables; no entity-set hash occurs. All 24 map-name occurrences lie outside
+  those tables, so the two channels differ in the sample.
 
 ## Open questions
 
@@ -122,7 +129,8 @@ café, 4 `n05`, 64 `n03` HD, 64 `n03` LOD and 2 `lo_spl`.
   select it;
 - whether entity-set activation adds members, replaces array entries, or both;
 - the name strings behind content-set and entity-set names;
-- how to decode the `.zscript` payloads that would carry the selection logic;
+- the `.zscript` instruction encoding, which would show whether the two
+  content-set hashes are operands or table members only;
 - grass instance quantization and packed orientation;
 - the engine LOD switch rule;
 - lighting and material semantics of an entity.

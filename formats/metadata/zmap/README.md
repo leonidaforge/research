@@ -273,10 +273,17 @@ alternatives of one slot, nor which set is active. That reading is Probable
 `joaat` of all 3,132 map names matches none of the 31 set names, so a set name
 belongs to another namespace. No default set name, activation condition or
 map-state template exists in the installation (ZMAP-F23), and none of the 31
-set-name hashes appears as a 32-bit value anywhere in the executable. The
-activation input is therefore absent from the sampled installation; scripts
-ship as `.zscript` payloads whose code and constant layout is not established,
-so the script-driven reading stays Unknown rather than established.
+set-name hashes appears as a 32-bit value anywhere in the executable.
+
+The script corpus does not supply the missing input either. Placement maps are
+named by scripts directly — seven map-name hashes occur 24 times across ten
+payloads — while no script names an entity set, and two content-set name hashes
+occur once each, inside the sorted word tables of one payload and nowhere near
+an identifiable operand ([ZSCR-F07](../../containers/zscript/README.md#world-state-references)).
+No script can therefore be shown to select, mount or stream a content set in
+this build, so the script-driven reading stays Unknown rather than established
+(ZMAP-F26). The activation input is absent from every source the sample
+decodes.
 
 A viewer MUST NOT silently present the conditional maps as unconditional
 content. A base preview that omits them is the streamed content; a caller may
@@ -369,6 +376,7 @@ world state**. It MUST NOT call that set the game's active world.
 - grass instance quantization, packed orientation or scale;
 - parent/child transform composition;
 - which content set a save game has active, and the conditions that select it;
+- whether any script selects a content set, and by which call (ZMAP-F26);
 - whether entity-set activation adds members, replaces array entries, or both;
 - the name strings behind content-set and entity-set names;
 - the engine's LOD switch rule;
@@ -422,3 +430,4 @@ the research history.
 | ZMAP-F23 | Content-set names are not map names, and no default set, activation condition or non-empty map-state template exists in the installation | Confirmed (negative) | `joaat` of all map names, 98 change sets, `mapstatetemplates.meta` |
 | ZMAP-F24 | A set's declaration and its members come from different maps: the area map lists the names, tile maps attach the members | Confirmed (sample) | Four `sb1` maps |
 | ZMAP-F25 | Content change sets carry build-variant conditions and a `MapChange` flag for level-content mounts; no runtime world-state condition or map operation is encoded | Confirmed (sample) | 98 documents |
+| ZMAP-F26 | Scripts name placement maps directly and name no entity set; two content-set name hashes occur once each inside sorted word tables with no operand tying them to an action, so no script is shown to select a set | Confirmed (sample) | 24 map-name occurrences on ten payloads; 2 of 31 content-set and 0 of 27 entity-set hashes over 742 payloads (ZSCR-F07) |
