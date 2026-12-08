@@ -223,6 +223,21 @@ The terrain geometry itself is a drawable resource, not a zmap record. The
 map supplies the entity's archetype and transform; the geometry comes from
 the resolved drawable.
 
+Tile positions are tile centres: the local -32..32 geometry means a tile whose
+entity sits at `x` covers `x - 32 .. x + 32`. The positions in the sampled
+chain are centred on the 64 m lattice, so a tile never shares a corner with an
+unrelated tile.
+
+A metadata archive covers a group of cells: `n01_e01_n04_e04_metadata.rpf`
+holds the maps of `e01..e04` x `n01..n04` and holds 102 entries, while
+`n01_e05_n04_e08_metadata.rpf` holds 77. The group boundary is therefore an
+archive boundary, and a bounded area that crosses it needs both archives.
+Sampled across the `e04`/`e05` boundary at `x = 2048` with a 200 m radius at
+`2040, 1160, 4.8`, the two archives contribute 16 HD tiles each, and the
+world-space geometry meets exactly: the largest X of the left tiles is 2048
+and the smallest X of the right tiles is 2048. No stitch, offset or synthesized
+geometry is involved.
+
 ## Nested discovery
 
 Placement maps are not top-level rows. In the café sample the zmap is inside
@@ -434,3 +449,5 @@ the research history.
 | ZMAP-F24 | A set's declaration and its members come from different maps: the area map lists the names, tile maps attach the members | Confirmed (sample) | Four `sb1` maps |
 | ZMAP-F25 | Content change sets carry build-variant conditions and a `MapChange` flag for level-content mounts; no runtime world-state condition or map operation is encoded | Confirmed (sample) | 98 documents |
 | ZMAP-F26 | Scripts name placement maps directly and name no entity set; two content-set name hashes occur once each inside sorted word tables with no operand tying them to an action, so no script is shown to select a set | Confirmed (sample) | 24 map-name occurrences on ten payloads; 2 of 31 content-set and 0 of 27 entity-set hashes over 742 payloads (ZSCR-F07) |
+| ZMAP-F27 | A terrain metadata archive groups cells, so a bounded area that crosses a group boundary needs the neighbouring archive; the two archives' tiles meet exactly at the boundary | Confirmed (sample) | `n01_e01_n04_e04` and `n01_e05_n04_e08` at `x = 2048` |
+| ZMAP-F28 | Placement maps of one city scope number in the thousands: `sb1` holds 3,351, `sb2` 1,963, `dn` 3,457, `ds` 4,323, `nb` 4,549, `ss` 5,761; selection is per entity, so a map whose bounds reach far outside the requested area still contributes its in-radius entities | Confirmed (sample) | Six city metadata archives; entity enumeration at one query |

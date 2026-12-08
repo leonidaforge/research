@@ -154,13 +154,49 @@ An earlier investigation note called this binding unresolved. That was an
 audit error: row 73 of the metadata archive is a zmap, while the ztyp is row
 87. Decoding row 87 produced the 80 dictionary archetypes and the chain above.
 
+### Member selection from a placement
+
+A placement map names an archetype by its 32-bit name hash; the archetype
+names a dictionary; the member inside that dictionary is the entry whose key
+equals the archetype's own 32-bit name hash. The dictionary's key table is the
+authority, so the selection is a key lookup and not a position, an order or a
+name resemblance.
+
+Sampled over two placement scopes, 13 dictionary-backed placements resolved
+this way:
+
+| Scope | Dictionary placements | Distinct dictionaries | Distinct member keys |
+| --- | --- | --- | --- |
+| `lo_spl` (12 dictionary entities) | 12 | 8 | 12 |
+| `sb1` (1 dictionary entity) | 1 | 1 | 1 |
+
+Each key matched exactly one dictionary entry, and every matched entry decoded
+as a member drawable. The evidence that the key, rather than the dictionary,
+identifies the member:
+
+- `lo_spl_04_slodb_children.zdd` serves two archetypes, `0x89F367D1` and
+  `0xA825B289`, whose members are
+  `lo_spl_04_slodb_children_am_e_irrigationsystem_lod_cln` and
+  `lo_spl_04_slodb_children_am_e_irrigationsystem_smallpipes_lod_cln`;
+- `lo_spl_lod_rail_bridge_07_slod2_children.zdd` serves four archetypes,
+  `0xE93D53AB`, `0xC1A34B57`, `0x2EDABC21` and `0xCC3A3576`;
+- the dictionary root is the same resource in each case, so a reader that
+  treats the dictionary as one drawable, or takes its first member, decodes
+  the wrong geometry for at least one placement.
+
+The dictionary payload keeps the system/graphics split it declares. The
+sampled `sb_01_water_slod_children.zdd` payload is 82,816 bytes with a 53,536
+byte system segment and a 29,280 byte graphics segment, and the selected
+member's drawable is addressed inside that split.
+
 ## What this page does not establish
 
 - the meaning of `loadFlags`, `specialAttribute`, `flags`, `avoidanceflags`,
   `hdTextureDist`, `guid`, `id` or `mapEntityFactoryType`;
 - how `textureDictionary64` composes with fragment and drawable materials;
 - how `dependencies` is used at load time;
-- whether every dictionary archetype follows the same member-hash rule;
+- whether a dictionary archetype can name a key its dictionary does not store,
+  and what the engine does then;
 - behaviour on a build other than the sampled one.
 
 ## Generation comparison
@@ -187,3 +223,4 @@ engine's load behaviour.
 | ZTYP-F09 | A dictionary member hash equals `joaat` of the member name | Confirmed (sample) | `n03_e04_001` member |
 | ZTYP-F10 | The `n03_e04` LOD table binds 80 of 80 dictionaries to `zdd` names | Confirmed (sample) | Archetype enumeration |
 | ZTYP-F11 | LOD binding is carried by the ztyp archetype, not by the zmap entity | Confirmed (sample) | Pair with ZMAP-F14 |
+| ZTYP-F12 | A dictionary archetype's own 32-bit name hash is the member key its dictionary stores; 13 placements over 9 dictionaries each selected exactly one member | Confirmed (sample) | `lo_spl` and `sb1` placements; two dictionaries serving 2 and 4 archetypes |
